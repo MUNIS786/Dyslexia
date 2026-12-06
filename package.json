@@ -8,9 +8,6 @@
     "build": "npm run build --prefix frontend",
     "preview": "npm run preview --prefix frontend"
   },
-  "workspaces": [
-    "frontend"
-  ],
   "keywords": [
     "dyslexia",
     "assistive-technology",
