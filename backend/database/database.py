@@ -142,6 +142,67 @@ async def _ensure_ttl_index(collection, field_name: str, expire_after_seconds: i
     return True
 
 
+async def init_consent_indexes(target_db=None) -> None:
+    """
+    Idempotently creates indexes for Phase 2B DPDP parental consent collections:
+    - `parental_consents`
+    - `consent_audit_logs`
+
+    Non-destructive: never drops or modifies unrelated collections or existing
+    `parent_links`. Raises on index/data conflicts rather than deleting records.
+    """
+    d = target_db if target_db is not None else db
+
+    await d.parental_consents.create_index("consentId", unique=True, name="uniq_consent_id")
+    await d.parental_consents.create_index(
+        [("studentId", 1), ("purpose", 1), ("status", 1)],
+        name="idx_student_purpose_status",
+    )
+    await d.parental_consents.create_index(
+        [("parentId", 1), ("studentId", 1), ("status", 1)],
+        name="idx_parent_student_status",
+    )
+    await d.parental_consents.create_index(
+        [("studentId", 1), ("createdAt", -1)],
+        name="idx_student_created_desc",
+    )
+    await d.parental_consents.create_index(
+        [("parentId", 1), ("createdAt", -1)],
+        name="idx_parent_created_desc",
+    )
+    # Regular (non-TTL) index: consent records are audit history and must not auto-delete.
+    await d.parental_consents.create_index(
+        [("expiresAt", 1)],
+        name="idx_consent_expires_at",
+    )
+    # Partial unique index: at most one active ('pending' or 'granted') record per
+    # (studentId, parentId, purpose) pair. Terminal historical records remain allowed.
+    await d.parental_consents.create_index(
+        [("studentId", 1), ("parentId", 1), ("purpose", 1)],
+        unique=True,
+        partialFilterExpression={"status": {"$in": ["pending", "granted"]}},
+        name="uniq_active_student_parent_purpose",
+    )
+
+    await d.consent_audit_logs.create_index("eventId", unique=True, name="uniq_consent_event_id")
+    await d.consent_audit_logs.create_index(
+        [("consentId", 1), ("timestamp", -1)],
+        name="idx_audit_consent_ts_desc",
+    )
+    await d.consent_audit_logs.create_index(
+        [("studentId", 1), ("timestamp", -1)],
+        name="idx_audit_student_ts_desc",
+    )
+    await d.consent_audit_logs.create_index(
+        [("parentId", 1), ("timestamp", -1)],
+        name="idx_audit_parent_ts_desc",
+    )
+    await d.consent_audit_logs.create_index(
+        [("purpose", 1), ("eventType", 1), ("timestamp", -1)],
+        name="idx_audit_purpose_event_ts_desc",
+    )
+
+
 async def init_db():
     try:
         await asyncio.wait_for(client.admin.command("ping"), timeout=2.0)
@@ -306,6 +367,13 @@ async def init_db():
         await _ensure_ttl_index(db.sse_tickets, "expiresAt", expire_after_seconds=0)
     except Exception:
         pass
+
+    # Phase 2B: DPDP Parental Consent Collections & Indexes (non-destructive; logs conflicts loudly)
+    try:
+        await init_consent_indexes(db)
+    except Exception as e:
+        logger.error("Consent index initialization failed (%s): %s", type(e).__name__, str(e))
+        raise
 
     try:
         from services.learning.activity_recommender import seed_learning_activities

@@ -61,6 +61,8 @@ class Settings:
     V2_LEARNING_RECOMMENDATIONS: bool = os.environ.get("V2_LEARNING_RECOMMENDATIONS", "true").lower() in ("true", "1", "yes")
     V2_PERSONALIZED_CONTENT: bool = os.environ.get("V2_PERSONALIZED_CONTENT", "true").lower() in ("true", "1", "yes")
     V2_CONTENT_AUTHORING: bool = os.environ.get("V2_CONTENT_AUTHORING", "true").lower() in ("true", "1", "yes")
+    # Phase 2B foundation: consent enforcement remains "off" until Phases 2C–2E are approved
+    V2_PARENTAL_CONSENT_MODE: str = os.environ.get("V2_PARENTAL_CONSENT_MODE", "off").lower()
 
     @classmethod
     def get_allowed_cors_origins(cls) -> list[str]:

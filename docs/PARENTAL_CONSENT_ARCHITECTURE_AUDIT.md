@@ -246,6 +246,8 @@ Matches `content_audit_logs` (`database.py:256`) so every state transition is no
 - **`db.parent_links`:**
   - `consentId`: `Optional[str]` linking dashboard visibility to an active `parental_consents` record, so withdrawing consent can optionally suspend or scope parent dashboard access and vice versa.
 
+> **Phase 2B Implementation Refinement (2026-12-24):** See `docs/PHASE_2B_CONSENT_DATA_MODEL.md`. Phase 2B models one `parental_consents` document per `(studentId, parentId, purpose)` lifecycle version (backed by partial unique index `uniq_active_student_parent_purpose` on `status in ["pending", "granted"]`) with an explicit 5-state lifecycle (`pending`, `granted`, `denied`, `withdrawn`, `expired`) and orthogonal verification fields (`verificationStatus`, `verificationLevel`, `verificationMethod`, `legalGuardianVerified`). Consent enforcement remains disabled (`V2_PARENTAL_CONSENT_MODE="off"`) pending Phases 2C–2E.
+
 ---
 
 ## 4. API Endpoint Design
