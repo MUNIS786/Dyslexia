@@ -150,12 +150,8 @@ export const notifAPI = {
   list: () => api.get('/notifications').then((r) => r.data),
   read: (id) => api.post(`/notifications/read/${id}`).then((r) => r.data),
   readAll: () => api.post('/notifications/read-all').then((r) => r.data),
-
-  // ✅ FIXED (no BASE error)
-  streamUrl: () => {
-    const token = localStorage.getItem('dyslexaid_token')
-    return `${API_BASE}/notifications/stream?token=${token}`
-  },
+  createStreamTicket: () => api.post('/notifications/stream-ticket').then((r) => r.data),
+  streamUrl: (ticket) => `${API_BASE}/notifications/stream?ticket=${encodeURIComponent(ticket)}`,
 }
 
 export default api

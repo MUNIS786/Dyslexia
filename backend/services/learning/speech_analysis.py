@@ -410,15 +410,14 @@ async def analyze_speech_reading(
 async def get_speech_analysis_for_session(
     session_id: str,
     learner_id: str,
-    is_teacher: bool = False
 ) -> Optional[Dict[str, Any]]:
     """
-    Retrieves the speech analysis record for a given session.
-    Enforces authorization: students can only access their own records.
+    Retrieves the speech analysis record for a given session and learner.
+    Always enforces learner ownership (sessionId + learnerId) so neither students
+    nor teachers can access another learner's session by manipulating sessionId.
     """
-    query = {"sessionId": session_id}
-    if not is_teacher:
-        query["learnerId"] = learner_id
-
+    if not session_id or not learner_id:
+        return None
+    query = {"sessionId": session_id, "learnerId": learner_id}
     doc = await db.speech_reading_analyses.find_one(query, {"_id": 0})
     return doc

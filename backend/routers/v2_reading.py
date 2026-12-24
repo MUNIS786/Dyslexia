@@ -11,7 +11,7 @@ Endpoints:
 - GET  /api/v2/reading/stats                (Aggregated reading statistics and trends)
 """
 import logging
-from typing import Optional
+from typing import Optional, Tuple
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from deps.deps import get_current_user, require_teacher
@@ -51,6 +51,52 @@ def _check_feature_flag():
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="V2 Adaptive Reading Coach is currently disabled via feature flags."
         )
+
+
+async def _resolve_authorized_learner_id(
+    current_user: dict,
+    student_id: Optional[str],
+    forbidden_message: str,
+) -> Tuple[str, bool]:
+    """
+    Resolves the target learner ID and enforces student ownership or classroom-scoped
+    teacher authorization. Never trusts student_id without verifying enrollment.
+    """
+    user_id = current_user.get("id")
+    role = current_user.get("role", "student")
+
+    if not student_id or student_id == user_id:
+        return user_id, False
+
+    if role != "teacher":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=forbidden_message,
+        )
+
+    teacher_code = current_user.get("classroomCode")
+    if not teacher_code:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Teacher does not have an active classroom assigned.",
+        )
+
+    student = await db.users.find_one(
+        {"id": student_id, "role": "student"},
+        {"_id": 0, "id": 1, "classroomJoined": 1},
+    )
+    if not student or student.get("classroomJoined") != teacher_code:
+        logger.warning(
+            "Unauthorized teacher reading access attempt: teacher=%s student=%s",
+            user_id,
+            student_id,
+        )
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Access denied: Student is not enrolled in your classroom.",
+        )
+
+    return student_id, True
 
 
 @router.get("/recommendation", response_model=ReadingRecommendationResponse)
@@ -200,28 +246,11 @@ async def get_sessions(
     Teachers may view sessions for students enrolled in their classroom.
     """
     _check_feature_flag()
-    user_id = current_user.get("id")
-    role = current_user.get("role", "student")
-
-    target_learner_id = user_id
-    if student_id and student_id != user_id:
-        if role != "teacher":
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Students are not authorized to view other students' reading sessions."
-            )
-        # Verify teacher authorization
-        teacher_code = current_user.get("classroomCode")
-        student = await db.users.find_one(
-            {"id": student_id, "classroomJoined": teacher_code},
-            {"_id": 0}
-        )
-        if not student:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Student not found in your assigned classroom."
-            )
-        target_learner_id = student_id
+    target_learner_id, _ = await _resolve_authorized_learner_id(
+        current_user=current_user,
+        student_id=student_id,
+        forbidden_message="Students are not authorized to view other students' reading sessions.",
+    )
 
     try:
         sessions = await get_learner_sessions(learner_id=target_learner_id, limit=limit, skip=skip)
@@ -249,27 +278,11 @@ async def get_reading_stats(
     Includes words read, total minutes, average comprehension accuracy, and trend analysis.
     """
     _check_feature_flag()
-    user_id = current_user.get("id")
-    role = current_user.get("role", "student")
-
-    target_learner_id = user_id
-    if student_id and student_id != user_id:
-        if role != "teacher":
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Students cannot view stats for other learners."
-            )
-        teacher_code = current_user.get("classroomCode")
-        student = await db.users.find_one(
-            {"id": student_id, "classroomJoined": teacher_code},
-            {"_id": 0}
-        )
-        if not student:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Student not found in your assigned classroom."
-            )
-        target_learner_id = student_id
+    target_learner_id, _ = await _resolve_authorized_learner_id(
+        current_user=current_user,
+        student_id=student_id,
+        forbidden_message="Students cannot view stats for other learners.",
+    )
 
     try:
         stats = await get_learner_reading_stats(learner_id=target_learner_id)
@@ -341,36 +354,16 @@ async def get_speech_analysis(
     _check_feature_flag()
     _check_speech_feature_flag()
 
-    user_id = current_user.get("id")
-    role = current_user.get("role", "student")
-
-    target_learner_id = user_id
-    is_teacher = False
-
-    if student_id and student_id != user_id:
-        if role != "teacher":
-            raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="Students cannot access speech analyses for other learners."
-            )
-        teacher_code = current_user.get("classroomCode")
-        student = await db.users.find_one(
-            {"id": student_id, "classroomJoined": teacher_code},
-            {"_id": 0}
-        )
-        if not student:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Student not found in your assigned classroom."
-            )
-        target_learner_id = student_id
-        is_teacher = True
+    target_learner_id, _ = await _resolve_authorized_learner_id(
+        current_user=current_user,
+        student_id=student_id,
+        forbidden_message="Students cannot access speech analyses for other learners.",
+    )
 
     try:
         analysis = await get_speech_analysis_for_session(
             session_id=session_id,
             learner_id=target_learner_id,
-            is_teacher=is_teacher,
         )
         if not analysis:
             raise HTTPException(

@@ -17,6 +17,7 @@ import logging
 from datetime import datetime, timezone
 from typing import Optional, Dict, Any, List, Tuple
 from fastapi import HTTPException, status
+from pymongo.errors import DuplicateKeyError
 
 from database.database import db
 from models.v2_parent import (
@@ -142,6 +143,36 @@ async def generate_invitation_code(student_id: str, creator_id: str, creator_rol
     }
 
 
+async def _release_claimed_invitation(invitation_id: str, parent_id: str, claimed_at: int) -> None:
+    """
+    Conditionally restores an invitation back to 'active' if creating the parent link
+    failed immediately after claiming. Matches the exact caller claim fields so it can
+    never overwrite another parent's claim or an expired/revoked invitation.
+    """
+    try:
+        await db.parent_invitations.update_one(
+            {
+                "id": invitation_id,
+                "status": "used",
+                "usedByParentId": parent_id,
+                "usedAt": claimed_at,
+            },
+            {
+                "$set": {
+                    "status": "active",
+                    "usedAt": None,
+                    "usedByParentId": None,
+                }
+            },
+        )
+    except Exception as e:
+        logger.warning(
+            "Failed to release claimed invitation %s after link insert error: %s",
+            invitation_id,
+            type(e).__name__,
+        )
+
+
 async def claim_invitation_code(parent_user: dict, code: str, relationship: str = "parent") -> ParentLinkItem:
     """
     Redeems a valid invitation code to immediately establish an active parent-student link.
@@ -177,22 +208,48 @@ async def claim_invitation_code(parent_user: dict, code: str, relationship: str 
     student_id = invitation["studentId"]
     parent_id = parent_user["id"]
 
-    # Check for existing active link
+    if student_id == parent_id:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Cannot link an account to itself."
+        )
+
+    # Check for any existing link on the unique (parentId, studentId) pair before claiming
     existing_link = await db.parent_links.find_one(
-        {"parentId": parent_id, "studentId": student_id, "status": "active"},
+        {"parentId": parent_id, "studentId": student_id},
         {"_id": 0}
     )
     if existing_link:
+        if existing_link.get("status") == "active":
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="You are already actively connected to this learner."
+            )
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="You are already actively connected to this learner."
+            detail="A relationship link already exists for this parent and learner."
         )
 
-    # Mark invitation as used (atomically)
-    await db.parent_invitations.update_one(
-        {"id": invitation["id"]},
-        {"$set": {"status": "used", "usedAt": now, "usedByParentId": parent_id}}
+    # Atomically claim invitation: only active, unexpired invitations may be redeemed once
+    claim_result = await db.parent_invitations.update_one(
+        {
+            "id": invitation["id"],
+            "status": "active",
+            "expiresAt": {"$gte": now},
+        },
+        {
+            "$set": {
+                "status": "used",
+                "usedAt": now,
+                "usedByParentId": parent_id,
+            }
+        },
     )
+    if not claim_result or getattr(claim_result, "modified_count", 0) != 1:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This invitation code has already been used or expired."
+        )
 
     # Create active parent link
     link_id = str(uuid.uuid4())
@@ -213,7 +270,17 @@ async def claim_invitation_code(parent_user: dict, code: str, relationship: str 
         "revokedAt": None,
         "revokedBy": None,
     }
-    await db.parent_links.insert_one(link_doc)
+    try:
+        await db.parent_links.insert_one(link_doc)
+    except DuplicateKeyError:
+        await _release_claimed_invitation(invitation["id"], parent_id, now)
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="A relationship link already exists for this parent and learner."
+        )
+    except Exception:
+        await _release_claimed_invitation(invitation["id"], parent_id, now)
+        raise
 
     # Insert notification for student
     await db.notifications.insert_one({
@@ -324,9 +391,43 @@ async def request_student_link(parent_user: dict, student_identifier: str, relat
     )
 
 
+async def _verify_student_or_classroom_teacher(actor_user: dict, student_id: str, action: str) -> None:
+    """
+    Verifies that actor_user is either the target student themselves or a teacher
+    whose non-empty classroomCode matches the student's classroomJoined.
+    """
+    user_id = actor_user.get("id")
+    user_role = actor_user.get("role", "student")
+
+    if user_id == student_id and user_role == "student":
+        return
+
+    if user_role == "teacher":
+        teacher_code = actor_user.get("classroomCode")
+        if teacher_code:
+            student = await db.users.find_one(
+                {"id": student_id, "role": "student"},
+                {"_id": 0, "id": 1, "classroomJoined": 1},
+            )
+            if student and student.get("classroomJoined") == teacher_code:
+                return
+
+    logger.warning(
+        "Unauthorized parent request %s attempt: actor=%s role=%s student=%s",
+        action,
+        user_id,
+        user_role,
+        student_id,
+    )
+    raise HTTPException(
+        status_code=status.HTTP_403_FORBIDDEN,
+        detail=f"You are not authorized to {action} this link request."
+    )
+
+
 async def approve_link_request(approver_user: dict, request_id: str) -> ParentLinkItem:
     """
-    Student or assigned teacher approves a pending parent link request.
+    Student or assigned classroom teacher approves a pending parent link request.
     """
     link = await db.parent_links.find_one({"id": request_id}, {"_id": 0})
     if not link:
@@ -341,26 +442,9 @@ async def approve_link_request(approver_user: dict, request_id: str) -> ParentLi
             detail=f"Cannot approve request with status '{link.get('status')}'."
         )
 
-    # Authorization: approver must be the student or student's teacher
     user_id = approver_user.get("id")
-    user_role = approver_user.get("role")
     student_id = link["studentId"]
-
-    is_authorized = False
-    if user_id == student_id:
-        is_authorized = True
-    elif user_role == "teacher":
-        # Check if student is in this teacher's classroom
-        teacher_code = approver_user.get("classroomCode")
-        student = await db.users.find_one({"id": student_id}, {"_id": 0, "classroomJoined": 1})
-        if student and student.get("classroomJoined") == teacher_code:
-            is_authorized = True
-
-    if not is_authorized:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="You are not authorized to approve this link request."
-        )
+    await _verify_student_or_classroom_teacher(approver_user, student_id, "approve")
 
     now = int(time.time())
     await db.parent_links.update_one(
@@ -394,7 +478,7 @@ async def approve_link_request(approver_user: dict, request_id: str) -> ParentLi
 
 async def reject_link_request(approver_user: dict, request_id: str) -> Dict[str, Any]:
     """
-    Student or assigned teacher rejects a pending parent link request.
+    Student or assigned classroom teacher rejects a pending parent link request.
     """
     link = await db.parent_links.find_one({"id": request_id}, {"_id": 0})
     if not link:
@@ -403,17 +487,19 @@ async def reject_link_request(approver_user: dict, request_id: str) -> Dict[str,
             detail="Link request not found."
         )
 
+    if link.get("status") != "pending":
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Cannot reject request with status '{link.get('status')}'."
+        )
+
     user_id = approver_user.get("id")
     student_id = link["studentId"]
-    if user_id != student_id and approver_user.get("role") != "teacher":
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="You are not authorized to reject this link request."
-        )
+    await _verify_student_or_classroom_teacher(approver_user, student_id, "reject")
 
     now = int(time.time())
     await db.parent_links.update_one(
-        {"id": request_id},
+        {"id": request_id, "status": "pending"},
         {"$set": {"status": "rejected", "revokedAt": now, "revokedBy": user_id}}
     )
 

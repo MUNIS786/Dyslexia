@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 from services.screening_analyzer import analyze_screening
 from database.database import db
-from deps.deps import get_current_user_optional
+from deps.deps import get_current_user
 
 router = APIRouter(tags=["screening"])
 
@@ -27,20 +27,19 @@ class ScreeningReq(BaseModel):
 @router.post("/screening")
 async def screening(req: ScreeningReq, authorization: Optional[str] = Header(None)):
     """Quick screening — for full DST-aligned test use /dyslexia-test/submit."""
+    user = await get_current_user(authorization)
     if not req.answers:
         raise HTTPException(400, "No answers provided")
 
     result = analyze_screening([a.model_dump() for a in req.answers], req.method or "combined")
 
-    user = await get_current_user_optional(authorization)
-    if user:
-        await db.users.update_one(
-            {"id": user["id"]},
-            {"$set": {"readingProfile": {
-                "type": result["type"],
-                "level": result["level"],
-                "score": result["score"],
-                "recommendation": result["recommendation"],
-            }}},
-        )
+    await db.users.update_one(
+        {"id": user["id"]},
+        {"$set": {"readingProfile": {
+            "type": result["type"],
+            "level": result["level"],
+            "score": result["score"],
+            "recommendation": result["recommendation"],
+        }}},
+    )
     return result

@@ -106,6 +106,42 @@ def _default_reading_profile() -> dict:
 
 # ─── Indexes ────────────────────────────────────────────────────────────────
 
+async def _ensure_ttl_index(collection, field_name: str, expire_after_seconds: int = 0) -> bool:
+    """
+    Idempotently ensures a single-field ascending TTL index exists on `field_name`.
+    If an existing single-field index on `field_name` lacks the expected
+    `expireAfterSeconds` option, replaces ONLY that index without touching others.
+    Returns True if the TTL index is confirmed/created, False otherwise.
+    """
+    expected_key = [(field_name, 1)]
+    try:
+        existing_indexes = await collection.index_information()
+    except Exception as e:
+        logger.warning("Could not inspect indexes on %s: %s", getattr(collection, "name", collection), type(e).__name__)
+        existing_indexes = None
+
+    if isinstance(existing_indexes, dict):
+        for idx_name, idx_spec in existing_indexes.items():
+            if idx_name == "_id_":
+                continue
+            key = list(idx_spec.get("key") or [])
+            if key == expected_key:
+                if idx_spec.get("expireAfterSeconds") == expire_after_seconds:
+                    return True
+                logger.info(
+                    "Replacing non-TTL index '%s' on %s.%s with TTL index (expireAfterSeconds=%d)",
+                    idx_name,
+                    getattr(collection, "name", "collection"),
+                    field_name,
+                    expire_after_seconds,
+                )
+                await collection.drop_index(idx_name)
+                break
+
+    await collection.create_index(expected_key, expireAfterSeconds=expire_after_seconds)
+    return True
+
+
 async def init_db():
     try:
         await asyncio.wait_for(client.admin.command("ping"), timeout=2.0)
@@ -265,6 +301,9 @@ async def init_db():
         await db.email_verifications.create_index("tokenHash", unique=True)
         await db.email_verifications.create_index("userId")
         await db.email_verifications.create_index([("expiresAt", 1)])
+        await db.sse_tickets.create_index("ticketHash", unique=True)
+        await db.sse_tickets.create_index("userId")
+        await _ensure_ttl_index(db.sse_tickets, "expiresAt", expire_after_seconds=0)
     except Exception:
         pass
 

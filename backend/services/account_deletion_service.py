@@ -191,6 +191,7 @@ async def _cleanup_student_records(student_id: str, db: Any) -> None:
     await db.notifications.delete_many({"userId": student_id})
     await db.password_resets.delete_many({"userId": student_id})
     await db.email_verifications.delete_many({"userId": student_id})
+    await db.sse_tickets.delete_many({"userId": student_id})
 
 
 async def _cleanup_parent_records(parent_id: str, db: Any) -> None:
@@ -210,6 +211,7 @@ async def _cleanup_parent_records(parent_id: str, db: Any) -> None:
     # 3. Security Tokens
     await db.password_resets.delete_many({"userId": parent_id})
     await db.email_verifications.delete_many({"userId": parent_id})
+    await db.sse_tickets.delete_many({"userId": parent_id})
 
 
 async def _cleanup_teacher_records(teacher_id: str, classroom_code: Optional[str], db: Any) -> None:
@@ -243,6 +245,7 @@ async def _cleanup_teacher_records(teacher_id: str, classroom_code: Optional[str
     # 6. Security Tokens
     await db.password_resets.delete_many({"userId": teacher_id})
     await db.email_verifications.delete_many({"userId": teacher_id})
+    await db.sse_tickets.delete_many({"userId": teacher_id})
 
 
 async def _cleanup_generic_user_records(user_id: str, db: Any) -> None:
@@ -252,3 +255,4 @@ async def _cleanup_generic_user_records(user_id: str, db: Any) -> None:
     await db.notifications.delete_many({"userId": user_id})
     await db.password_resets.delete_many({"userId": user_id})
     await db.email_verifications.delete_many({"userId": user_id})
+    await db.sse_tickets.delete_many({"userId": user_id})

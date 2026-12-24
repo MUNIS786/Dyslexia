@@ -175,7 +175,7 @@ class TestPhase11ParentPortal(unittest.TestCase):
 
         mock_db.parent_invitations.find_one = AsyncMock(return_value=mock_invitation)
         mock_db.parent_links.find_one = AsyncMock(return_value=None)  # No existing link
-        mock_db.parent_invitations.update_one = AsyncMock(return_value=None)
+        mock_db.parent_invitations.update_one = AsyncMock(return_value=MagicMock(modified_count=1))
         mock_db.parent_links.insert_one = AsyncMock(return_value=None)
         mock_db.notifications.insert_one = AsyncMock(return_value=None)
 

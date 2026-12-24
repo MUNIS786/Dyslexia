@@ -548,7 +548,7 @@ class Phase19ReleaseValidationTests(unittest.IsolatedAsyncioTestCase):
         }
 
         mock_db.parent_invitations.find_one = AsyncMock(return_value=invitation_doc)
-        mock_db.parent_invitations.update_one = AsyncMock(return_value=MagicMock())
+        mock_db.parent_invitations.update_one = AsyncMock(return_value=MagicMock(modified_count=1))
         mock_db.parent_links.insert_one = AsyncMock(return_value=MagicMock())
         mock_db.parent_links.find_one = AsyncMock(side_effect=[None, active_link_doc, active_link_doc])
         mock_db.parent_links.find.return_value = make_cursor_mock([active_link_doc])

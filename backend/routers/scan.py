@@ -3,9 +3,10 @@ Scan — OCR for images/PDFs. Both students (personal library) and teachers (cre
 """
 import os
 import uuid
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException
+from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
 from pathlib import Path
 
+from deps.deps import get_current_user
 from services.ocr_service import ocr_image, preprocess_image
 
 UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
@@ -19,6 +20,7 @@ ALLOWED = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp", ".pdf"}
 async def scan(
     file: UploadFile = File(...),
     language: str = Form("english"),
+    current_user: dict = Depends(get_current_user),
 ):
     if not file.filename:
         raise HTTPException(400, "Empty filename")

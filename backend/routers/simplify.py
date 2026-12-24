@@ -14,7 +14,7 @@ from typing import Optional, List
 from services.ai_service import simplify_with_ai, convert_notes_offline
 from services.offline_simplifier import simplify_offline
 from services.personalization import personalize_output
-from deps.deps import get_current_user_optional
+from deps.deps import get_current_user
 from database.database import db
 
 router = APIRouter(tags=["simplify"])
@@ -36,14 +36,13 @@ class NotesConvertReq(BaseModel):
     profile_types: Optional[List[str]] = None
 
 
-async def _resolve_profile_types(explicit: Optional[List[str]], authorization: Optional[str]) -> List[str]:
+def _resolve_profile_types(explicit: Optional[List[str]], user: Optional[dict]) -> List[str]:
     """Use client-supplied profile types if given, otherwise look up the
-    logged-in user's stored reading profile (single type + any recorded
+    authenticated user's stored reading profile (single type + any recorded
     multi-label active profiles)."""
     if explicit:
         return explicit
 
-    user = await get_current_user_optional(authorization)
     if not user:
         return []
 
@@ -65,6 +64,7 @@ async def _resolve_profile_types(explicit: Optional[List[str]], authorization: O
 
 @router.post("/simplify")
 async def simplify(req: SimplifyReq, authorization: Optional[str] = Header(None)):
+    user = await get_current_user(authorization)
     text = (req.text or "").strip()
     if not text:
         raise HTTPException(400, "No text provided")
@@ -74,7 +74,7 @@ async def simplify(req: SimplifyReq, authorization: Optional[str] = Header(None)
         structured = simplify_offline(text)
         method = "offline"
 
-    profile_types = await _resolve_profile_types(req.profile_types, authorization)
+    profile_types = _resolve_profile_types(req.profile_types, user)
     personalization = personalize_output(structured, profile_types)
 
     return {
@@ -95,13 +95,14 @@ async def convert_notes(req: NotesConvertReq, authorization: Optional[str] = Hea
     Works fully offline with rule-based fallback.
     Used when student uploads their class notes for offline reading.
     """
+    user = await get_current_user(authorization)
     text = (req.text or "").strip()
     if not text:
         raise HTTPException(400, "No notes provided")
 
     data, method = await convert_notes_offline(text, req.language or "english")
 
-    profile_types = await _resolve_profile_types(req.profile_types, authorization)
+    profile_types = _resolve_profile_types(req.profile_types, user)
     personalization = personalize_output(data, profile_types)
 
     return {

@@ -204,7 +204,12 @@ async def create_invitation_code(
             )
         # Verify student is in this teacher's classroom
         teacher_code = current_user.get("classroomCode")
-        student = await db.users.find_one({"id": req.studentId, "classroomJoined": teacher_code}, {"_id": 0})
+        if not teacher_code:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Teacher does not have an active classroom assigned."
+            )
+        student = await db.users.find_one({"id": req.studentId, "role": "student", "classroomJoined": teacher_code}, {"_id": 0})
         if not student:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,

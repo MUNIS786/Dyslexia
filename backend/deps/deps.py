@@ -52,35 +52,54 @@ def verify_token(token: str) -> Optional[str]:
     return payload["sub"] if payload and "sub" in payload else None
 
 
-async def get_current_user_optional(authorization: Optional[str] = Header(None)):
-    """Returns user doc or None; never raises."""
+async def _resolve_user_and_token_version(authorization: Optional[str]):
+    """Decodes Bearer JWT and fetches user doc without passwordHash. Returns (user, token_version) or (None, None)."""
     from database.database import db
     if not authorization:
-        return None
+        return None, None
     token = authorization.replace("Bearer ", "").strip()
+    if not token:
+        return None, None
     payload = verify_token_payload(token)
     if not payload or not payload.get("sub"):
-        return None
+        return None, None
     uid = payload["sub"]
     user = await db.users.find_one({"id": uid}, {"_id": 0, "passwordHash": 0})
     if not user:
+        return None, None
+    token_v = payload.get("token_version", 1)
+    user["_token_version"] = token_v
+    return user, token_v
+
+
+def validate_active_user(user: Optional[dict], token_version: int = 1) -> dict:
+    """Centralized account-state and token_version guard. Raises 401/403 if inactive or invalidated."""
+    if not user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unauthorized")
+    if user.get("disabled", False) or user.get("deletionState") in ("pending", "deleted"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
+    db_token_v = user.get("token_version", 1)
+    if db_token_v > token_version:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session expired. Please sign in again.")
+    return user
+
+
+async def get_current_user_optional(authorization: Optional[str] = Header(None)):
+    """Returns active, non-invalidated user doc or None; never raises."""
+    user, token_v = await _resolve_user_and_token_version(authorization)
+    if not user:
         return None
-    user["_token_version"] = payload.get("token_version", 1)
+    if user.get("disabled", False) or user.get("deletionState") in ("pending", "deleted"):
+        return None
+    if user.get("token_version", 1) > token_v:
+        return None
     return user
 
 
 async def get_current_user(authorization: Optional[str] = Header(None)):
     """Returns user doc or raises 401/403."""
-    user = await get_current_user_optional(authorization)
-    if not user:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unauthorized")
-    if user.get("disabled", False) or user.get("deletionState") in ("pending", "deleted"):
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account disabled")
-    token_v = user.get("_token_version", 1)
-    db_token_v = user.get("token_version", 1)
-    if db_token_v > token_v:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Session expired. Please sign in again.")
-    return user
+    user, token_v = await _resolve_user_and_token_version(authorization)
+    return validate_active_user(user, token_v if token_v is not None else 1)
 
 
 async def require_teacher(user: Any = Depends(get_current_user)):

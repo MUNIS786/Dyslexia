@@ -32,17 +32,32 @@ export function NotifProvider({ children }) {
 
   useEffect(() => {
     if (!token) return
+    let cancelled = false
+    let es = null
+
     fetchNotifs()
-    const url = notifAPI.streamUrl()
-    const es = new EventSource(url)
-    es.onmessage = (e) => {
+
+    const connectStream = async () => {
       try {
-        const notif = JSON.parse(e.data)
-        setNotifs((prev) => [notif, ...prev])
-        setUnread((prev) => prev + 1)
+        const res = await notifAPI.createStreamTicket()
+        if (cancelled || !res?.ticket) return
+        es = new EventSource(notifAPI.streamUrl(res.ticket))
+        es.onmessage = (e) => {
+          try {
+            const notif = JSON.parse(e.data)
+            setNotifs((prev) => [notif, ...prev])
+            setUnread((prev) => prev + 1)
+          } catch {}
+        }
       } catch {}
     }
-    return () => es.close()
+
+    connectStream()
+
+    return () => {
+      cancelled = true
+      if (es) es.close()
+    }
   }, [token, fetchNotifs])
 
   return (

@@ -42,7 +42,7 @@ from fastapi import APIRouter, HTTPException, Header
 from pydantic import BaseModel
 
 from database.database import db
-from deps.deps import get_current_user_optional, get_current_user
+from deps.deps import get_current_user
 from services.screening_analyzer import analyze_screening
 
 router = APIRouter(prefix="/dyslexia-test", tags=["dyslexia-test"])
@@ -851,6 +851,7 @@ class ScreeningSubmitReq(BaseModel):
 @router.post("/submit")
 async def submit_screening(req: ScreeningSubmitReq, authorization: Optional[str] = Header(None)):
     """Submit screening answers and get full clinical-style report."""
+    user = await get_current_user(authorization)
     if not req.answers:
         raise HTTPException(400, "No answers provided")
 
@@ -894,8 +895,7 @@ async def submit_screening(req: ScreeningSubmitReq, authorization: Optional[str]
     except Exception:
         result["source"] = "rule_based"
 
-    # Save result to DB if user is logged in
-    user = await get_current_user_optional(authorization)
+    # Save result to DB for the authenticated student
     if user:
         now = int(time.time())
         band = req.age_band if req.age_band in AGE_BANDS else _resolve_age_band(req.student_age)

@@ -368,17 +368,17 @@ async def simplify_with_ai(text: str, language: str = "english") -> tuple[Option
             "highlights": data.get("highlights", [])[:8],
         }, source
     except Exception as e:
-        logger.warning("Simplify response failed to parse as JSON: %s | raw=%s", e, raw[:200])
+        logger.warning("Simplify response failed to parse as JSON: %s | chars=%d", e, len(raw))
         return None, "offline"
 
 
 async def generate_lesson_plan(student_name: str, profile: str, subject: str, language: str) -> str:
     prompt = (
-        f"Student: {student_name}\n"
+        "Student: Learner\n"
         f"Reading Profile: {profile}\n"
         f"Subject: {subject}\n"
         f"Language: {language}\n\n"
-        f"Generate a 30-minute lesson plan with specific activities for this profile."
+        "Generate a 30-minute lesson plan with specific activities for this profile."
     )
     raw, _ = await _call_ai(LESSON_PLAN_PROMPT, prompt)
     if raw:
@@ -482,12 +482,11 @@ async def chat_reply(message: str, history: list, user_context: dict = None) -> 
     system = CHATBOT_SYSTEM
     if user_context:
         profile = user_context.get("readingProfile") or {}
-        name = user_context.get("name", "Student")
         d_type = profile.get("type", "")
         lang = (user_context.get("languages") or ["english"])[0]
         if d_type:
             system += (
-                f"\n\nStudent context: Name={name}, Dyslexia type={d_type}, "
+                f"\n\nLearner context: Dyslexia type={d_type}, "
                 f"Language={lang}. Tailor all advice to {d_type}."
             )
 
@@ -511,7 +510,7 @@ async def chat_reply(message: str, history: list, user_context: dict = None) -> 
 async def generate_ai_plan(screening_result: dict, progress: dict, user: dict) -> Optional[dict]:
     """Generate personalized learning plan from screening + progress data."""
     prompt = (
-        f"Student: {user.get('name', 'Student')}, Age group: school-age\n"
+        "Student: Learner, Age group: school-age\n"
         f"Dyslexia Type: {screening_result.get('type', 'Unknown')}\n"
         f"Severity Level: {screening_result.get('level', 'moderate')}\n"
         f"Screening Score: {screening_result.get('score', 0)}/100\n"
@@ -535,7 +534,7 @@ async def generate_ai_plan(screening_result: dict, progress: dict, user: dict) -
 async def generate_progress_suggestion(progress: dict, plan: dict, user: dict) -> Optional[dict]:
     """Analyze progress and suggest plan adaptations."""
     prompt = (
-        f"Student: {user.get('name', 'Student')}\n"
+        "Student: Learner\n"
         f"Dyslexia type: {(user.get('readingProfile') or {}).get('type', 'Unknown')}\n"
         f"Current avg comprehension: {progress.get('avgComprehension', 0)}%\n"
         f"Docs scanned this week: {progress.get('docsScanned', 0)}\n"

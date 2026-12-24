@@ -446,17 +446,24 @@ class TestTutorAPIEndpointsAndSecurity(unittest.TestCase):
             self.assertIn("Students can only access their own tutor context", res.json()["detail"])
             app.dependency_overrides.clear()
 
+    @patch("routers.v2_tutor.db")
     @patch("routers.v2_tutor.build_tutor_context", new_callable=AsyncMock)
-    def test_teacher_can_access_student_context(self, mock_ctx):
+    def test_teacher_can_access_student_context(self, mock_ctx, mock_db):
         mock_ctx.return_value = TutorContext(
             learnerId="student-2",
             displayName="Student Two",
             learningLevel=3,
         )
+        mock_db.users.find_one = AsyncMock(return_value={
+            "id": "student-2",
+            "role": "student",
+            "classroomJoined": "CLASS-99",
+        })
         with patch.object(settings, "V2_AI_TUTOR", True):
             app.dependency_overrides[get_current_user] = lambda: {
                 "id": "teacher-99",
                 "role": "teacher",
+                "classroomCode": "CLASS-99",
             }
             res = self.client.get("/api/v2/tutor/context?learnerId=student-2")
             self.assertEqual(res.status_code, 200)

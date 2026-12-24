@@ -16,8 +16,8 @@ request_id_ctx: ContextVar[str] = ContextVar("request_id", default="")
 # Regular expressions for sanitizing sensitive data from operational logs
 SENSITIVE_PATTERNS = [
     (re.compile(r"Bearer\s+([A-Za-z0-9_\-\.]+)", re.IGNORECASE), "Bearer [REDACTED]"),
-    (re.compile(r'("password"|"secret"|"token"|"apiKey"|"api_key"|"rawAudio")\s*:\s*"[^"]*"', re.IGNORECASE), r'\1: "[REDACTED]"'),
-    (re.compile(r'(password|secret|api_key|token)=([^&\s]+)', re.IGNORECASE), r'\1=[REDACTED]'),
+    (re.compile(r'("password"|"secret"|"token"|"ticket"|"apiKey"|"api_key"|"rawAudio")\s*:\s*"[^"]*"', re.IGNORECASE), r'\1: "[REDACTED]"'),
+    (re.compile(r'(password|secret|api_key|token|ticket)=([^&\s]+)', re.IGNORECASE), r'\1=[REDACTED]'),
 ]
 
 

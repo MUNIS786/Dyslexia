@@ -9,7 +9,7 @@ from typing import Optional, List, Dict, Any
 from fastapi import APIRouter, HTTPException, Header
 from pydantic import BaseModel
 
-from deps.deps import get_current_user_optional
+from deps.deps import get_current_user
 
 router = APIRouter(tags=["chat"])
 
@@ -130,7 +130,6 @@ def _build_personalization(user: dict) -> str:
     if not rp:
         return ""
 
-    name = user.get("name", "Student")
     lang = (user.get("languages") or ["english"])[0]
     d_type = rp.get("type", "")
     level = rp.get("level", "")
@@ -143,8 +142,8 @@ def _build_personalization(user: dict) -> str:
     adaptive = _adaptive_settings(d_type, weak_domains)
 
     lines = [
-        "\n\n--- STUDENT PROFILE ---",
-        f"Name: {name} | Language: {lang}",
+        "\n\n--- LEARNER CONTEXT ---",
+        f"Language: {lang}",
     ]
     if d_type:
         lines.append(f"Dyslexia profile: {d_type} (risk level: {level}, score: {score}/100)")
@@ -253,11 +252,10 @@ async def chat(req: ChatReq, authorization: Optional[str] = Header(None)):
     if not msg:
         raise HTTPException(400, "No message")
 
-    # Build personalized system prompt with full student context
-    user = await get_current_user_optional(authorization)
+    # Require authenticated active user before reading profile or calling Gemini
+    user = await get_current_user(authorization)
     system = SYSTEM_PROMPT
-    if user:
-        system += _build_personalization(user)
+    system += _build_personalization(user)
 
     # Build conversation history
     history = [{"role": m.role if m.role == "user" else "assistant", "content": m.content}

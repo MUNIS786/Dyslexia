@@ -20,11 +20,13 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from deps.deps import get_current_user
 from core.config import settings
+from database.database import db
 from models.v2_tutor import (
     TutorRequest,
     TutorResponse,
     TutorContext,
 )
+from services.parent.parent_service import verify_parent_student_access
 from services.learning.tutor_context import build_tutor_context
 from services.learning.tutor_service import (
     handle_tutor_chat,
@@ -90,9 +92,31 @@ async def get_tutor_context(
 
     target_learner_id = current_user["id"]
     if learnerId and learnerId != current_user["id"]:
-        # Only teachers can view context of other learners
         role = current_user.get("role", "student")
-        if role != "teacher":
+        if role == "teacher":
+            teacher_code = current_user.get("classroomCode")
+            if not teacher_code:
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Teacher does not have an active classroom assigned."
+                )
+            student = await db.users.find_one(
+                {"id": learnerId, "role": "student"},
+                {"_id": 0, "id": 1, "classroomJoined": 1}
+            )
+            if not student or student.get("classroomJoined") != teacher_code:
+                logger.warning(
+                    "Unauthorized teacher tutor context access attempt: teacher=%s student=%s",
+                    current_user["id"],
+                    learnerId,
+                )
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Access denied: Student is not enrolled in your classroom."
+                )
+        elif role == "parent":
+            await verify_parent_student_access(current_user["id"], learnerId)
+        else:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Students can only access their own tutor context."
@@ -107,6 +131,8 @@ async def get_tutor_context(
             language=language,
         )
         return ctx
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error fetching tutor context for learner {target_learner_id}: {e}")
         raise HTTPException(
