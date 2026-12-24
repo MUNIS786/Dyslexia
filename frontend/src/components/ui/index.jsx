@@ -4,10 +4,10 @@ import { useEffect, useRef } from 'react'
 export function Spinner({ size = 'md', className = '', color = 'primary' }) {
   const sz = {
     sm: 'w-4 h-4 border-2',
-    md: 'w-8 h-8 border-3',
+    md: 'w-8 h-8 border-[3px]',
     lg: 'w-12 h-12 border-4',
     xl: 'w-16 h-16 border-4',
-  }[size] || 'w-8 h-8 border-3'
+  }[size] || 'w-8 h-8 border-[3px]'
 
   const col = {
     primary: 'border-indigo-600',
@@ -143,7 +143,7 @@ export function Input({ label, error, helperText, id, className = '', rightAdorn
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="dyslexia-text font-bold text-sm text-slate-800">
+        <label htmlFor={inputId} className="font-sans font-bold text-sm text-slate-800">
           {label}
         </label>
       )}
@@ -155,7 +155,7 @@ export function Input({ label, error, helperText, id, className = '', rightAdorn
           className={`w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800
             focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors min-h-[44px]
             placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed
-            dyslexia-text ${rightAdornment ? 'pr-12' : ''} ${error ? 'border-rose-400 focus:border-rose-600 focus:ring-rose-100' : ''} ${className}`}
+            font-sans ${rightAdornment ? 'pr-12' : ''} ${error ? 'border-rose-400 focus:border-rose-600 focus:ring-rose-100' : ''} ${className}`}
           {...props}
         />
         {rightAdornment && (
@@ -184,7 +184,7 @@ export function Select({ label, options = [], error, helperText, id, className =
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={selectId} className="dyslexia-text font-bold text-sm text-slate-800">
+        <label htmlFor={selectId} className="font-sans font-bold text-sm text-slate-800">
           {label}
         </label>
       )}
@@ -196,7 +196,7 @@ export function Select({ label, options = [], error, helperText, id, className =
           className={`w-full appearance-none px-4 py-2.5 pr-10 rounded-xl border border-slate-200 bg-white text-slate-800
             focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors min-h-[44px]
             disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed
-            dyslexia-text ${error ? 'border-rose-400 focus:border-rose-600' : ''} ${className}`}
+            font-sans ${error ? 'border-rose-400 focus:border-rose-600' : ''} ${className}`}
           {...props}
         >
           {options.map((o) => (
@@ -227,7 +227,7 @@ export function Textarea({ label, error, helperText, id, className = '', rows = 
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={textareaId} className="dyslexia-text font-bold text-sm text-slate-800">
+        <label htmlFor={textareaId} className="font-sans font-bold text-sm text-slate-800">
           {label}
         </label>
       )}
@@ -239,7 +239,7 @@ export function Textarea({ label, error, helperText, id, className = '', rows = 
         className={`w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800
           focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors
           placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-400 disabled:cursor-not-allowed
-          dyslexia-text resize-none ${error ? 'border-rose-400 focus:border-rose-600' : ''} ${className}`}
+          font-sans resize-none ${error ? 'border-rose-400 focus:border-rose-600' : ''} ${className}`}
         {...props}
       />
       {error && (
@@ -321,13 +321,13 @@ export function StatCard({ icon, label, value, sub, color = 'indigo', className 
   }
   return (
     <Card className={`flex items-center gap-3 sm:gap-4 p-4 sm:p-5 ${className}`}>
-      <div className={`w-11 h-11 sm:w-13 sm:h-13 rounded-2xl flex items-center justify-center text-xl sm:text-2xl border shrink-0 ${colors[color] || colors.indigo}`}>
+      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl border shrink-0 ${colors[color] || colors.indigo}`}>
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-xs sm:text-sm font-medium text-slate-500 dyslexia-text truncate">{label}</p>
-        <p className="text-xl sm:text-2xl font-bold text-slate-800 dyslexia-text leading-tight">{value}</p>
-        {sub && <p className="text-xs text-slate-400 dyslexia-text mt-0.5 truncate">{sub}</p>}
+        <p className="text-xs sm:text-sm font-medium text-slate-500 font-sans leading-snug">{label}</p>
+        <p className="text-xl sm:text-2xl font-bold text-slate-800 font-sans leading-tight mt-0.5">{value}</p>
+        {sub && <p className="text-xs text-slate-400 font-sans mt-0.5 leading-snug">{sub}</p>}
       </div>
     </Card>
   )
@@ -414,7 +414,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }) {
       <div
         ref={dialogRef}
         tabIndex="-1"
-        className={`relative w-full ${sizeClasses} max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-modal border border-slate-200 p-4 sm:p-6 my-auto z-10 animate-in fade-in zoom-in-95 duration-150 outline-none`}
+        className={`relative w-full ${sizeClasses} max-w-[calc(100vw-1.5rem)] bg-white rounded-2xl shadow-modal border border-slate-200 p-4 sm:p-6 my-auto z-10 animate-pop-in outline-none`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">

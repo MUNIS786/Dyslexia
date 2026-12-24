@@ -84,7 +84,7 @@ export default function LanguageSelector({ variant = 'header', className = '' })
         <div
           role="listbox"
           aria-label={t('common.selectLanguage')}
-          className="absolute right-0 mt-2 w-44 rounded-2xl bg-white shadow-xl border border-slate-200 py-1.5 z-50 focus:outline-none animate-in fade-in zoom-in-95 duration-100"
+          className="absolute right-0 mt-2 w-44 rounded-2xl bg-white shadow-xl border border-slate-200 py-1.5 z-50 focus:outline-none animate-pop-in"
         >
           <div className="px-3 py-1 text-[11px] font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100 mb-1">
             {t('common.selectLanguage')}

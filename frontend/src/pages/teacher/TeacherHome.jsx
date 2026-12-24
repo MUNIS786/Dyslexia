@@ -18,6 +18,18 @@ const STATUS_LABEL = {
   not_screened: 'Not Screened',
 }
 
+const HONORIFICS = new Set(['mr', 'mr.', 'mrs', 'mrs.', 'ms', 'ms.', 'miss', 'dr', 'dr.', 'prof', 'prof.', 'shri', 'smt', 'smt.'])
+
+function getDisplayFirstName(fullName) {
+  if (!fullName || typeof fullName !== 'string') return 'Teacher'
+  const parts = fullName.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return 'Teacher'
+  if (parts.length > 1 && HONORIFICS.has(parts[0].toLowerCase())) {
+    return parts[1]
+  }
+  return parts[0]
+}
+
 export default function TeacherHome() {
   const { user } = useAuth()
   const navigate = useNavigate()
@@ -95,8 +107,8 @@ export default function TeacherHome() {
               <span>·</span>
               <span>{students.length} Enrolled</span>
             </div>
-            <h1 className="dyslexia-text text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Welcome, {user?.name?.split(' ')[0] || 'Teacher'}!
+            <h1 className="dyslexia-text text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Welcome, {getDisplayFirstName(user?.name)}!
             </h1>
             <p className="dyslexia-text text-white/85 text-sm max-w-xl">
               Track student comprehension, identify reading support needs early, and manage inclusive classroom assignments.
@@ -104,24 +116,24 @@ export default function TeacherHome() {
           </div>
 
           {/* Prominent Classroom Code Box */}
-          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 flex flex-col items-center md:items-end gap-2 shrink-0">
-            <span className="dyslexia-text text-xs uppercase tracking-wider text-white/80 font-bold">
+          <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 flex flex-col items-center md:items-end gap-2.5 shrink-0">
+            <span className="font-sans text-xs uppercase tracking-wider text-white/80 font-bold">
               Classroom Code
             </span>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-3xl font-black tracking-widest text-white drop-shadow-sm">
+            <div className="flex flex-wrap sm:flex-nowrap items-center justify-center md:justify-end gap-3 sm:gap-4">
+              <span className="font-mono text-2xl sm:text-3xl font-black tracking-widest text-white drop-shadow-sm whitespace-nowrap">
                 {classroomCode}
               </span>
               <button
                 type="button"
                 onClick={handleCopyCode}
-                className="px-3 py-1.5 rounded-xl bg-white text-indigo-700 hover:bg-white/90 text-xs font-bold transition-all shadow-sm flex items-center gap-1 focus:ring-2 focus:ring-white"
+                className="px-3.5 py-2 rounded-xl bg-white text-indigo-700 hover:bg-white/90 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 focus:ring-2 focus:ring-white whitespace-nowrap shrink-0"
                 aria-label="Copy classroom code"
               >
                 {copied ? '✅ Copied!' : '📋 Copy'}
               </button>
             </div>
-            <span className="dyslexia-text text-[11px] text-white/70">
+            <span className="font-sans text-[11px] text-white/75">
               Students join with this code
             </span>
           </div>
@@ -135,7 +147,7 @@ export default function TeacherHome() {
             icon="👥"
             label="Total Students"
             value={analytics.studentCount || students.length || 0}
-            color="primary"
+            color="indigo"
           />
           <StatCard
             icon="🧠"
@@ -147,13 +159,13 @@ export default function TeacherHome() {
             icon="🎯"
             label="Avg Comprehension"
             value={`${analytics.avgComprehension || 0}%`}
-            color="emerald"
+            color="green"
           />
           <StatCard
             icon="📝"
             label="Submission Rate"
             value={`${analytics.submissionRate || 0}%`}
-            color="primary"
+            color="indigo"
           />
         </div>
       )}
@@ -199,11 +211,12 @@ export default function TeacherHome() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>Students requiring guided support are highlighted in the student roster.</span>
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 text-xs text-slate-500">
+            <span className="min-w-0 leading-relaxed">Students requiring guided support are highlighted in the student roster.</span>
             <Button
               variant="outline"
               size="sm"
+              className="whitespace-nowrap shrink-0"
               onClick={() => navigate('/teacher/students')}
             >
               View Roster →

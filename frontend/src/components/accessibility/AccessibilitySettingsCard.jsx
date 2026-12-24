@@ -7,17 +7,27 @@
  * live English & Devanagari bilingual previews, and educational non-clinical safeguards.
  */
 import React, { useState } from 'react'
-import { useAccessibility } from '../../context/AccessibilityContext'
+import { useAccessibility, DEFAULT_ACCESSIBILITY_PREFERENCES } from '../../context/AccessibilityContext'
 import { useTranslation } from '../../i18n/I18nContext'
 import { Card, Button, Select } from '../ui'
 import toast from 'react-hot-toast'
 
 const FONT_OPTIONS = [
-  { value: 'Lexend, sans-serif', label: 'Lexend (Clean & Accessible)' },
+  { value: 'Lexend, sans-serif', label: 'Lexend (Default Reading Font)' },
   { value: 'OpenDyslexic, sans-serif', label: 'OpenDyslexic (Weighted Bottoms)' },
   { value: 'Comic Neue, cursive', label: 'Comic Neue (Friendly Letterforms)' },
+  { value: 'Inter, sans-serif', label: 'Inter (Clean UI Sans)' },
   { value: 'System, sans-serif', label: 'System Default' },
 ]
+
+function normalizeFontOption(fontVal) {
+  const lower = String(fontVal || '').toLowerCase()
+  if (lower.startsWith('opendyslexic')) return 'OpenDyslexic, sans-serif'
+  if (lower.startsWith('comic')) return 'Comic Neue, cursive'
+  if (lower.startsWith('inter')) return 'Inter, sans-serif'
+  if (lower.startsWith('system')) return 'System, sans-serif'
+  return 'Lexend, sans-serif'
+}
 
 const BG_THEMES = [
   { bg: '#F8FAFC', text: '#1E293B', label: 'Modern Slate (Default)' },
@@ -33,7 +43,10 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
   const { t, locale } = useTranslation()
 
   // Local draft state for immediate live preview
-  const [draft, setDraft] = useState({ ...preferences })
+  const [draft, setDraft] = useState({
+    ...preferences,
+    font: normalizeFontOption(preferences.font),
+  })
   const [previewLanguage, setPreviewLanguage] = useState(locale === 'mr' ? 'mr' : locale === 'hi' ? 'hi' : 'en')
 
   const setField = (key, val) => {
@@ -57,7 +70,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
     if (confirm(t('accessibility.confirmReset', 'Reset all reading settings back to defaults?'))) {
       await resetDefaults()
       toast.success(t('accessibility.resetSuccess', 'Settings restored to defaults.'))
-      setDraft({ ...preferences })
+      setDraft({ ...DEFAULT_ACCESSIBILITY_PREFERENCES })
     }
   }
 

@@ -11,11 +11,11 @@ import { accessibilityV2API } from '../api/v2/client'
 import { useAuth } from './AuthContext'
 
 export const DEFAULT_ACCESSIBILITY_PREFERENCES = {
-  font: 'OpenDyslexic, Lexend, sans-serif',
+  font: 'Lexend, sans-serif',
   fontSize: 18,
-  lineSpacing: 2.0,
-  letterSpacing: 0.08,
-  wordSpacing: 0.05,
+  lineSpacing: 1.75,
+  letterSpacing: 0.02,
+  wordSpacing: 0.04,
   contentWidth: 'standard', // 'standard' (max-w-4xl) | 'narrow' (max-w-xl) | 'compact' (max-w-2xl)
   bgColor: '#F8FAFC',
   textColor: '#1E293B',
@@ -42,7 +42,17 @@ export function applyAccessibilityDOM(prefs = {}) {
   const body = document.body
 
   if (prefs.font) {
-    const fontVal = prefs.font.includes(',') ? prefs.font : `${prefs.font}, Lexend, sans-serif`
+    const raw = String(prefs.font).trim()
+    let fontVal = raw
+    if (!raw.includes(',')) {
+      if (raw.toLowerCase().includes('opendyslexic')) {
+        fontVal = 'OpenDyslexic, Lexend, Arial, sans-serif'
+      } else if (raw.toLowerCase().includes('lexend')) {
+        fontVal = 'Lexend, Arial, sans-serif'
+      } else {
+        fontVal = `${raw}, Lexend, Arial, sans-serif`
+      }
+    }
     root.style.setProperty('--font-family', fontVal)
   }
   if (prefs.fontSize) {
@@ -70,12 +80,12 @@ export function applyAccessibilityDOM(prefs = {}) {
   }
   if (prefs.rulerColor) {
     const colorMap = {
-      amber: '#E8A020',
+      amber: '#F59E0B',
       cyan: '#06b6d4',
       yellow: '#eab308',
       gray: '#6b7280',
     }
-    root.style.setProperty('--ruler-color', colorMap[prefs.rulerColor] || '#E8A020')
+    root.style.setProperty('--ruler-color', colorMap[prefs.rulerColor] || '#F59E0B')
   }
 
   // High contrast & reduced motion toggles
