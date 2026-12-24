@@ -33,7 +33,7 @@ setup_logging(settings.LOG_LEVEL)
 from routers import auth, scan, simplify, screening, library, progress
 from routers import chat, teacher, classroom, assignments, notifications
 from routers import ai_plan, dyslexia_test, daily_tasks
-from routers import version, health, v2_learner, v2_learning, v2_reading, v2_tutor, v2_teacher_analytics, v2_intervention, v2_gamification, v2_multilingual, v2_parent, v2_accessibility, v2_learning_insights, v2_learning_recommendations, v2_personalized_content, v2_content_authoring
+from routers import version, health, v2_learner, v2_learning, v2_reading, v2_tutor, v2_teacher_analytics, v2_intervention, v2_gamification, v2_multilingual, v2_parent, v2_consent, v2_accessibility, v2_learning_insights, v2_learning_recommendations, v2_personalized_content, v2_content_authoring
 from database.database import init_db, client
 
 if not os.environ.get("GEMINI_API_KEY", "").strip():
@@ -108,6 +108,7 @@ app.include_router(v2_intervention.router, prefix="/api")
 app.include_router(v2_gamification.router, prefix="/api")
 app.include_router(v2_multilingual.router, prefix="/api")
 app.include_router(v2_parent.router, prefix="/api")
+app.include_router(v2_consent.router, prefix="/api")
 app.include_router(v2_accessibility.router, prefix="/api")
 app.include_router(v2_learning_insights.router, prefix="/api")
 app.include_router(v2_learning_recommendations.router, prefix="/api")

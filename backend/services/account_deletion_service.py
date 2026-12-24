@@ -192,6 +192,7 @@ async def _cleanup_student_records(student_id: str, db: Any) -> None:
     await db.password_resets.delete_many({"userId": student_id})
     await db.email_verifications.delete_many({"userId": student_id})
     await db.sse_tickets.delete_many({"userId": student_id})
+    await db.consent_verification_challenges.delete_many({"studentId": student_id})
 
 
 async def _cleanup_parent_records(parent_id: str, db: Any) -> None:
@@ -212,6 +213,7 @@ async def _cleanup_parent_records(parent_id: str, db: Any) -> None:
     await db.password_resets.delete_many({"userId": parent_id})
     await db.email_verifications.delete_many({"userId": parent_id})
     await db.sse_tickets.delete_many({"userId": parent_id})
+    await db.consent_verification_challenges.delete_many({"parentId": parent_id})
 
 
 async def _cleanup_teacher_records(teacher_id: str, classroom_code: Optional[str], db: Any) -> None:

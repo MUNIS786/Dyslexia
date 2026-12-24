@@ -12,6 +12,13 @@ from .consent_service import (
     record_consent_decision,
     mark_consent_record_verified,
 )
+from .verification_service import (
+    notify_parent_consent_request,
+    start_email_otp_challenge,
+    confirm_email_otp_challenge,
+    record_school_attestation,
+    get_verification_status,
+)
 
 __all__ = [
     "record_consent_audit_event",
@@ -23,4 +30,9 @@ __all__ = [
     "is_consent_active_and_valid",
     "record_consent_decision",
     "mark_consent_record_verified",
+    "notify_parent_consent_request",
+    "start_email_otp_challenge",
+    "confirm_email_otp_challenge",
+    "record_school_attestation",
+    "get_verification_status",
 ]

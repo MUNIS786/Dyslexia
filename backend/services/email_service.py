@@ -135,3 +135,168 @@ class EmailService:
 
         logger.info("Unknown EMAIL_PROVIDER '%s'. Email recorded in memory.", provider)
         return True
+
+    @classmethod
+    def send_guardian_otp_email(
+        cls,
+        to_email: str,
+        otp_code: str,
+        purpose_label: str,
+        expires_minutes: int = 10,
+    ) -> Dict[str, str]:
+        """
+        Dispatches a guardian verification OTP email and returns an honest delivery
+        status without pretending a message was delivered over SMTP when unconfigured.
+        Never logs raw OTP values.
+        """
+        subject = "DyslexAid — Guardian Verification Code"
+        text_body = (
+            f"Hello,\n\n"
+            f"A guardian verification request was initiated for: {purpose_label}.\n"
+            f"Your one-time verification code is: {otp_code}\n\n"
+            f"This code expires in {expires_minutes} minutes and can be used only once.\n"
+            f"If you did not initiate this request, you can safely ignore this message.\n\n"
+            f"— The DyslexAid Team"
+        )
+        html_body = (
+            f"<div style='font-family: sans-serif; max-width: 560px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;'>"
+            f"<h2 style='color: #4f46e5; margin-top: 0;'>DyslexAid Guardian Verification</h2>"
+            f"<p>A guardian verification request was initiated for: <strong>{purpose_label}</strong>.</p>"
+            f"<p style='font-size: 28px; letter-spacing: 6px; font-weight: bold; color: #1e293b; margin: 20px 0;'>{otp_code}</p>"
+            f"<p style='font-size: 13px; color: #64748b;'>This code expires in {expires_minutes} minutes and can be used only once.</p>"
+            f"<p style='font-size: 12px; color: #94a3b8;'>Email verification confirms mailbox access only and does not replace legally mandated identity verification.</p>"
+            f"</div>"
+        )
+        provider = settings.EMAIL_PROVIDER.lower()
+        if provider in ("console", "mock", "test"):
+            _dispatched_emails.append({
+                "to": to_email,
+                "subject": subject,
+                "category": "guardian_otp",
+                "text": text_body,
+            })
+            logger.info(
+                "[EMAIL DISPATCH - %s] category=guardian_otp | otp=[REDACTED_OTP]",
+                provider.upper(),
+            )
+            return {
+                "status": "recorded_console",
+                "message": "Email provider is in console/dev mode; OTP was not sent via SMTP.",
+            }
+
+        if provider == "smtp":
+            if not settings.SMTP_HOST:
+                logger.warning("SMTP requested for guardian OTP but SMTP_HOST is not configured.")
+                return {
+                    "status": "failed_not_configured",
+                    "message": "SMTP email delivery is not configured on the server.",
+                }
+            try:
+                msg = MIMEMultipart("alternative")
+                msg["Subject"] = subject
+                msg["From"] = settings.EMAIL_FROM
+                msg["To"] = to_email
+                msg.attach(MIMEText(text_body, "plain"))
+                msg.attach(MIMEText(html_body, "html"))
+
+                with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:
+                    server.ehlo()
+                    try:
+                        server.starttls()
+                        server.ehlo()
+                    except Exception:
+                        pass
+                    if settings.SMTP_USER and settings.SMTP_PASSWORD:
+                        server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.sendmail(settings.EMAIL_FROM, [to_email], msg.as_string())
+                logger.info("Dispatched guardian OTP email via SMTP.")
+                return {
+                    "status": "sent_smtp",
+                    "message": "Verification code email sent via SMTP.",
+                }
+            except Exception as e:
+                logger.error("Failed to send guardian OTP via SMTP: %s", type(e).__name__)
+                return {
+                    "status": "failed_smtp",
+                    "message": "Verification code email delivery failed. Please retry later.",
+                }
+
+        logger.warning("Unknown EMAIL_PROVIDER '%s' for guardian OTP.", provider)
+        return {
+            "status": "failed_not_configured",
+            "message": "Email provider is not configured for live delivery.",
+        }
+
+    @classmethod
+    def send_consent_request_notification(
+        cls,
+        to_email: str,
+        purpose_label: str,
+    ) -> Dict[str, str]:
+        """
+        Dispatches a consent request notification (no tokens/secrets/student PII)
+        and returns an honest delivery status.
+        """
+        portal_link = f"{settings.FRONTEND_URL.rstrip('/')}/parent/dashboard"
+        subject = "DyslexAid — Parental Consent Request Pending"
+        text_body = (
+            f"Hello,\n\n"
+            f"A parental consent request is awaiting your review for: {purpose_label}.\n"
+            f"Please sign in to your DyslexAid Guardian Portal to review and decide:\n\n"
+            f"{portal_link}\n\n"
+            f"— The DyslexAid Team"
+        )
+        provider = settings.EMAIL_PROVIDER.lower()
+        if provider in ("console", "mock", "test"):
+            _dispatched_emails.append({
+                "to": to_email,
+                "subject": subject,
+                "link": portal_link,
+                "category": "consent_request",
+                "text": text_body,
+            })
+            logger.info("[EMAIL DISPATCH - %s] category=consent_request", provider.upper())
+            return {
+                "status": "recorded_console",
+                "message": "Email provider is in console/dev mode; notification was not sent via SMTP.",
+            }
+
+        if provider == "smtp":
+            if not settings.SMTP_HOST:
+                logger.warning("SMTP requested for consent request but SMTP_HOST is not configured.")
+                return {
+                    "status": "failed_not_configured",
+                    "message": "SMTP email delivery is not configured on the server.",
+                }
+            try:
+                msg = MIMEMultipart("alternative")
+                msg["Subject"] = subject
+                msg["From"] = settings.EMAIL_FROM
+                msg["To"] = to_email
+                msg.attach(MIMEText(text_body, "plain"))
+                with smtplib.SMTP(settings.SMTP_HOST, settings.SMTP_PORT, timeout=10) as server:
+                    server.ehlo()
+                    try:
+                        server.starttls()
+                        server.ehlo()
+                    except Exception:
+                        pass
+                    if settings.SMTP_USER and settings.SMTP_PASSWORD:
+                        server.login(settings.SMTP_USER, settings.SMTP_PASSWORD)
+                    server.sendmail(settings.EMAIL_FROM, [to_email], msg.as_string())
+                logger.info("Dispatched consent request notification via SMTP.")
+                return {
+                    "status": "sent_smtp",
+                    "message": "Consent request notification email sent via SMTP.",
+                }
+            except Exception as e:
+                logger.error("Failed to send consent request email via SMTP: %s", type(e).__name__)
+                return {
+                    "status": "failed_smtp",
+                    "message": "Consent request email delivery failed.",
+                }
+
+        return {
+            "status": "failed_not_configured",
+            "message": "Email provider is not configured for live delivery.",
+        }

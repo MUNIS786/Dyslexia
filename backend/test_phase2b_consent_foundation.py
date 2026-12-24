@@ -228,11 +228,15 @@ class Phase2BConsentFoundationTests(unittest.IsolatedAsyncioTestCase):
         fake_db = MagicMock()
         fake_db.parental_consents.create_index = AsyncMock()
         fake_db.consent_audit_logs.create_index = AsyncMock()
+        fake_db.consent_verification_challenges.create_index = AsyncMock()
+        fake_db.consent_verification_challenges.index_information = AsyncMock(return_value={})
+        fake_db.consent_verification_challenges.drop_index = AsyncMock()
 
         await init_consent_indexes(fake_db)
 
         pc_calls = {c.kwargs.get("name"): c for c in fake_db.parental_consents.create_index.await_args_list}
         al_calls = {c.kwargs.get("name"): c for c in fake_db.consent_audit_logs.create_index.await_args_list}
+        ch_calls = fake_db.consent_verification_challenges.create_index.await_args_list
 
         self.assertIn("uniq_consent_id", pc_calls)
         self.assertTrue(pc_calls["uniq_consent_id"].kwargs["unique"])
@@ -249,6 +253,8 @@ class Phase2BConsentFoundationTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("uniq_consent_event_id", al_calls)
         self.assertIn("idx_audit_consent_ts_desc", al_calls)
         self.assertIn("idx_audit_student_ts_desc", al_calls)
+        # Transient verification challenges DO have a TTL index on expiresAt
+        self.assertTrue(any(c.kwargs.get("expireAfterSeconds") == 0 for c in ch_calls))
 
     async def test_init_consent_indexes_propagates_conflict_instead_of_swallowing(self):
         fake_db = MagicMock()

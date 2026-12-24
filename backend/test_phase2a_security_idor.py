@@ -680,7 +680,7 @@ class Phase2ASecurityTests(unittest.IsolatedAsyncioTestCase):
             "submissions", "teacher_notes", "interventions", "parent_links",
             "parent_invitations", "parent_requests", "notifications",
             "password_resets", "email_verifications", "classrooms",
-            "assignments", "content_audit_logs",
+            "assignments", "content_audit_logs", "consent_verification_challenges",
         ):
             getattr(mock_db, attr).delete_many = AsyncMock()
 

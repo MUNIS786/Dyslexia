@@ -202,6 +202,22 @@ async def init_consent_indexes(target_db=None) -> None:
         name="idx_audit_purpose_event_ts_desc",
     )
 
+    # Phase 2C: Transient guardian verification OTP challenges (TTL on UTC datetime expiresAt)
+    await d.consent_verification_challenges.create_index(
+        "challengeId",
+        unique=True,
+        name="uniq_challenge_id",
+    )
+    await d.consent_verification_challenges.create_index(
+        [("consentId", 1), ("status", 1)],
+        name="idx_challenge_consent_status",
+    )
+    await d.consent_verification_challenges.create_index(
+        [("parentId", 1), ("createdAt", -1)],
+        name="idx_challenge_parent_created_desc",
+    )
+    await _ensure_ttl_index(d.consent_verification_challenges, "expiresAt", expire_after_seconds=0)
+
 
 async def init_db():
     try:

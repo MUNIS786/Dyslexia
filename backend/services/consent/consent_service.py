@@ -787,7 +787,9 @@ async def mark_consent_record_verified(
 
     now = int(time.time())
 
-    is_legal_guardian = verification_level in ("id_verified", "school_attested")
+    # Only verified legal/government identity assertions set legalGuardianVerified=True.
+    # Email OTP ('email_verified') and school attestation ('school_attested') remain distinct.
+    is_legal_guardian = verification_level == "id_verified"
     ev_dict = None
     if evidence_ref is not None:
         ev_dict = evidence_ref.model_dump() if hasattr(evidence_ref, "model_dump") else evidence_ref.dict()

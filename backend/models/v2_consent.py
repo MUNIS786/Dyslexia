@@ -56,11 +56,30 @@ ConsentPurpose = Literal[
 
 ConsentAuditAction = Literal[
     "CONSENT_REQUEST_CREATED",
+    "CONSENT_REQUEST_DELIVERY_REPORTED",
     "CONSENT_GRANTED",
     "CONSENT_DENIED",
     "CONSENT_WITHDRAWN",
     "CONSENT_EXPIRED",
     "CONSENT_RECORD_VERIFIED",
+    "CONSENT_DECISION_REJECTED",
+    "VERIFICATION_CHALLENGE_CREATED",
+    "VERIFICATION_CHALLENGE_DELIVERY_FAILED",
+    "VERIFICATION_SUCCEEDED",
+    "VERIFICATION_FAILED",
+    "VERIFICATION_EXPIRED",
+    "VERIFICATION_LOCKED",
+]
+
+OTP_TTL_SECONDS = 600  # 10 minutes
+OTP_RESEND_COOLDOWN_SECONDS = 60
+OTP_MAX_ATTEMPTS = 5
+DeliveryStatus = Literal[
+    "sent_smtp",
+    "recorded_console",
+    "failed_not_configured",
+    "failed_smtp",
+    "not_attempted",
 ]
 
 ACTIVE_CONSENT_STATUSES = ("pending", "granted")
@@ -370,3 +389,85 @@ class ConsentAuditEvent(BaseModel):
     verificationMethod: VerificationMethod = "none"
     note: Optional[str] = Field(None, max_length=200)
     timestamp: int
+
+
+# ─── Phase 2C: Guardian Verification & Collection API DTOs ───────────────────
+
+class VerificationChallengeCreateResponse(BaseModel):
+    """Safe response after initiating a guardian verification challenge (never contains OTP or hash)."""
+    challengeId: str
+    consentId: str
+    verificationMethod: VerificationMethod = "email_otp"
+    expiresAt: int
+    cooldownSeconds: int = OTP_RESEND_COOLDOWN_SECONDS
+    maxAttempts: int = OTP_MAX_ATTEMPTS
+    deliveryStatus: DeliveryStatus
+    deliveryMessage: str
+    legalGuardianVerified: bool = False
+
+
+class VerificationChallengeConfirmInput(BaseModel):
+    """Validated input for confirming an email OTP challenge. Forbids extra fields."""
+    model_config = ConfigDict(extra="forbid")
+
+    challengeId: str = Field(..., min_length=1, max_length=128)
+    otp: str = Field(..., min_length=6, max_length=6, pattern=r"^\d{6}$")
+
+    @field_validator("challengeId")
+    @classmethod
+    def strip_challenge_id(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("challengeId cannot be empty.")
+        return cleaned
+
+
+class SchoolAttestationInput(BaseModel):
+    """Validated input for teacher school-level attestation (distinct from legal guardianship)."""
+    model_config = ConfigDict(extra="forbid")
+
+    attestationRef: str = Field(..., min_length=3, max_length=128)
+    note: Optional[str] = Field(None, max_length=200)
+
+    @field_validator("attestationRef")
+    @classmethod
+    def strip_attestation_ref(cls, v: str) -> str:
+        cleaned = v.strip()
+        if len(cleaned) < 3:
+            raise ValueError("attestationRef must be at least 3 characters.")
+        return cleaned
+
+
+class VerificationStatusResponse(BaseModel):
+    """Safe verification summary for a consent record (never contains OTPs or token hashes)."""
+    consentId: str
+    studentId: str
+    parentId: str
+    purpose: ConsentPurpose
+    consentStatus: ConsentStatus
+    verificationStatus: VerificationStatus
+    verificationLevel: VerificationLevel
+    verificationMethod: VerificationMethod
+    legalGuardianVerified: bool = False    activeChallengeId: Optional[str] = None
+    activeChallengeExpiresAt: Optional[int] = None
+    activeChallengeAttemptsRemaining: Optional[int] = None
+    note: str = (
+        "Email OTP and school attestation are technical/administrative checks and do NOT "
+        "by themselves establish legally verified guardianship under the DPDP Act."
+    )
+
+
+class ConsentRequestCreateResponse(BaseModel):
+    """Response for consent request creation including honest delivery status."""
+    consent: ConsentPublicView
+    deliveryStatus: DeliveryStatus = "not_attempted"
+    deliveryMessage: str = "Consent request recorded."
+
+
+class ConsentDetailResponse(BaseModel):
+    """Safe consent detail response with verification summary."""
+    consent: ConsentPublicView
+    verificationStatus: VerificationStatus
+    verificationLevel: VerificationLevel
+    verificationMethod: VerificationMethod
+    legalGuardianVerified: bool = False
