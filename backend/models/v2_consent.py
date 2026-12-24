@@ -448,7 +448,8 @@ class VerificationStatusResponse(BaseModel):
     verificationStatus: VerificationStatus
     verificationLevel: VerificationLevel
     verificationMethod: VerificationMethod
-    legalGuardianVerified: bool = False    activeChallengeId: Optional[str] = None
+    legalGuardianVerified: bool = False
+    activeChallengeId: Optional[str] = None
     activeChallengeExpiresAt: Optional[int] = None
     activeChallengeAttemptsRemaining: Optional[int] = None
     note: str = (
