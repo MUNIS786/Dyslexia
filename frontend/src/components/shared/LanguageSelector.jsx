@@ -103,8 +103,17 @@ export default function LanguageSelector({ variant = 'header', className = '' })
                     : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900'
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-base" aria-hidden="true">{loc.flag}</span>
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className={`w-8 h-7 rounded-lg text-[11px] font-bold uppercase flex items-center justify-center shrink-0 ${
+                      isSelected
+                        ? 'bg-indigo-100 text-indigo-700'
+                        : 'bg-slate-100 text-slate-600'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {loc.code}
+                  </span>
                   <div>
                     <span className="block leading-tight">{loc.nativeName}</span>
                     <span className="block text-[11px] text-slate-400 font-normal">{loc.name}</span>

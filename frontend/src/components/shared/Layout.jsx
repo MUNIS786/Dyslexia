@@ -6,25 +6,45 @@ import { useTranslation } from '../../i18n/I18nContext'
 import LanguageSelector from './LanguageSelector'
 import { AccessibilityToolbar, ReadingRuler, VisualTintOverlay } from '../accessibility'
 
-const STUDENT_NAV = [
-  { to: '/student', label: 'Home', i18nKey: 'nav.home', icon: '🏠', end: true },
-  { to: '/student/profile', label: 'Learning Profile', i18nKey: 'nav.profile', icon: '🌟' },
-  { to: '/student/adaptive-learning', label: 'Adaptive Practice', i18nKey: 'nav.adaptivePractice', icon: '🎯' },
-  { to: '/student/reading-coach', label: 'Reading Coach', i18nKey: 'nav.readingCoach', icon: '📖' },
-  { to: '/student/insights', label: 'Learning Insights', i18nKey: 'nav.insights', icon: '📈' },
-  { to: '/student/recommendations', label: 'Next Steps & Plan', i18nKey: 'nav.recommendations', icon: '🧭' },
-  { to: '/student/activity', label: 'Personalized Activities', i18nKey: 'nav.personalizedContent', icon: '✨' },
-  { to: '/student/tutor', label: 'AI Tutor', i18nKey: 'nav.tutor', icon: '🤖' },
-  { to: '/student/tasks', label: 'Daily Tasks', i18nKey: 'nav.tasks', icon: '✅' },
-  { to: '/student/rewards', label: 'Rewards', i18nKey: 'nav.rewards', icon: '🏆' },
-  { to: '/student/scan', label: 'Scan Text', i18nKey: 'nav.scan', icon: '📷' },
-  { to: '/student/library', label: 'My Library', i18nKey: 'nav.library', icon: '📚' },
-  { to: '/student/progress', label: 'Progress', i18nKey: 'nav.progress', icon: '📊' },
-  { to: '/student/plan', label: 'My Plan', i18nKey: 'nav.plan', icon: '🧠' },
-  { to: '/student/chat', label: 'AI Chat', i18nKey: 'nav.chat', icon: '💬' },
-  { to: '/student/classroom', label: 'Classroom', i18nKey: 'nav.classroom', icon: '🏫' },
-  { to: '/student/accessibility', label: 'Reading Tools', i18nKey: 'nav.accessibility', icon: '👓' },
-  { to: '/student/settings', label: 'Settings', i18nKey: 'nav.settings', icon: '⚙️' },
+const STUDENT_NAV_GROUPS = [
+  {
+    label: 'Learning',
+    items: [
+      { to: '/student', label: 'Home', i18nKey: 'nav.home', icon: '🏠', end: true },
+      { to: '/student/profile', label: 'Learning Profile', i18nKey: 'nav.profile', icon: '🌟' },
+      { to: '/student/adaptive-learning', label: 'Adaptive Practice', i18nKey: 'nav.adaptivePractice', icon: '🎯' },
+      { to: '/student/reading-coach', label: 'Reading Coach', i18nKey: 'nav.readingCoach', icon: '📖' },
+      { to: '/student/activity', label: 'Personalized Activities', i18nKey: 'nav.personalizedContent', icon: '✨' },
+    ],
+  },
+  {
+    label: 'Guidance & Progress',
+    items: [
+      { to: '/student/tutor', label: 'AI Tutor', i18nKey: 'nav.tutor', icon: '🤖' },
+      { to: '/student/chat', label: 'AI Chat', i18nKey: 'nav.chat', icon: '💬' },
+      { to: '/student/tasks', label: 'Daily Tasks', i18nKey: 'nav.tasks', icon: '✅' },
+      { to: '/student/insights', label: 'Learning Insights', i18nKey: 'nav.insights', icon: '📈' },
+      { to: '/student/recommendations', label: 'Next Steps & Plan', i18nKey: 'nav.recommendations', icon: '🧭' },
+      { to: '/student/plan', label: 'My Plan', i18nKey: 'nav.plan', icon: '🧠' },
+      { to: '/student/progress', label: 'Progress', i18nKey: 'nav.progress', icon: '📊' },
+      { to: '/student/rewards', label: 'Rewards', i18nKey: 'nav.rewards', icon: '🏆' },
+    ],
+  },
+  {
+    label: 'Library & School',
+    items: [
+      { to: '/student/scan', label: 'Scan Text', i18nKey: 'nav.scan', icon: '📷' },
+      { to: '/student/library', label: 'My Library', i18nKey: 'nav.library', icon: '📚' },
+      { to: '/student/classroom', label: 'Classroom', i18nKey: 'nav.classroom', icon: '🏫' },
+    ],
+  },
+  {
+    label: 'Preferences',
+    items: [
+      { to: '/student/accessibility', label: 'Reading Tools', i18nKey: 'nav.accessibility', icon: '👓' },
+      { to: '/student/settings', label: 'Settings', i18nKey: 'nav.settings', icon: '⚙️' },
+    ],
+  },
 ]
 
 const TEACHER_NAV = [
@@ -53,8 +73,12 @@ export default function Layout({ children }) {
   const notifRef = useRef(null)
   const mobileToggleRef = useRef(null)
 
-  const nav =
-    user?.role === 'teacher' ? TEACHER_NAV : user?.role === 'parent' ? PARENT_NAV : STUDENT_NAV
+  const navGroups =
+    user?.role === 'teacher'
+      ? [{ label: null, items: TEACHER_NAV }]
+      : user?.role === 'parent'
+      ? [{ label: null, items: PARENT_NAV }]
+      : STUDENT_NAV_GROUPS
 
   const roleLabels = {
     student: { title: 'Learner', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
@@ -124,7 +148,7 @@ export default function Layout({ children }) {
       <aside
         id="app-sidebar"
         aria-label="Main Navigation"
-        className={`fixed top-0 left-0 h-full z-50 w-64 bg-white border-r border-slate-200 flex flex-col shadow-sm
+        className={`fixed top-0 left-0 h-full z-50 w-64 lg:w-[272px] bg-white border-r border-slate-200 flex flex-col shadow-sm font-sans
           sidebar-transition transform ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 lg:static lg:flex`}
       >
         {/* Brand Header */}
@@ -166,25 +190,36 @@ export default function Layout({ children }) {
         </div>
 
         {/* Navigation Items */}
-        <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5">
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setSidebarOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 group
-                ${
-                  isActive
-                    ? 'bg-indigo-50 text-indigo-700 shadow-sm border-l-4 border-indigo-600 pl-2.5'
-                    : 'text-slate-600 hover:text-indigo-600 hover:bg-slate-50'
-                }`
-              }
-            >
-              <span className="text-lg shrink-0 transition-transform group-hover:scale-110">{item.icon}</span>
-              <span className="truncate">{t(item.i18nKey, item.label)}</span>
-            </NavLink>
+        <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-4">
+          {navGroups.map((group, groupIdx) => (
+            <div key={group.label || `group-${groupIdx}`} className="space-y-0.5">
+              {group.label && (
+                <p className="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  {group.label}
+                </p>
+              )}
+              {group.items.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  onClick={() => setSidebarOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13.5px] font-semibold transition-all duration-150 group
+                    ${
+                      isActive
+                        ? 'bg-indigo-50 text-indigo-700 shadow-xs border-l-4 border-indigo-600 pl-2'
+                        : 'text-slate-600 hover:text-indigo-700 hover:bg-slate-50'
+                    }`
+                  }
+                >
+                  <span className="text-base w-5 text-center shrink-0 transition-transform group-hover:scale-105" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <span className="truncate leading-snug">{t(item.i18nKey, item.label)}</span>
+                </NavLink>
+              ))}
+            </div>
           ))}
         </nav>
 

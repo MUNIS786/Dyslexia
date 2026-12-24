@@ -7,6 +7,22 @@ import { authAPI } from '../../api/client'
 import { Button, Input, Card, Alert } from '../../components/ui'
 import toast from 'react-hot-toast'
 
+function PasswordEyeIcon({ visible }) {
+  return visible ? (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  ) : (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+      <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+      <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+      <path d="m2 2 20 20" />
+    </svg>
+  )
+}
+
 export function AuthShell({ children, title, subtitle }) {
   const { t } = useTranslation()
 
@@ -156,7 +172,7 @@ export function LoginPage() {
                 aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? '👁️' : '🙈'}
+                {showPassword ? <PasswordEyeIcon visible={true} /> : <PasswordEyeIcon visible={false} />}
               </button>
             }
           />
@@ -308,7 +324,7 @@ export function RegisterPage() {
               aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
               title={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? '👁️' : '🙈'}
+              {showPassword ? <PasswordEyeIcon visible={true} /> : <PasswordEyeIcon visible={false} />}
             </button>
           }
         />
@@ -328,7 +344,7 @@ export function RegisterPage() {
               aria-label={showConfirmPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
               title={showConfirmPassword ? 'Hide password' : 'Show password'}
             >
-              {showConfirmPassword ? '👁️' : '🙈'}
+              {showConfirmPassword ? <PasswordEyeIcon visible={true} /> : <PasswordEyeIcon visible={false} />}
             </button>
           }
         />
@@ -637,7 +653,7 @@ export function ResetPasswordPage() {
                 aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? '👁️' : '🙈'}
+                {showPassword ? <PasswordEyeIcon visible={true} /> : <PasswordEyeIcon visible={false} />}
               </button>
             }
           />
@@ -660,7 +676,7 @@ export function ResetPasswordPage() {
                 aria-label={showConfirmPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showConfirmPassword ? 'Hide password' : 'Show password'}
               >
-                {showConfirmPassword ? '👁️' : '🙈'}
+                {showConfirmPassword ? <PasswordEyeIcon visible={true} /> : <PasswordEyeIcon visible={false} />}
               </button>
             }
           />

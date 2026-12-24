@@ -35,7 +35,7 @@ export default function AdaptiveLearningPage() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
         <Spinner size="lg" />
-        <p className="dyslexia-text text-gray-500 font-semibold animate-pulse">
+        <p className="dyslexia-text text-slate-500 font-semibold animate-pulse">
           Calibrating your adaptive reading practice...
         </p>
       </div>
@@ -45,12 +45,12 @@ export default function AdaptiveLearningPage() {
   if (error) {
     return (
       <div className="max-w-2xl mx-auto py-10 px-4 text-center">
-        <Card className="border-red-200 bg-red-50 p-6">
-          <p className="text-2xl mb-2">⚠️</p>
-          <h2 className="dyslexia-text font-bold text-lg text-red-800 mb-2">
+        <Card className="border-rose-200 bg-rose-50 p-6">
+          <p className="text-2xl mb-2" aria-hidden="true">⚠️</p>
+          <h2 className="dyslexia-text font-bold text-lg text-rose-900 mb-2">
             Adaptive Practice Unavailable
           </h2>
-          <p className="dyslexia-text text-sm text-red-600 mb-4">{error}</p>
+          <p className="dyslexia-text text-sm text-rose-700 mb-4">{error}</p>
           <Button onClick={refresh} className="mx-auto">
             Try Again
           </Button>
@@ -70,17 +70,22 @@ export default function AdaptiveLearningPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div>
-          <h1 className="dyslexia-text font-extrabold text-2xl sm:text-3xl text-[#1A2A2A] flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="dyslexia-text font-extrabold text-2xl sm:text-3xl text-slate-900 flex items-center gap-2">
             <span>Adaptive Practice</span>
-            <span className="text-2xl">🎯</span>
+            <span className="text-2xl shrink-0" aria-hidden="true">🎯</span>
           </h1>
-          <p className="dyslexia-text text-sm text-gray-500 mt-1">
+          <p className="dyslexia-text text-sm sm:text-base text-slate-500 mt-1">
             Personalized micro-tasks that automatically adjust to your optimal reading sweet spot.
           </p>
         </div>
-        <Button variant="ghost" size="sm" onClick={refresh} className="self-start sm:self-auto">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={refresh}
+          className="self-start sm:self-auto whitespace-nowrap shrink-0"
+        >
           ↻ Refresh Tasks
         </Button>
       </div>
@@ -93,12 +98,12 @@ export default function AdaptiveLearningPage() {
 
       {/* Recommended Tasks Carousel */}
       <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="dyslexia-text font-bold text-xl text-[#1A2A2A] flex items-center gap-2">
-            <span>Today's Adaptive Challenges</span>
-            <span className="text-lg">✨</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 className="dyslexia-text font-bold text-xl text-slate-900 flex items-center gap-2">
+            <span>Today&apos;s Adaptive Challenges</span>
+            <span className="text-lg shrink-0" aria-hidden="true">✨</span>
           </h2>
-          <span className="dyslexia-text text-xs text-gray-500">
+          <span className="font-sans text-xs font-semibold text-slate-500 whitespace-nowrap">
             {recommendations.length} challenges ready
           </span>
         </div>

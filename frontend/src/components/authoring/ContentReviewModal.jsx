@@ -58,24 +58,24 @@ export default function ContentReviewModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="review-modal-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-200 max-w-4xl w-full max-h-[90vh] max-w-[calc(100vw-2rem)] flex flex-col overflow-hidden animate-fadeIn">
+      <div className="bg-white rounded-2xl shadow-modal border border-slate-200 max-w-4xl w-full max-h-[90vh] max-w-[calc(100vw-2rem)] flex flex-col overflow-hidden animate-pop-in">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between bg-gray-50/80">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">
+              <span className="text-xs font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
                 In Review
               </span>
-              <span className="text-xs text-gray-500">Author: {item.authorName || 'Teacher'}</span>
+              <span className="text-xs text-slate-500">Author: {item.authorName || 'Teacher'}</span>
             </div>
-            <h3 className="text-lg font-bold text-gray-900 mt-1">{item.title}</h3>
+            <h3 id="review-modal-title" className="text-lg font-bold text-slate-900 mt-1">{item.title}</h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 font-bold p-1 text-lg"
+            className="text-slate-400 hover:text-slate-600 font-bold p-1 text-lg rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
             aria-label="Close modal"
           >
             ✕

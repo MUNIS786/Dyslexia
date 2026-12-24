@@ -63,7 +63,7 @@ export default function ParentDashboard() {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-4">
         <Spinner size="lg" />
-        <p className="dyslexia-text text-gray-500">{t('common.loading', 'Loading parent portal...')}</p>
+        <p className="dyslexia-text text-slate-500">{t('common.loading', 'Loading parent portal...')}</p>
       </div>
     )
   }
@@ -455,7 +455,7 @@ export default function ParentDashboard() {
         title={t('parent.confirmRevokeTitle', 'Disconnect Learner Connection?')}
       >
         <div className="flex flex-col gap-4">
-          <p className="text-sm text-gray-600 dyslexia-text">
+          <p className="text-sm text-slate-600 dyslexia-text">
             {t('parent.confirmRevokeMsg', "Are you sure you want to disconnect? You will no longer have access to this learner's progress until a new invitation code or approval is completed. Historical learning records remain completely safe.")}
           </p>
           <div className="flex justify-end gap-2 mt-2">

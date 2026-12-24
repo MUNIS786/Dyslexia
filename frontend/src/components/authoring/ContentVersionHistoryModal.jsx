@@ -34,9 +34,9 @@ export default function ContentVersionHistoryModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="history-modal-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <div className="bg-white rounded-3xl shadow-xl border border-slate-200 max-w-2xl w-full max-h-[85vh] max-w-[calc(100vw-2rem)] flex flex-col overflow-hidden animate-fadeIn">
+      <div className="bg-white rounded-2xl shadow-modal border border-slate-200 max-w-2xl w-full max-h-[85vh] max-w-[calc(100vw-2rem)] flex flex-col overflow-hidden animate-pop-in">
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
           <div>

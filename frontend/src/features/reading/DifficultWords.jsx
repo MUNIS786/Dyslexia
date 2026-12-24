@@ -6,7 +6,7 @@
  * and audio pronunciation via browser SpeechSynthesis.
  */
 import { useNavigate } from 'react-router-dom'
-import { Button } from '../../components/ui'
+import { Button, Modal } from '../../components/ui'
 
 export default function DifficultWords({
   wordInfo,
@@ -29,44 +29,35 @@ export default function DifficultWords({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs"
-      onClick={onClose}
+    <Modal
+      open={Boolean(wordInfo)}
+      onClose={onClose}
+      title={word ? `${word.charAt(0).toUpperCase()}${word.slice(1)}` : 'Word Details'}
+      size="sm"
     >
-      <div
-        className="bg-white rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl border border-slate-200 space-y-4"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="word-title"
-      >
-        {/* Header with audio button */}
-        <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl" aria-hidden="true">🔍</span>
-            <div>
-              <h3 id="word-title" className="dyslexia-text text-xl sm:text-2xl font-extrabold text-slate-900 capitalize">
-                {word}
-              </h3>
-              {phonetic && (
-                <span className="text-xs text-slate-500 font-medium">/{phonetic}/</span>
-              )}
-            </div>
+      <div className="space-y-4">
+        {/* Pronunciation & audio shortcut */}
+        {(phonetic || ttsSupported) && (
+          <div className="flex items-center justify-between gap-3">
+            {phonetic ? (
+              <span className="font-sans text-xs text-slate-500 font-medium">/{phonetic}/</span>
+            ) : (
+              <span />
+            )}
+            {ttsSupported && (
+              <button
+                type="button"
+                onClick={() => onPracticeAudio(word)}
+                className="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl border border-indigo-200 transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                title="Listen to pronunciation"
+                aria-label={`Listen to pronunciation of ${word}`}
+              >
+                <span aria-hidden="true">🔊</span>
+                <span>Listen</span>
+              </button>
+            )}
           </div>
-
-          {ttsSupported && (
-            <button
-              type="button"
-              onClick={() => onPracticeAudio(word)}
-              className="p-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl border border-indigo-200 transition-all flex items-center gap-1.5 text-xs font-bold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-              title="Listen to pronunciation"
-              aria-label={`Listen to pronunciation of ${word}`}
-            >
-              <span aria-hidden="true">🔊</span>
-              <span>Listen</span>
-            </button>
-          )}
-        </div>
+        )}
 
         {/* Syllable Breakdown */}
         {syllables && syllables.length > 0 && (
@@ -129,6 +120,6 @@ export default function DifficultWords({
           </Button>
         </div>
       </div>
-    </div>
+    </Modal>
   )
 }

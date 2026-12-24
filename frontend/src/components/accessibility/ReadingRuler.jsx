@@ -40,9 +40,9 @@ export default function ReadingRuler() {
       badge: 'bg-yellow-500 text-black',
     },
     gray: {
-      border: 'border-stone-400',
-      bg: 'bg-stone-400/15',
-      badge: 'bg-stone-600 text-white',
+      border: 'border-slate-400',
+      bg: 'bg-slate-400/15',
+      badge: 'bg-slate-600 text-white',
     },
   }[rulerColor] || {
     border: 'border-amber-400',
@@ -94,7 +94,7 @@ export default function ReadingRuler() {
     <>
       {/* Dimmed top mask */}
       <div
-        className="fixed inset-x-0 top-0 bg-stone-900/15 pointer-events-none z-40 transition-[height] duration-75"
+        className="fixed inset-x-0 top-0 bg-slate-900/15 pointer-events-none z-40 transition-[height] duration-75"
         style={{ height: `${topOffset}px` }}
         aria-hidden="true"
       />
@@ -112,14 +112,14 @@ export default function ReadingRuler() {
 
       {/* Dimmed bottom mask */}
       <div
-        className="fixed inset-x-0 bottom-0 bg-stone-900/15 pointer-events-none z-40 transition-[top] duration-75"
+        className="fixed inset-x-0 bottom-0 bg-slate-900/15 pointer-events-none z-40 transition-[top] duration-75"
         style={{ top: `${topOffset + rulerSize}px` }}
         aria-hidden="true"
       />
 
       {/* Floating control widget (positioned in bottom-right corner) */}
       <aside
-        className="fixed bottom-4 right-4 z-50 bg-white/95 backdrop-blur border border-stone-300 rounded-2xl shadow-lg p-2.5 flex items-center gap-2 text-xs font-bold text-stone-800"
+        className="fixed bottom-4 right-4 z-50 bg-white/95 backdrop-blur border border-slate-300 rounded-2xl shadow-lg p-2.5 flex items-center gap-2 text-xs font-bold text-slate-800"
         aria-label={t('accessibility.rulerControls', 'Reading Ruler Controls')}
       >
         <span className="flex items-center gap-1.5 pl-1">
@@ -128,19 +128,19 @@ export default function ReadingRuler() {
         </span>
 
         {/* Height adjuster */}
-        <div className="flex items-center gap-1 bg-stone-100 rounded-xl px-2 py-1">
+        <div className="flex items-center gap-1 bg-slate-100 rounded-xl px-2 py-1">
           <button
             onClick={() => updatePreference('rulerSize', Math.max(30, rulerSize - 10))}
-            className="hover:text-teal-700 px-1 py-0.5"
+            className="hover:text-indigo-700 px-1 py-0.5"
             title="Make ruler thinner"
             aria-label="Make reading ruler thinner"
           >
             −
           </button>
-          <span className="text-[11px] font-mono text-stone-600">{rulerSize}px</span>
+          <span className="text-[11px] font-mono text-slate-600">{rulerSize}px</span>
           <button
             onClick={() => updatePreference('rulerSize', Math.min(140, rulerSize + 10))}
-            className="hover:text-teal-700 px-1 py-0.5"
+            className="hover:text-indigo-700 px-1 py-0.5"
             title="Make ruler taller"
             aria-label="Make reading ruler taller"
           >
@@ -151,7 +151,7 @@ export default function ReadingRuler() {
         {/* Close ruler */}
         <button
           onClick={() => updatePreference('readingRuler', false)}
-          className="px-2 py-1 bg-stone-200 hover:bg-stone-300 rounded-xl transition-all cursor-pointer text-stone-700"
+          className="px-2 py-1 bg-slate-200 hover:bg-slate-300 rounded-xl transition-all cursor-pointer text-slate-700"
           title="Turn off reading ruler (Esc)"
           aria-label={t('accessibility.closeRuler', 'Close Reading Ruler')}
         >

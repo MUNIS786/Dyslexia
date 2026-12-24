@@ -6,6 +6,7 @@
  * respects prefers-reduced-motion preferences.
  */
 import React from 'react'
+import { Button, Modal } from '../../components/ui'
 
 export default function CelebrationModal({
   isOpen,
@@ -16,39 +17,26 @@ export default function CelebrationModal({
 }) {
   if (!isOpen) return null
 
+  const heading = newBadges.length > 0 ? 'New Badge Unlocked!' : 'Awesome Practice!'
+
   return (
-    <div
-      id="celebration-modal-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm animate-fade-in"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="celebration-title"
-    >
-      <div
-        className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-xl border border-stone-200 transform transition-all animate-scale-up"
-      >
+    <Modal open={isOpen} onClose={onClose} title={heading} size="sm">
+      <div id="celebration-modal-overlay" className="text-center space-y-5">
         {/* Celebration Icon */}
         <div
-          className="w-20 h-20 mx-auto mb-4 bg-amber-100 rounded-3xl flex items-center justify-center text-4xl shadow-inner border border-amber-200"
+          className="w-20 h-20 mx-auto bg-amber-50 rounded-2xl flex items-center justify-center text-4xl border border-amber-200"
           aria-hidden="true"
         >
           {newBadges.length > 0 ? '🏆' : '🌟'}
         </div>
 
-        <h2
-          id="celebration-title"
-          className="text-2xl font-black text-stone-900 mb-2 leading-tight"
-        >
-          {newBadges.length > 0 ? 'New Badge Unlocked!' : 'Awesome Practice!'}
-        </h2>
-
-        <p className="text-sm sm:text-base text-stone-600 mb-6 font-medium">
+        <p className="dyslexia-text text-sm sm:text-base text-slate-600 font-medium leading-relaxed">
           {celebrationMessage || `You earned ${pointsAwarded} learning points! Keep up the wonderful work.`}
         </p>
 
         {/* Display New Badges if any */}
         {newBadges && newBadges.length > 0 && (
-          <div className="space-y-3 mb-6">
+          <div className="space-y-3">
             {newBadges.map((badge) => (
               <div
                 key={badge.badgeId}
@@ -57,11 +45,11 @@ export default function CelebrationModal({
                 <span className="text-3xl shrink-0" aria-hidden="true">
                   {badge.icon}
                 </span>
-                <div>
-                  <h4 className="text-sm font-bold text-amber-950">
+                <div className="min-w-0">
+                  <h4 className="font-sans text-sm font-bold text-amber-950">
                     {badge.title}
                   </h4>
-                  <p className="text-xs text-amber-900/80 font-medium">
+                  <p className="font-sans text-xs text-amber-900/80 font-medium mt-0.5">
                     {badge.description}
                   </p>
                 </div>
@@ -70,14 +58,16 @@ export default function CelebrationModal({
           </div>
         )}
 
-        <button
+        <Button
           id="btn-close-celebration"
+          variant="primary"
+          size="lg"
           onClick={onClose}
-          className="w-full py-3.5 px-6 rounded-2xl bg-teal-800 hover:bg-teal-900 text-white font-bold text-sm shadow-sm transition-all focus:ring-2 focus:ring-teal-600 focus:outline-none"
+          className="w-full"
         >
           Continue Learning
-        </button>
+        </Button>
       </div>
-    </div>
+    </Modal>
   )
 }
