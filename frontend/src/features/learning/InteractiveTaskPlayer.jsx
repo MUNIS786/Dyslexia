@@ -193,17 +193,17 @@ export default function InteractiveTaskPlayer({
           {/* Speed Naming Grid (special interactive payload) */}
           {payload.type === 'speed_naming' && payload.items && (
             <div className="mb-4">
-              <p className="dyslexia-text text-xs text-gray-500 mb-2 text-center">
+              <p className="dyslexia-text text-xs text-slate-500 mb-2 text-center">
                 Read through each item from left to right as fast as you can:
               </p>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-4">
                 {payload.items.map((item, idx) => (
                   <div
                     key={item.id || idx}
-                    className="p-4 rounded-xl flex flex-col items-center justify-center border-2 border-gray-200 font-bold text-lg shadow-sm"
+                    className="p-4 rounded-xl flex flex-col items-center justify-center border-2 border-slate-200 font-bold text-lg shadow-sm"
                     style={{ backgroundColor: item.color || '#FFF' }}
                   >
-                    <span className="text-[#1A2A2A]">{item.label}</span>
+                    <span className="text-slate-900">{item.label}</span>
                   </div>
                 ))}
               </div>
@@ -224,15 +224,15 @@ export default function InteractiveTaskPlayer({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
               {payload.options.map((opt) => {
                 const isThisSelected = selectedOption === opt.id
-                let btnStyle = 'bg-white hover:bg-gray-50 border-gray-200'
+                let btnStyle = 'bg-white hover:bg-slate-50 border-slate-200'
 
                 if (isAnswered) {
                   if (opt.isCorrect) {
-                    btnStyle = 'bg-green-100 border-green-500 text-green-900 font-bold'
+                    btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-900 font-bold'
                   } else if (isThisSelected && !opt.isCorrect) {
-                    btnStyle = 'bg-red-100 border-red-500 text-red-900'
+                    btnStyle = 'bg-rose-100 border-rose-500 text-rose-900'
                   } else {
-                    btnStyle = 'opacity-40 border-gray-200'
+                    btnStyle = 'opacity-40 border-slate-200'
                   }
                 }
 
@@ -249,7 +249,7 @@ export default function InteractiveTaskPlayer({
                       {opt.text || opt.label}
                     </span>
                     {isAnswered && opt.isCorrect && (
-                      <span className="text-green-600 text-xl font-bold">✓</span>
+                      <span className="text-emerald-600 text-xl font-bold">✓</span>
                     )}
                   </button>
                 )
@@ -280,7 +280,7 @@ export default function InteractiveTaskPlayer({
           {isAnswered && (
             <div
               className={`p-4 rounded-2xl border mb-3 animate-fade-in ${
-                isCorrect ? 'bg-green-50 border-green-300' : 'bg-amber-50 border-amber-300'
+                isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-300'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -289,7 +289,7 @@ export default function InteractiveTaskPlayer({
                   {isCorrect ? 'Awesome job!' : 'Good try!'}
                 </p>
               </div>
-              <p className="dyslexia-text text-sm text-gray-700">
+              <p className="dyslexia-text text-sm text-slate-700">
                 {payload.explanation || 'You completed this micro-challenge!'}
               </p>
             </div>
@@ -297,7 +297,7 @@ export default function InteractiveTaskPlayer({
         </div>
 
         {/* Footer actions */}
-        <div className="border-t border-gray-200 pt-3 flex items-center justify-between gap-2">
+        <div className="border-t border-slate-200 pt-3 flex items-center justify-between gap-2">
           <Button variant="ghost" onClick={onClose} disabled={submitting}>
             Cancel
           </Button>

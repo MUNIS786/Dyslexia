@@ -172,7 +172,7 @@ export default function ParentDashboard() {
         /* Connected Learner View */
         <div className="flex flex-col gap-6">
           {/* Active Learner Banner */}
-          <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white p-6 rounded-3xl shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white p-6 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl shadow-xs">
                 🌟

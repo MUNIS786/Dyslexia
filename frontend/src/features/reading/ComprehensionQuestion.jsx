@@ -32,19 +32,19 @@ export default function ComprehensionQuestion({
   const isLast = currentIndex === total - 1
 
   return (
-    <div className="max-w-2xl mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200 space-y-6">
+    <div className="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
       {/* Top Header: Progress & Type */}
-      <div className="flex items-center justify-between gap-3 border-b border-stone-100 pb-4">
-        <span className="text-xs font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+      <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <span className="text-xs font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-3 py-1 rounded-full">
           Question {currentIndex + 1} of {total}
         </span>
-        <span className="text-xs font-semibold text-stone-500 capitalize">
+        <span className="text-xs font-semibold text-slate-500 capitalize">
           {currentQ.questionType?.replace(/_/g, ' ') || 'Comprehension'}
         </span>
       </div>
 
       {/* Question Prompt */}
-      <h2 className="text-xl sm:text-2xl font-bold text-stone-900 leading-snug">
+      <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
         {currentQ.question}
       </h2>
 
@@ -53,7 +53,7 @@ export default function ComprehensionQuestion({
         {currentQ.options.map((optionText, idx) => {
           const isSelected = selectedAnswer === idx
 
-          let buttonStyle = 'bg-stone-50 border-stone-200 hover:bg-stone-100 text-stone-800'
+          let buttonStyle = 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-800'
           if (isAnswered) {
             const isCorrectOption =
               typeof currentQ.correctAnswer === 'number'
@@ -68,7 +68,7 @@ export default function ComprehensionQuestion({
               // Highlight the correct answer gently after selection
               buttonStyle = 'bg-emerald-50 border-emerald-300 text-emerald-900'
             } else {
-              buttonStyle = 'opacity-50 bg-stone-50 border-stone-200 text-stone-400'
+              buttonStyle = 'opacity-50 bg-slate-50 border-slate-200 text-slate-400'
             }
           }
 
@@ -80,7 +80,7 @@ export default function ComprehensionQuestion({
               className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between text-base sm:text-lg cursor-pointer ${buttonStyle}`}
             >
               <div className="flex items-center gap-3">
-                <span className="w-7 h-7 rounded-full bg-white/80 border border-stone-300 text-stone-600 flex items-center justify-center text-xs font-bold shrink-0">
+                <span className="w-7 h-7 rounded-full bg-white/80 border border-slate-300 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">
                   {String.fromCharCode(65 + idx)}
                 </span>
                 <span>{optionText}</span>

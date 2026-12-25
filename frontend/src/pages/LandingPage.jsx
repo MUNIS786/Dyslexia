@@ -36,48 +36,48 @@ export default function LandingPage() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="dyslexia-text text-xl sm:text-2xl font-black text-slate-900 tracking-normal">
+                <span className="font-sans text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                   DyslexAid
                 </span>
-                <span className="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.2 rounded-md">
+                <span className="font-sans text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-md">
                   V2
                 </span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium hidden sm:block">
+              <p className="font-sans text-[11px] text-slate-500 font-medium hidden sm:block">
                 Accessible Reading Platform
               </p>
             </div>
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dyslexia-text">
-            <a href="#how-it-works" className="hover:text-indigo-600 transition-colors">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 font-sans">
+            <a href="#how-it-works" className="hover:text-indigo-600 transition-colors whitespace-nowrap">
               How It Works
             </a>
-            <a href="#features" className="hover:text-indigo-600 transition-colors">
+            <a href="#features" className="hover:text-indigo-600 transition-colors whitespace-nowrap">
               Features
             </a>
-            <a href="#for-whom" className="hover:text-indigo-600 transition-colors">
+            <a href="#for-whom" className="hover:text-indigo-600 transition-colors whitespace-nowrap">
               For Whom
             </a>
-            <a href="#accessibility" className="hover:text-indigo-600 transition-colors">
+            <a href="#accessibility" className="hover:text-indigo-600 transition-colors whitespace-nowrap">
               Accessibility
             </a>
           </nav>
 
           {/* Top Actions */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-3 shrink-0">
             <LanguageSelector />
             {user ? (
-              <Button onClick={() => navigate(getDashboardPath())} size="md">
+              <Button onClick={() => navigate(getDashboardPath())} size="md" className="whitespace-nowrap">
                 Go to Dashboard →
               </Button>
             ) : (
               <>
-                <Button variant="outline" size="sm" onClick={() => navigate('/login')}>
+                <Button variant="outline" size="sm" onClick={() => navigate('/login')} className="whitespace-nowrap">
                   {t('auth.signIn', 'Sign In')}
                 </Button>
-                <Button size="sm" onClick={() => navigate('/register')}>
+                <Button size="sm" onClick={() => navigate('/register')} className="whitespace-nowrap">
                   {t('auth.getStarted', 'Get Started Free')} →
                 </Button>
               </>
@@ -166,7 +166,7 @@ export default function LandingPage() {
 
               <h1 className="dyslexia-text text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
                 Reading with Confidence,{' '}
-                <span className="text-indigo-600 underline decoration-indigo-200 decoration-wavy">
+                <span className="text-indigo-600">
                   Learning Without Limits
                 </span>
               </h1>
@@ -360,7 +360,7 @@ export default function LandingPage() {
               {
                 icon: '🔤',
                 title: 'Dyslexia-First Typography',
-                desc: 'OpenDyslexic, Lexend, and Comic Sans fonts with customizable text sizing, letter spacing, word spacing, and reading rulers.',
+                desc: 'OpenDyslexic, Lexend, and Comic Neue fonts with customizable text sizing, letter spacing, word spacing, and reading rulers.',
                 tag: 'Accessibility',
               },
               {
@@ -410,10 +410,10 @@ export default function LandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {/* Student Card */}
-            <Card className="p-6 sm:p-8 space-y-5 border-2 border-indigo-100 hover:border-indigo-300 transition-all">
-              <div className="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-3xl">
+            <Card className="p-6 sm:p-8 flex flex-col gap-5 border border-slate-200 hover:border-indigo-300 transition-all h-full">
+              <div className="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
                 🧑‍🎓
               </div>
               <div>
@@ -424,18 +424,18 @@ export default function LandingPage() {
               </div>
               <ul className="space-y-2.5 text-sm text-slate-700 dyslexia-text">
                 <li className="flex items-start gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span> Visual reading ruler & color tints
+                  <span className="text-indigo-600 font-bold" aria-hidden="true">✓</span> Visual reading ruler &amp; color tints
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span> Personalized library of stories
+                  <span className="text-indigo-600 font-bold" aria-hidden="true">✓</span> Personalized library of stories
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-indigo-600 font-bold">✓</span> Encouraging badges and daily rewards
+                  <span className="text-indigo-600 font-bold" aria-hidden="true">✓</span> Encouraging badges and daily rewards
                 </li>
               </ul>
               <Button
                 variant="outline"
-                className="w-full mt-4"
+                className="w-full mt-auto"
                 onClick={() => navigate('/register')}
               >
                 Join as Student →
@@ -443,8 +443,8 @@ export default function LandingPage() {
             </Card>
 
             {/* Teacher Card */}
-            <Card className="p-6 sm:p-8 space-y-5 border-2 border-teal-100 hover:border-teal-300 transition-all">
-              <div className="w-14 h-14 bg-teal-50 text-teal-600 rounded-2xl flex items-center justify-center text-3xl">
+            <Card className="p-6 sm:p-8 flex flex-col gap-5 border border-slate-200 hover:border-emerald-300 transition-all h-full">
+              <div className="w-12 h-12 bg-emerald-50 text-emerald-700 rounded-2xl flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
                 👩‍🏫
               </div>
               <div>
@@ -455,18 +455,18 @@ export default function LandingPage() {
               </div>
               <ul className="space-y-2.5 text-sm text-slate-700 dyslexia-text">
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-600 font-bold">✓</span> Real-time fluency & phonemic dashboards
+                  <span className="text-emerald-600 font-bold" aria-hidden="true">✓</span> Real-time fluency &amp; phonemic dashboards
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-600 font-bold">✓</span> Curriculum authoring & classroom codes
+                  <span className="text-emerald-600 font-bold" aria-hidden="true">✓</span> Curriculum authoring &amp; classroom codes
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-600 font-bold">✓</span> Structured Tier 1–3 intervention tracking
+                  <span className="text-emerald-600 font-bold" aria-hidden="true">✓</span> Structured Tier 1–3 intervention tracking
                 </li>
               </ul>
               <Button
                 variant="outline"
-                className="w-full mt-4"
+                className="w-full mt-auto"
                 onClick={() => navigate('/register')}
               >
                 Educator Portal →
@@ -474,8 +474,8 @@ export default function LandingPage() {
             </Card>
 
             {/* Parent Card */}
-            <Card className="p-6 sm:p-8 space-y-5 border-2 border-amber-100 hover:border-amber-300 transition-all">
-              <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-3xl">
+            <Card className="p-6 sm:p-8 flex flex-col gap-5 border border-slate-200 hover:border-amber-300 transition-all h-full">
+              <div className="w-12 h-12 bg-amber-50 text-amber-700 rounded-2xl flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
                 👨‍👩‍👧
               </div>
               <div>
@@ -486,18 +486,18 @@ export default function LandingPage() {
               </div>
               <ul className="space-y-2.5 text-sm text-slate-700 dyslexia-text">
                 <li className="flex items-start gap-2">
-                  <span className="text-amber-600 font-bold">✓</span> Clear weekly practice minutes & milestones
+                  <span className="text-amber-600 font-bold" aria-hidden="true">✓</span> Clear weekly practice minutes &amp; milestones
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-amber-600 font-bold">✓</span> Evidence-backed tips for home reading support
+                  <span className="text-amber-600 font-bold" aria-hidden="true">✓</span> Evidence-backed tips for home reading support
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-amber-600 font-bold">✓</span> Privacy-preserving learner linking
+                  <span className="text-amber-600 font-bold" aria-hidden="true">✓</span> Privacy-preserving learner linking
                 </li>
               </ul>
               <Button
                 variant="outline"
-                className="w-full mt-4"
+                className="w-full mt-auto"
                 onClick={() => navigate('/register')}
               >
                 Parent Portal →
@@ -510,7 +510,7 @@ export default function LandingPage() {
       {/* ─── Accessibility Commitment ───────────────────────────────────── */}
       <section id="accessibility" className="py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="p-8 sm:p-12 bg-indigo-900 text-white rounded-3xl space-y-6 shadow-xl border-none">
+          <Card className="p-8 sm:p-12 bg-indigo-900 text-white rounded-2xl space-y-6 shadow-modal border-none">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-bold dyslexia-text">
               ♿ Accessibility Commitment
             </div>
@@ -549,7 +549,7 @@ export default function LandingPage() {
             </div>
 
             {/* Col 2 */}
-            <div className="space-y-2 text-xs dyslexia-text">
+            <div className="space-y-2 text-xs font-sans">
               <p className="font-bold text-white uppercase tracking-wider mb-2">Platform</p>
               <p><a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a></p>
               <p><a href="#features" className="hover:text-white transition-colors">Features</a></p>
@@ -558,7 +558,7 @@ export default function LandingPage() {
             </div>
 
             {/* Col 3 */}
-            <div className="space-y-2 text-xs dyslexia-text">
+            <div className="space-y-2 text-xs font-sans">
               <p className="font-bold text-white uppercase tracking-wider mb-2">Access</p>
               <p><Link to="/login" className="hover:text-white transition-colors">Sign In</Link></p>
               <p><Link to="/register" className="hover:text-white transition-colors">Create Account</Link></p>
@@ -568,16 +568,16 @@ export default function LandingPage() {
             </div>
 
             {/* Col 4 */}
-            <div className="space-y-3 text-xs dyslexia-text">
+            <div className="space-y-3 text-xs font-sans">
               <p className="font-bold text-white uppercase tracking-wider">Language</p>
               <LanguageSelector />
-              <p className="text-[11px] text-slate-500 pt-2">
+              <p className="text-[11px] text-slate-400 pt-2">
                 Supported in English, मराठी, and हिन्दी.
               </p>
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 dyslexia-text gap-3">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 font-sans gap-3">
             <p>© {new Date().getFullYear()} DyslexAid V2. Universal Accessible Learning.</p>
             <p>Designed with WCAG 2.1 AAA Accessibility Standards.</p>
           </div>

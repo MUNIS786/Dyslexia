@@ -22,9 +22,9 @@ export default function ProgressChart({
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-2xs animate-pulse space-y-4">
-        <div className="h-6 bg-stone-200 rounded w-1/4" />
-        <div className="h-48 bg-stone-100 rounded-2xl" />
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs animate-pulse space-y-4">
+        <div className="h-6 bg-slate-200 rounded w-1/4" />
+        <div className="h-48 bg-slate-100 rounded-2xl" />
       </div>
     )
   }
@@ -80,19 +80,19 @@ export default function ProgressChart({
   return (
     <section
       aria-labelledby="progress-chart-heading"
-      className="bg-white rounded-3xl p-6 border border-stone-200 shadow-2xs space-y-4"
+      className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4"
     >
       {/* Title & Metric Filter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3
             id="progress-chart-heading"
-            className="text-base sm:text-lg font-black text-stone-900 tracking-tight flex items-center gap-2"
+            className="text-base sm:text-lg font-black text-slate-900 tracking-tight flex items-center gap-2"
           >
             <span>📊</span>
             {t('insights.progressChartTitle', 'Reading Progress Over Time')}
           </h3>
-          <p className="text-xs text-stone-500">
+          <p className="text-xs text-slate-500">
             {t(
               'insights.progressChartSubtitle',
               'Tracking your daily accuracy and comfortable reading speed.'
@@ -135,12 +135,12 @@ export default function ProgressChart({
       </div>
 
       {!hasData ? (
-        <div className="h-44 flex flex-col items-center justify-center bg-stone-50 rounded-2xl border border-dashed border-stone-200 p-6 text-center">
+        <div className="h-44 flex flex-col items-center justify-center bg-slate-50 rounded-2xl border border-dashed border-slate-200 p-6 text-center">
           <span className="text-3xl mb-2">🌱</span>
-          <p className="text-xs font-bold text-stone-700">
+          <p className="text-xs font-bold text-slate-700">
             {t('insights.insufficientDataTitle', 'Building Your Practice History')}
           </p>
-          <p className="text-xs text-stone-500 max-w-sm mt-1">
+          <p className="text-xs text-slate-500 max-w-sm mt-1">
             {t(
               'insights.insufficientDataMsg',
               'Complete a few more sessions to reveal clear progress trends.'
@@ -280,8 +280,8 @@ export default function ProgressChart({
 
           {/* Hover Detail Card */}
           {hoveredPoint !== null && timeline[hoveredPoint] && (
-            <div className="mt-2 p-3 bg-stone-900 text-white rounded-xl text-xs flex flex-wrap items-center justify-between gap-3 animate-fade-in">
-              <span className="font-bold text-stone-300">📅 {timeline[hoveredPoint].date}</span>
+            <div className="mt-2 p-3 bg-slate-900 text-white rounded-xl text-xs flex flex-wrap items-center justify-between gap-3 animate-fade-in">
+              <span className="font-bold text-slate-300">📅 {timeline[hoveredPoint].date}</span>
               {timeline[hoveredPoint].readingAccuracy !== null && (
                 <span className="text-emerald-400 font-bold">
                   ✓ Accuracy: {timeline[hoveredPoint].readingAccuracy}%
@@ -328,7 +328,7 @@ export default function ProgressChart({
       )}
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-semibold text-stone-600 pt-2 border-t border-stone-100">
+      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 text-xs font-semibold text-slate-600 pt-2 border-t border-slate-100">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-1 bg-emerald-600 rounded-full" />
           <span>{t('insights.chartAccuracyLabel', 'Accuracy (%)')}</span>
@@ -337,7 +337,7 @@ export default function ProgressChart({
           <span className="w-3 h-1 border-b-2 border-dashed border-blue-600" />
           <span>{t('insights.chartSpeedLabel', 'Speed (WPM)')}</span>
         </div>
-        <div className="text-stone-400 text-[11px]">
+        <div className="text-slate-400 text-[11px]">
           ℹ️ {t('insights.chartWordsLabel', 'Words Read')} are recorded daily
         </div>
       </div>

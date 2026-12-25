@@ -126,7 +126,7 @@ export default function StudentDetailPage() {
           <h2 className="dyslexia-text font-bold text-lg mb-4">🎯 Comprehension Trend</h2>
           <div className="flex items-end gap-2 h-24">
             {comprScores.map((score, i) => {
-              const color = score >= 70 ? 'bg-green-500' : score >= 50 ? 'bg-[#E8A020]' : 'bg-red-400'
+              const color = score >= 70 ? 'bg-emerald-500' : score >= 50 ? 'bg-[#E8A020]' : 'bg-rose-400'
               return (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1">
                   <div className="w-full flex items-end" style={{ height: '64px' }}>
@@ -136,7 +136,7 @@ export default function StudentDetailPage() {
                       title={`${score}%`}
                     />
                   </div>
-                  <p className="dyslexia-text text-xs text-gray-400">{score}%</p>
+                  <p className="dyslexia-text text-xs text-slate-400">{score}%</p>
                 </div>
               )
             })}
@@ -166,12 +166,12 @@ export default function StudentDetailPage() {
             </div>
 
             {v2Profile.learning_level && (
-              <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-teal-200 shadow-sm">
-                <span className="text-xs font-bold text-teal-800">
+              <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-indigo-200 shadow-sm">
+                <span className="text-xs font-bold text-indigo-800">
                   Level {v2Profile.learning_level.level}: {v2Profile.learning_level.name}
                 </span>
                 {v2Profile.confidence?.overall != null && (
-                  <span className="text-[11px] text-gray-500 border-l border-gray-200 pl-2">
+                  <span className="text-[11px] text-slate-500 border-l border-slate-200 pl-2">
                     {Math.round(v2Profile.confidence.overall * 100)}% Confidence
                   </span>
                 )}
@@ -179,10 +179,10 @@ export default function StudentDetailPage() {
             )}
           </div>
 
-          <div className="p-3.5 bg-white rounded-2xl border border-gray-200/80 mb-5 text-xs text-gray-700 leading-relaxed">
-            <strong className="text-gray-900">Level Summary:</strong> {v2Profile.learning_level?.description || 'Foundational reading stage.'}
+          <div className="p-3.5 bg-white rounded-2xl border border-slate-200/80 mb-5 text-xs text-slate-700 leading-relaxed">
+            <strong className="text-slate-900">Level Summary:</strong> {v2Profile.learning_level?.description || 'Foundational reading stage.'}
             {v2Profile.learning_level?.inputs?.composite_score != null && (
-              <span className="block mt-1 text-gray-500">
+              <span className="block mt-1 text-slate-500">
                 Composite Educational Score: {Math.round(v2Profile.learning_level.inputs.composite_score)}/100 &bull; Evaluated over {v2Profile.learning_level.inputs.domains_evaluated || 10} domains
               </span>
             )}
@@ -199,11 +199,11 @@ export default function StudentDetailPage() {
                 <div className="space-y-2">
                   {v2Profile.strengths.map((s, idx) => (
                     <div key={idx} className="bg-white p-2.5 rounded-xl border border-emerald-100 text-xs shadow-2xs">
-                      <div className="flex justify-between font-bold text-gray-900 mb-0.5">
+                      <div className="flex justify-between font-bold text-slate-900 mb-0.5">
                         <span>{s.friendly_name || s.domain}</span>
                         <span className="text-emerald-700">{Math.round(s.score)}%</span>
                       </div>
-                      <p className="text-gray-600 text-[11px] leading-snug">{s.description}</p>
+                      <p className="text-slate-600 text-[11px] leading-snug">{s.description}</p>
                     </div>
                   ))}
                 </div>
@@ -221,7 +221,7 @@ export default function StudentDetailPage() {
                 <div className="space-y-2">
                   {v2Profile.areas_for_practice.map((a, idx) => (
                     <div key={idx} className="bg-white p-2.5 rounded-xl border border-blue-100 text-xs shadow-2xs">
-                      <div className="flex justify-between font-bold text-gray-900 mb-0.5">
+                      <div className="flex justify-between font-bold text-slate-900 mb-0.5">
                         <span>{a.friendly_name || a.domain}</span>
                         <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold uppercase ${
                           a.priority === 'high' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
@@ -229,9 +229,9 @@ export default function StudentDetailPage() {
                           {a.priority} priority
                         </span>
                       </div>
-                      <p className="text-gray-600 text-[11px] leading-snug">{a.description}</p>
+                      <p className="text-slate-600 text-[11px] leading-snug">{a.description}</p>
                       {a.suggested_activity_type && (
-                        <p className="text-[10px] text-teal-700 mt-1 font-semibold">
+                        <p className="text-[10px] text-indigo-700 mt-1 font-semibold">
                           Recommended activity: {a.suggested_activity_type.replace(/_/g, ' ')}
                         </p>
                       )}
@@ -246,30 +246,30 @@ export default function StudentDetailPage() {
 
           {/* 12-Domain Breakdown */}
           {v2Profile.domain_scores && Object.keys(v2Profile.domain_scores).length > 0 && (
-            <div className="bg-white rounded-2xl p-4 border border-gray-200 mb-5">
-              <h3 className="font-bold text-sm text-gray-900 mb-3 flex items-center justify-between">
+            <div className="bg-white rounded-2xl p-4 border border-slate-200 mb-5">
+              <h3 className="font-bold text-sm text-slate-900 mb-3 flex items-center justify-between">
                 <span>📊 12-Domain Educational Telemetry</span>
-                <span className="text-xs font-normal text-gray-500">0–100 Normalized Educational Scale</span>
+                <span className="text-xs font-normal text-slate-500">0–100 Normalized Educational Scale</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {Object.entries(v2Profile.domain_scores).map(([dKey, dScore]) => {
                   const interp = v2Profile.domain_interpretations?.[dKey] || {}
                   const scoreVal = Math.round(dScore || 0)
                   const label = interp.label || (scoreVal >= 75 ? 'Strength' : scoreVal >= 60 ? 'Progressing' : scoreVal >= 40 ? 'Developing' : 'Needs Practice')
-                  const color = scoreVal >= 75 ? 'bg-teal-500' : scoreVal >= 60 ? 'bg-blue-500' : scoreVal >= 40 ? 'bg-amber-500' : 'bg-rose-500'
+                  const color = scoreVal >= 75 ? 'bg-indigo-500' : scoreVal >= 60 ? 'bg-blue-500' : scoreVal >= 40 ? 'bg-amber-500' : 'bg-rose-500'
 
                   return (
-                    <div key={dKey} className="p-2.5 rounded-xl bg-gray-50/80 border border-gray-100 space-y-1">
+                    <div key={dKey} className="p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="font-semibold text-gray-800 truncate" title={dKey}>
+                        <span className="font-semibold text-slate-800 truncate" title={dKey}>
                           {interp.technical_name || dKey.replace(/_/g, ' ')}
                         </span>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
-                          <span className="text-[10px] font-bold text-gray-600">{label}</span>
-                          <span className="font-extrabold text-gray-900 w-8 text-right">{scoreVal}%</span>
+                          <span className="text-[10px] font-bold text-slate-600">{label}</span>
+                          <span className="font-extrabold text-slate-900 w-8 text-right">{scoreVal}%</span>
                         </div>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-1.5 overflow-hidden">
+                      <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                         <div className={`h-full rounded-full ${color}`} style={{ width: `${scoreVal}%` }} />
                       </div>
                     </div>
@@ -282,37 +282,37 @@ export default function StudentDetailPage() {
           {/* Cognitive Indicators & Goals */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             {v2Profile.cognitive_indicators && (
-              <div className="bg-white p-3.5 rounded-2xl border border-gray-200 text-xs space-y-1.5">
-                <p className="font-bold text-gray-900 mb-1">Cognitive Indicators</p>
-                <div className="flex justify-between text-gray-600">
+              <div className="bg-white p-3.5 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+                <p className="font-bold text-slate-900 mb-1">Cognitive Indicators</p>
+                <div className="flex justify-between text-slate-600">
                   <span>Working Memory:</span>
-                  <span className="font-semibold text-gray-900 capitalize">{v2Profile.cognitive_indicators.working_memory?.replace(/_/g, ' ')}</span>
+                  <span className="font-semibold text-slate-900 capitalize">{v2Profile.cognitive_indicators.working_memory?.replace(/_/g, ' ')}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between text-slate-600">
                   <span>Visual Processing:</span>
-                  <span className="font-semibold text-gray-900 capitalize">{v2Profile.cognitive_indicators.visual_processing?.replace(/_/g, ' ')}</span>
+                  <span className="font-semibold text-slate-900 capitalize">{v2Profile.cognitive_indicators.visual_processing?.replace(/_/g, ' ')}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between text-slate-600">
                   <span>Auditory Processing:</span>
-                  <span className="font-semibold text-gray-900 capitalize">{v2Profile.cognitive_indicators.auditory_processing?.replace(/_/g, ' ')}</span>
+                  <span className="font-semibold text-slate-900 capitalize">{v2Profile.cognitive_indicators.auditory_processing?.replace(/_/g, ' ')}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between text-slate-600">
                   <span>Processing Speed:</span>
-                  <span className="font-semibold text-gray-900 capitalize">{v2Profile.cognitive_indicators.processing_speed?.replace(/_/g, ' ')}</span>
+                  <span className="font-semibold text-slate-900 capitalize">{v2Profile.cognitive_indicators.processing_speed?.replace(/_/g, ' ')}</span>
                 </div>
               </div>
             )}
 
             {v2Profile.goals && v2Profile.goals.length > 0 && (
-              <div className="bg-white p-3.5 rounded-2xl border border-gray-200 text-xs space-y-2">
-                <p className="font-bold text-gray-900">Current Student Goals</p>
+              <div className="bg-white p-3.5 rounded-2xl border border-slate-200 text-xs space-y-2">
+                <p className="font-bold text-slate-900">Current Student Goals</p>
                 <div className="space-y-1.5">
                   {v2Profile.goals.map((g, idx) => (
-                    <div key={idx} className="flex items-center gap-2 text-gray-700">
-                      <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] ${g.completed ? 'bg-emerald-500 text-white font-bold' : 'border border-gray-300'}`}>
+                    <div key={idx} className="flex items-center gap-2 text-slate-700">
+                      <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] ${g.completed ? 'bg-emerald-500 text-white font-bold' : 'border border-slate-300'}`}>
                         {g.completed ? '✓' : ''}
                       </span>
-                      <span className={g.completed ? 'line-through text-gray-400' : 'text-gray-800 font-medium'}>
+                      <span className={g.completed ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}>
                         {g.title}
                       </span>
                     </div>

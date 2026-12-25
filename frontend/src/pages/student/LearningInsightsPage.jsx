@@ -56,7 +56,7 @@ export default function LearningInsightsPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <span className="text-3xl sm:text-4xl" aria-hidden="true">📈</span>
@@ -74,7 +74,7 @@ export default function LearningInsightsPage() {
           {/* Level & Tier Badges */}
           {summary && (
             <div className="flex flex-wrap items-center gap-2 pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-teal-50 text-teal-900 border border-teal-200">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-indigo-50 text-indigo-900 border border-indigo-200">
                 <span aria-hidden="true">🏆</span>
                 <span>
                   {t('insights.currentLevelTitle', 'Level')}{' '}
@@ -100,7 +100,7 @@ export default function LearningInsightsPage() {
 
         {/* Period Selector */}
         <div className="flex flex-col sm:items-end gap-2">
-          <span className="text-xs font-bold text-stone-500 uppercase tracking-wider">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
             {t('insights.selectPeriod', 'Reporting Period')}
           </span>
           <PeriodSelector
@@ -115,7 +115,7 @@ export default function LearningInsightsPage() {
       {error && !loading && (
         <div
           role="alert"
-          className="rounded-3xl p-6 bg-red-50 border border-red-200 text-red-900 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="rounded-2xl p-6 bg-rose-50 border border-rose-200 text-rose-900 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
             <span className="text-2xl" aria-hidden="true">⚠️</span>
@@ -124,7 +124,7 @@ export default function LearningInsightsPage() {
           <button
             type="button"
             onClick={loadInsights}
-            className="px-4 py-2 bg-red-800 text-white text-xs font-bold rounded-xl hover:bg-red-900 focus:outline-none focus:ring-2 focus:ring-red-600"
+            className="px-4 py-2 bg-rose-800 text-white text-xs font-bold rounded-xl hover:bg-rose-900 focus:outline-none focus:ring-2 focus:ring-rose-600"
           >
             Retry
           </button>
@@ -141,7 +141,7 @@ export default function LearningInsightsPage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="border-b border-stone-200">
+      <div className="border-b border-slate-200">
         <nav
           className="flex space-x-2 sm:space-x-6 overflow-x-auto"
           aria-label="Insights Sections"
@@ -282,12 +282,12 @@ export default function LearningInsightsPage() {
           />
 
           {/* Practice Action Banner */}
-          <div className="bg-stone-50 rounded-3xl p-6 border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h4 className="text-sm font-extrabold text-stone-900">
+              <h4 className="text-sm font-extrabold text-slate-900">
                 Ready to level up your reading?
               </h4>
-              <p className="text-xs text-stone-600 mt-1">
+              <p className="text-xs text-slate-600 mt-1">
                 Personalized reading coach sessions adapt in real-time to your pace.
               </p>
             </div>
@@ -304,20 +304,20 @@ export default function LearningInsightsPage() {
 
       {/* Tab Content: Daily Timeline */}
       {activeTab === 'timeline' && (
-        <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-3">
-            <h3 className="text-sm font-black text-stone-900 uppercase tracking-wider">
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-4">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
               {t('insights.timelineTab', 'Daily Timeline')} ({timeline.length} Days in Period)
             </h3>
-            <span className="text-xs text-stone-500">
+            <span className="text-xs text-slate-500">
               {summary?.readingSessionsCount || 0} Total Sessions Logged
             </span>
           </div>
 
           {timeline.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-stone-700">
-                <thead className="bg-stone-50 text-stone-600 font-extrabold uppercase text-[10px] tracking-wider border-b border-stone-200">
+              <table className="w-full text-left text-xs text-slate-700">
+                <thead className="bg-slate-50 text-slate-600 font-extrabold uppercase text-[10px] tracking-wider border-b border-slate-200">
                   <tr>
                     <th scope="col" className="py-2.5 px-3">Date</th>
                     <th scope="col" className="py-2.5 px-3">Sessions</th>
@@ -326,19 +326,19 @@ export default function LearningInsightsPage() {
                     <th scope="col" className="py-2.5 px-3">Reading Speed</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-slate-100">
                   {timeline.slice().reverse().map((point, idx) => (
-                    <tr key={idx} className="hover:bg-stone-50/70 transition-colors">
-                      <td className="py-2 px-3 font-semibold text-stone-900">
+                    <tr key={idx} className="hover:bg-slate-50/70 transition-colors">
+                      <td className="py-2 px-3 font-semibold text-slate-900">
                         {point.date}
                       </td>
                       <td className="py-2 px-3">
                         {point.sessionCount > 0 ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-bold text-[11px]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 font-bold text-[11px]">
                             {point.sessionCount}
                           </span>
                         ) : (
-                          <span className="text-stone-400">0</span>
+                          <span className="text-slate-400">0</span>
                         )}
                       </td>
                       <td className="py-2 px-3">
@@ -350,16 +350,16 @@ export default function LearningInsightsPage() {
                             {point.readingAccuracy}%
                           </span>
                         ) : (
-                          <span className="text-stone-400">—</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
                       <td className="py-2 px-3">
                         {point.readingSpeedWpm !== null && point.readingSpeedWpm !== undefined ? (
-                          <span className="font-bold text-stone-800">
+                          <span className="font-bold text-slate-800">
                             {point.readingSpeedWpm} WPM
                           </span>
                         ) : (
-                          <span className="text-stone-400">—</span>
+                          <span className="text-slate-400">—</span>
                         )}
                       </td>
                     </tr>
@@ -368,7 +368,7 @@ export default function LearningInsightsPage() {
               </table>
             </div>
           ) : (
-            <p className="text-xs text-stone-500 py-6 text-center italic">
+            <p className="text-xs text-slate-500 py-6 text-center italic">
               No daily practice records found for this period.
             </p>
           )}
@@ -378,9 +378,9 @@ export default function LearningInsightsPage() {
       {/* Non-clinical Educational Disclaimer */}
       <footer
         role="contentinfo"
-        className="rounded-2xl p-4 bg-stone-100/80 border border-stone-200/80 text-[11px] text-stone-500 leading-relaxed space-y-1"
+        className="rounded-2xl p-4 bg-slate-100/80 border border-slate-200/80 text-[11px] text-slate-500 leading-relaxed space-y-1"
       >
-        <div className="flex items-center gap-1.5 font-bold text-stone-700">
+        <div className="flex items-center gap-1.5 font-bold text-slate-700">
           <span aria-hidden="true">ℹ️</span>
           <span>{t('insights.disclaimerTitle', 'Educational Progress Notice')}</span>
         </div>

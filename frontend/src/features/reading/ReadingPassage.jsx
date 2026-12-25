@@ -94,8 +94,8 @@ export default function ReadingPassage({
           onClick={() => onWordClick(token)}
           className={`inline rounded-sm transition-colors cursor-pointer select-text hover:bg-amber-200/70 active:bg-amber-300 ${
             isVocabulary
-              ? 'border-b-2 border-dashed border-teal-600 font-semibold text-teal-950 px-0.5'
-              : 'hover:text-teal-900'
+              ? 'border-b-2 border-dashed border-indigo-600 font-semibold text-indigo-950 px-0.5'
+              : 'hover:text-indigo-900'
           }`}
           title="Click to see definition and pronunciation"
         >
@@ -109,10 +109,10 @@ export default function ReadingPassage({
     <div className={`mx-auto ${widthClass} space-y-6`}>
       {/* Listen Mode Audio Control Banner */}
       {readingMode === 'listen' && ttsSupported && (
-        <div className="bg-teal-50 border border-teal-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-2xs">
+        <div className="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-2xs">
           <div className="flex items-center gap-2.5">
             <span className="text-xl">🔊</span>
-            <span className="text-xs sm:text-sm font-bold text-teal-900">
+            <span className="text-xs sm:text-sm font-bold text-indigo-900">
               {speaking ? 'Reading aloud...' : 'Listen to story'}
             </span>
           </div>
@@ -169,7 +169,7 @@ export default function ReadingPassage({
 
       {/* Main Text Container */}
       <div
-        className="rounded-3xl border border-stone-200 shadow-sm p-4 sm:p-8 lg:p-10 transition-colors"
+        className="rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-8 lg:p-10 transition-colors"
         style={{
           backgroundColor: bgColor,
           fontFamily: font === 'OpenDyslexic' ? 'OpenDyslexic, Lexend, sans-serif' : font,
@@ -179,27 +179,27 @@ export default function ReadingPassage({
           wordSpacing: `${wordSpacing}em`,
         }}
       >
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6 border-b border-stone-200/60 pb-3">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6 border-b border-slate-200/60 pb-3">
           {passage.title}
         </h2>
 
         {/* 1. FOCUS MODE: One sentence/chunk at a time */}
         {readingMode === 'focus' ? (
           <div className="space-y-8 min-h-[180px] flex flex-col justify-between">
-            <div className="p-4 sm:p-6 bg-white rounded-2xl border-2 border-teal-400 shadow-sm text-stone-900">
+            <div className="p-4 sm:p-6 bg-white rounded-2xl border-2 border-indigo-400 shadow-sm text-slate-900">
               {renderInteractiveWords(sentences[currentSegmentIndex] || sentences[0])}
             </div>
 
             {/* Stepper Buttons */}
-            <div className="flex items-center justify-between gap-3 pt-4 border-t border-stone-200/60 text-sm">
+            <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-200/60 text-sm">
               <button
                 onClick={() => setCurrentSegmentIndex((prev) => Math.max(0, prev - 1))}
                 disabled={currentSegmentIndex === 0}
-                className="px-4 py-2 bg-white border border-stone-300 rounded-xl font-bold disabled:opacity-30 cursor-pointer"
+                className="px-4 py-2 bg-white border border-slate-300 rounded-xl font-bold disabled:opacity-30 cursor-pointer"
               >
                 ← Previous
               </button>
-              <span className="text-xs font-bold text-stone-500">
+              <span className="text-xs font-bold text-slate-500">
                 Part {currentSegmentIndex + 1} of {sentences.length}
               </span>
               <button
@@ -227,8 +227,8 @@ export default function ReadingPassage({
                   onClick={() => setCurrentSegmentIndex(i)}
                   className={`p-3 rounded-2xl transition-all cursor-pointer ${
                     isCurrent
-                      ? 'bg-amber-100/80 border-2 border-amber-400 font-medium text-stone-950 shadow-xs'
-                      : 'opacity-40 hover:opacity-80 text-stone-700'
+                      ? 'bg-amber-100/80 border-2 border-amber-400 font-medium text-slate-950 shadow-xs'
+                      : 'opacity-40 hover:opacity-80 text-slate-700'
                   }`}
                 >
                   {renderInteractiveWords(sent)}
@@ -238,7 +238,7 @@ export default function ReadingPassage({
           </div>
         ) : (
           /* 3. STANDARD / LISTEN MODE: Paragraph view */
-          <div className="space-y-6 text-stone-800 font-normal">
+          <div className="space-y-6 text-slate-800 font-normal">
             {paragraphs.map((p, idx) => (
               <p key={idx}>{renderInteractiveWords(p)}</p>
             ))}

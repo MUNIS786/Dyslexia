@@ -83,7 +83,7 @@ export default function LibraryPage() {
                 <Badge color="gray">{doc.wordCount?.toLocaleString() || 0} words</Badge>
                 {doc.source && <Badge color="amber">{doc.source}</Badge>}
               </div>
-              <p className="dyslexia-text text-sm text-gray-500 mt-3 line-clamp-2">
+              <p className="dyslexia-text text-sm text-slate-500 mt-3 line-clamp-2">
                 {(doc.simplified || doc.original || '').slice(0, 120)}…
               </p>
             </Card>

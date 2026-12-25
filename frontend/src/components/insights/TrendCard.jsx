@@ -20,10 +20,10 @@ export default function TrendCard({
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs animate-pulse space-y-3">
-        <div className="h-4 bg-stone-200 rounded w-1/2" />
-        <div className="h-8 bg-stone-200 rounded w-1/3" />
-        <div className="h-4 bg-stone-100 rounded w-3/4" />
+      <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs animate-pulse space-y-3">
+        <div className="h-4 bg-slate-200 rounded w-1/2" />
+        <div className="h-8 bg-slate-200 rounded w-1/3" />
+        <div className="h-4 bg-slate-100 rounded w-3/4" />
       </div>
     )
   }
@@ -56,15 +56,15 @@ export default function TrendCard({
     insufficient_data: {
       symbol: 'ℹ️',
       iconText: 'Building History',
-      badgeClass: 'bg-stone-100 text-stone-800 border-stone-300',
-      borderClass: 'border-stone-200',
+      badgeClass: 'bg-slate-100 text-slate-800 border-slate-300',
+      borderClass: 'border-slate-200',
       indicatorLabel: t('insights.trendInsufficient', 'Building Habit'),
     },
   }[direction] || {
     symbol: '•',
     iconText: 'No Data',
-    badgeClass: 'bg-stone-100 text-stone-700 border-stone-200',
-    borderClass: 'border-stone-200',
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    borderClass: 'border-slate-200',
     indicatorLabel: t('insights.trendInsufficient', 'Building Habit'),
   }
 
@@ -77,12 +77,12 @@ export default function TrendCard({
 
   return (
     <div
-      className={`bg-white rounded-3xl p-5 border ${trendConfig.borderClass} shadow-2xs flex flex-col justify-between transition-all hover:shadow-xs`}
+      className={`bg-white rounded-2xl p-5 border ${trendConfig.borderClass} shadow-2xs flex flex-col justify-between transition-all hover:shadow-xs`}
     >
       <div>
         {/* Header */}
         <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="text-xs font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1.5">
+          <span className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
             <span aria-hidden="true">{icon}</span>
             {title}
           </span>
@@ -98,11 +98,11 @@ export default function TrendCard({
 
         {/* Current Metric Display */}
         <div className="mt-1 flex items-baseline gap-2">
-          <span className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+          <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
             {displayVal}
           </span>
           {trend?.change !== undefined && trend?.change !== null && (
-            <span className="text-xs font-semibold text-stone-500">
+            <span className="text-xs font-semibold text-slate-500">
               ({trend.change > 0 ? `+${trend.change}` : trend.change}{unit} vs prior)
             </span>
           )}
@@ -110,14 +110,14 @@ export default function TrendCard({
 
         {/* Explanatory Message */}
         {trend?.message && (
-          <p className="mt-2 text-xs text-stone-600 leading-relaxed">
+          <p className="mt-2 text-xs text-slate-600 leading-relaxed">
             {trend.message}
           </p>
         )}
       </div>
 
       {subtitle && (
-        <div className="mt-3 pt-3 border-t border-stone-100 text-[11px] text-stone-400">
+        <div className="mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-400">
           {subtitle}
         </div>
       )}

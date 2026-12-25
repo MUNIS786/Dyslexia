@@ -41,14 +41,14 @@ export default function ContentReviewQueue({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-gray-800 uppercase tracking-wider">
+        <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">
           Items Awaiting Review ({items.length})
         </h3>
         {onRefresh && (
           <button
             type="button"
             onClick={onRefresh}
-            className="text-xs font-bold text-gray-600 hover:text-gray-900"
+            className="text-xs font-bold text-slate-600 hover:text-slate-900"
           >
             ↻ Refresh
           </button>
@@ -61,27 +61,27 @@ export default function ContentReviewQueue({
           return (
             <div
               key={item.contentId}
-              className="bg-white rounded-2xl border border-gray-200 hover:border-teal-300 p-5 shadow-sm space-y-3 transition-all flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-sm space-y-3 transition-all flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200">
                       Tier {item.difficulty}
                     </span>
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 uppercase">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 uppercase">
                       {item.language}
                     </span>
                   </div>
-                  <span className="text-[11px] text-gray-400">v{item.version}</span>
+                  <span className="text-[11px] text-slate-400">v{item.version}</span>
                 </div>
 
-                <h4 className="font-bold text-gray-900 text-base leading-snug">{item.title}</h4>
-                <p className="text-xs text-gray-500 line-clamp-2 mt-1 leading-relaxed">
+                <h4 className="font-bold text-slate-900 text-base leading-snug">{item.title}</h4>
+                <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
                   {item.text}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500 mt-3 pt-3 border-t border-gray-100">
+                <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mt-3 pt-3 border-t border-slate-100">
                   <span>Author: <strong>{item.authorName || 'Educator'}</strong></span>
                   <span>Words: <strong>{item.wordCount}</strong></span>
                   <span>
@@ -94,7 +94,7 @@ export default function ContentReviewQueue({
               </div>
 
               <div className="pt-2 flex items-center justify-between">
-                <span className="text-[11px] text-gray-400">
+                <span className="text-[11px] text-slate-400">
                   {item.updatedAt ? new Date(item.updatedAt * 1000).toLocaleDateString() : 'Recent'}
                 </span>
                 <button

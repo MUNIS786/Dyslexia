@@ -36,7 +36,7 @@ export default function ParentSuggestedPracticeCard({ studentId }) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-3xl p-6 border border-slate-200 animate-pulse space-y-3">
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 animate-pulse space-y-3">
         <div className="h-4 bg-slate-200 rounded w-1/3" />
         <div className="h-6 bg-slate-200 rounded w-3/4" />
       </div>
@@ -46,7 +46,7 @@ export default function ParentSuggestedPracticeCard({ studentId }) {
   if (error || !data) return null
 
   return (
-    <div className="bg-white rounded-3xl p-6 border border-amber-200 shadow-xs space-y-4">
+    <div className="bg-white rounded-2xl p-6 border border-amber-200 shadow-xs space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-amber-100 pb-3">
         <div className="flex items-center gap-2">

@@ -25,10 +25,10 @@ export default function DataSufficiencyBanner({
   return (
     <div
       role="status"
-      className={`rounded-3xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
+      className={`rounded-2xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all ${
         isNoData
           ? 'bg-amber-50/80 border-amber-200 text-amber-900'
-          : 'bg-teal-50/80 border-teal-200 text-teal-900'
+          : 'bg-indigo-50/80 border-indigo-200 text-indigo-900'
       }`}
     >
       <div className="flex items-start gap-3.5">
@@ -41,7 +41,7 @@ export default function DataSufficiencyBanner({
               ? t('insights.noDataTitle', 'No Learning Activity Recorded Yet')
               : t('insights.insufficientDataTitle', 'Building Your Practice History')}
           </h4>
-          <p className="text-xs text-stone-600 leading-relaxed max-w-2xl">
+          <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
             {message ||
               (isNoData
                 ? t(

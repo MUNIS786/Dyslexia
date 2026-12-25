@@ -13,11 +13,11 @@ import {
 } from '../../components/authoring'
 
 const STATUS_BADGES = {
-  DRAFT: 'bg-gray-100 text-gray-800 border-gray-300',
+  DRAFT: 'bg-slate-100 text-slate-800 border-slate-300',
   IN_REVIEW: 'bg-amber-100 text-amber-800 border-amber-300',
   CHANGES_REQUESTED: 'bg-orange-100 text-orange-800 border-orange-300',
   APPROVED: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-  PUBLISHED: 'bg-teal-100 text-teal-800 border-teal-300',
+  PUBLISHED: 'bg-indigo-100 text-indigo-800 border-indigo-300',
   ARCHIVED: 'bg-slate-100 text-slate-800 border-slate-300',
   REJECTED: 'bg-rose-100 text-rose-800 border-rose-300',
 }
@@ -234,10 +234,10 @@ export default function ContentAuthoringPage() {
               Phase 16 Authoring & Quality Management
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             {t('contentAuthoring.pageTitle', 'Learning Content Authoring')}
           </h1>
-          <p className="text-sm text-gray-600 mt-1 max-w-2xl">
+          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
             {t(
               'contentAuthoring.pageSubtitle',
               'Create, validate, review, and publish dyslexia-friendly reading passages and educational activities.'
@@ -260,14 +260,14 @@ export default function ContentAuthoringPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-gray-200 gap-2 sm:gap-6 text-sm font-bold text-gray-500 overflow-x-auto">
+      <div className="flex border-b border-slate-200 gap-2 sm:gap-6 text-sm font-bold text-slate-500 overflow-x-auto">
         <button
           type="button"
           onClick={() => setActiveTab('items')}
           className={`py-3 px-2 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'items'
               ? 'border-indigo-600 text-indigo-600'
-              : 'border-transparent hover:text-gray-700'
+              : 'border-transparent hover:text-slate-700'
           }`}
         >
           📚 {t('contentAuthoring.tabMyDrafts', 'My Drafts & Content')} ({items.length})
@@ -282,7 +282,7 @@ export default function ContentAuthoringPage() {
           className={`py-3 px-2 border-b-2 transition-colors whitespace-nowrap ${
             activeTab === 'editor'
               ? 'border-indigo-600 text-indigo-600'
-              : 'border-transparent hover:text-gray-700'
+              : 'border-transparent hover:text-slate-700'
           }`}
         >
           ✏️ {editingItem ? `Editing: ${editingItem.title || 'Draft'}` : t('contentAuthoring.tabCreateNew', 'Create New Passage')}
@@ -294,7 +294,7 @@ export default function ContentAuthoringPage() {
           className={`py-3 px-2 border-b-2 transition-colors whitespace-nowrap flex items-center gap-1.5 ${
             activeTab === 'queue'
               ? 'border-indigo-600 text-indigo-600'
-              : 'border-transparent hover:text-gray-700'
+              : 'border-transparent hover:text-slate-700'
           }`}
         >
           <span>⚖️ {t('contentAuthoring.tabReviewQueue', 'Peer Review Queue')}</span>
@@ -310,12 +310,12 @@ export default function ContentAuthoringPage() {
       {activeTab === 'items' && (
         <div className="space-y-6">
           {/* Filters Bar */}
-          <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-3">
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-gray-300 font-medium text-gray-700 bg-white"
+                className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allStatuses', 'All Statuses')}</option>
                 <option value="DRAFT">{t('contentAuthoring.statusDraft', 'Draft')}</option>
@@ -329,7 +329,7 @@ export default function ContentAuthoringPage() {
               <select
                 value={languageFilter}
                 onChange={(e) => setLanguageFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-gray-300 font-medium text-gray-700 bg-white"
+                className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allLanguages', 'All Languages')}</option>
                 <option value="en">English (en)</option>
@@ -340,7 +340,7 @@ export default function ContentAuthoringPage() {
               <select
                 value={difficultyFilter}
                 onChange={(e) => setDifficultyFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl border border-gray-300 font-medium text-gray-700 bg-white"
+                className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allTiers', 'All Tiers')}</option>
                 <option value="1">Tier 1 - Foundation</option>
@@ -354,7 +354,7 @@ export default function ContentAuthoringPage() {
             <button
               type="button"
               onClick={loadItems}
-              className="text-xs font-bold text-gray-600 hover:text-gray-900"
+              className="text-xs font-bold text-slate-600 hover:text-slate-900"
             >
               ↻ Refresh List
             </button>
@@ -362,11 +362,11 @@ export default function ContentAuthoringPage() {
 
           {/* Items Grid */}
           {loadingItems ? (
-            <div className="py-16 text-center text-gray-400">Loading catalog items...</div>
+            <div className="py-16 text-center text-slate-400">Loading catalog items...</div>
           ) : items.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center border border-gray-200 space-y-3">
+            <div className="bg-white rounded-2xl p-12 text-center border border-slate-200 space-y-3">
               <span className="text-3xl">📝</span>
-              <h4 className="text-base font-bold text-gray-900">
+              <h4 className="text-base font-bold text-slate-900">
                 {t('contentAuthoring.emptyDrafts', 'No content items found. Create your first draft to get started!')}
               </h4>
             </div>
@@ -378,26 +378,26 @@ export default function ContentAuthoringPage() {
                 return (
                   <div
                     key={item.contentId}
-                    className="bg-white rounded-2xl border border-gray-200 hover:border-teal-300 p-5 shadow-sm space-y-4 flex flex-col justify-between transition-all"
+                    className="bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-sm space-y-4 flex flex-col justify-between transition-all"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${badge}`}>
                           {item.status}
                         </span>
-                        <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                        <div className="flex items-center gap-1.5 text-xs text-slate-400">
                           <span className="uppercase font-bold">{item.language}</span>
                           <span>•</span>
                           <span>Tier {item.difficulty}</span>
                         </div>
                       </div>
 
-                      <h4 className="font-bold text-gray-900 text-base leading-snug">{item.title}</h4>
-                      <p className="text-xs text-gray-500 line-clamp-3 mt-1.5 leading-relaxed">
+                      <h4 className="font-bold text-slate-900 text-base leading-snug">{item.title}</h4>
+                      <p className="text-xs text-slate-500 line-clamp-3 mt-1.5 leading-relaxed">
                         {item.text}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-gray-500 mt-3 pt-3 border-t border-gray-100">
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 mt-3 pt-3 border-t border-slate-100">
                         <span>Words: <strong>{item.wordCount}</strong></span>
                         <span>Questions: <strong>{item.questions?.length || 0}</strong></span>
                         <span>v{item.version}</span>
@@ -411,19 +411,19 @@ export default function ContentAuthoringPage() {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="pt-2 border-t border-gray-100 flex flex-wrap items-center gap-2 justify-between">
+                    <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 justify-between">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setPreviewItem(item)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
                         >
                           👁 Preview
                         </button>
                         <button
                           type="button"
                           onClick={() => handleViewHistory(item.contentId)}
-                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700"
+                          className="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
                         >
                           📜 History
                         </button>
@@ -449,7 +449,7 @@ export default function ContentAuthoringPage() {
                           <button
                             type="button"
                             onClick={() => handlePublish(item.contentId)}
-                            className="px-3 py-1 text-xs font-bold rounded-lg bg-teal-600 text-white hover:bg-teal-700"
+                            className="px-3 py-1 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700"
                           >
                             🚀 Publish
                           </button>
@@ -517,14 +517,14 @@ export default function ContentAuthoringPage() {
 
       {/* Preview Modal */}
       {previewItem && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
-            <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-              <h3 className="font-bold text-gray-900 text-base">Passage Preview</h3>
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-100">
+              <h3 className="font-bold text-slate-900 text-base">Passage Preview</h3>
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}
-                className="text-gray-400 hover:text-gray-600 font-bold"
+                className="text-slate-400 hover:text-slate-600 font-bold"
               >
                 ✕
               </button>

@@ -8,11 +8,11 @@ import React from 'react'
 export default function TeacherInsightCards({ insights = [] }) {
   if (!insights || insights.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 mb-2 flex items-center gap-1.5">
+      <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
           <span>💡</span> Educational Observations
         </h3>
-        <p className="text-xs text-stone-500 italic">
+        <p className="text-xs text-slate-500 italic">
           Additional learning sessions will generate pedagogical observations.
         </p>
       </div>
@@ -27,7 +27,7 @@ export default function TeacherInsightCards({ insights = [] }) {
         return 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
       case 'info':
       default:
-        return 'bg-teal-50/80 border-teal-200 text-teal-900'
+        return 'bg-indigo-50/80 border-indigo-200 text-indigo-900'
     }
   }
 
@@ -47,13 +47,13 @@ export default function TeacherInsightCards({ insights = [] }) {
   }
 
   return (
-    <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs flex flex-col justify-between">
+    <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+          <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <span>💡</span> Educational Observations & Teaching Ideas
           </h3>
-          <span className="text-[11px] font-semibold text-stone-500">
+          <span className="text-[11px] font-semibold text-slate-500">
             Cohort pedagogical analysis
           </span>
         </div>
@@ -81,12 +81,12 @@ export default function TeacherInsightCards({ insights = [] }) {
                       {category}
                     </span>
                   </div>
-                  <p className="text-xs font-normal leading-relaxed text-stone-700">
+                  <p className="text-xs font-normal leading-relaxed text-slate-700">
                     {description}
                   </p>
                   {evidence && (
-                    <div className="text-[11px] text-stone-600 bg-white/70 rounded-lg p-2 font-mono border border-current/10 mt-2">
-                      <span className="font-semibold text-stone-800">Evidence: </span>
+                    <div className="text-[11px] text-slate-600 bg-white/70 rounded-lg p-2 font-mono border border-current/10 mt-2">
+                      <span className="font-semibold text-slate-800">Evidence: </span>
                       {evidence}
                     </div>
                   )}
@@ -97,7 +97,7 @@ export default function TeacherInsightCards({ insights = [] }) {
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-stone-100 text-[11px] text-stone-500 flex items-center gap-1">
+      <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1">
         <span>🛡️</span>
         <span>Descriptive educational insights only. Zero medical or clinical diagnoses.</span>
       </div>

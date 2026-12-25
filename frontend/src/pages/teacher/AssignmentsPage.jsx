@@ -144,7 +144,7 @@ export default function AssignmentsPage() {
                         {isOverdue && <Badge color="red">Overdue</Badge>}
                       </div>
                       {a.description && (
-                        <p className="dyslexia-text text-sm text-gray-500">{a.description}</p>
+                        <p className="dyslexia-text text-sm text-slate-500">{a.description}</p>
                       )}
                       <div className="flex gap-2 mt-2 flex-wrap">
                         {a.language && <Badge color="teal">{a.language.toUpperCase()}</Badge>}
@@ -158,14 +158,14 @@ export default function AssignmentsPage() {
                     <div className="flex gap-2 shrink-0">
                       <button
                         onClick={() => setExpanded(isExpanded ? null : a.id)}
-                        className="px-3 py-1.5 rounded-lg bg-gray-100 dyslexia-text text-sm hover:bg-gray-200"
+                        className="px-3 py-1.5 rounded-lg bg-slate-100 dyslexia-text text-sm hover:bg-slate-200"
                       >
                         {isExpanded ? '▲ Hide' : '▼ Show'}
                       </button>
                       <button
                         onClick={() => handleDelete(a.id)}
                         disabled={deletingId === a.id}
-                        className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-red-50 text-red-400"
+                        className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-rose-50 text-rose-400"
                       >
                         🗑
                       </button>
@@ -183,10 +183,10 @@ export default function AssignmentsPage() {
                     <div className="mt-4 flex flex-col gap-2">
                       <p className="dyslexia-text font-semibold text-sm">Submissions:</p>
                       {a.submissions.map((sub, i) => (
-                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-gray-50">
+                        <div key={i} className="flex items-center justify-between p-2 rounded-lg bg-slate-50">
                           <div>
                             <p className="dyslexia-text text-sm font-medium">{sub.studentName}</p>
-                            <p className="dyslexia-text text-xs text-gray-400">
+                            <p className="dyslexia-text text-xs text-slate-400">
                               {new Date(sub.submittedAt).toLocaleDateString('en-IN')}
                             </p>
                           </div>
@@ -204,7 +204,7 @@ export default function AssignmentsPage() {
                   )}
 
                   {isExpanded && (a.submissions || []).length === 0 && (
-                    <p className="dyslexia-text text-sm text-gray-400 mt-3 text-center">No submissions yet.</p>
+                    <p className="dyslexia-text text-sm text-slate-400 mt-3 text-center">No submissions yet.</p>
                   )}
                 </Card>
               )

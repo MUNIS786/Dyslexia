@@ -126,21 +126,21 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl border border-stone-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-8"
+        className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between border-b border-stone-100 pb-4">
+        <div className="flex items-start justify-between border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">🎯</span>
-              <h2 className="text-xl font-black text-stone-900">New Learning Support Activity</h2>
+              <h2 className="text-xl font-black text-slate-900">New Learning Support Activity</h2>
             </div>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Document an educational intervention and automatically establish a practice baseline.
             </p>
           </div>
@@ -148,7 +148,7 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
             id="btn-close-create-modal"
             type="button"
             onClick={onClose}
-            className="text-stone-400 hover:text-stone-700 text-2xl leading-none p-1 rounded-lg"
+            className="text-slate-400 hover:text-slate-700 text-2xl leading-none p-1 rounded-lg"
             aria-label="Close modal"
           >
             ×
@@ -159,7 +159,7 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Student Selector */}
           <div>
-            <label htmlFor="select-intervention-student" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label htmlFor="select-intervention-student" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Select Student *
             </label>
             <select
@@ -168,7 +168,7 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
               onChange={(e) => setFormData({ ...formData, learnerId: e.target.value })}
               disabled={loadingLearners || preselectedStudentId}
               className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 ${
-                errors.learnerId ? 'border-red-400 bg-red-50/50' : 'border-stone-200 bg-stone-50'
+                errors.learnerId ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200 bg-slate-50'
               }`}
             >
               {loadingLearners ? (
@@ -183,19 +183,19 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
                 ))
               )}
             </select>
-            {errors.learnerId && <p className="text-xs text-red-600 mt-1">{errors.learnerId}</p>}
+            {errors.learnerId && <p className="text-xs text-rose-600 mt-1">{errors.learnerId}</p>}
           </div>
 
           {/* Target Learning Domain */}
           <div>
-            <label htmlFor="select-intervention-domain" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label htmlFor="select-intervention-domain" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Target Learning Domain *
             </label>
             <select
               id="select-intervention-domain"
               value={formData.targetDomain}
               onChange={(e) => setFormData({ ...formData, targetDomain: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
             >
               {DOMAIN_OPTIONS.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -207,7 +207,7 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
 
           {/* Educational Goal */}
           <div>
-            <label htmlFor="input-intervention-goal" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label htmlFor="input-intervention-goal" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Educational Goal *
             </label>
             <input
@@ -217,15 +217,15 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
               value={formData.goal}
               onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
               className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 ${
-                errors.goal ? 'border-red-400 bg-red-50/50' : 'border-stone-200 bg-stone-50'
+                errors.goal ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200 bg-slate-50'
               }`}
             />
-            {errors.goal && <p className="text-xs text-red-600 mt-1">{errors.goal}</p>}
+            {errors.goal && <p className="text-xs text-rose-600 mt-1">{errors.goal}</p>}
           </div>
 
           {/* Support Activity Description */}
           <div>
-            <label htmlFor="textarea-intervention-activity" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label htmlFor="textarea-intervention-activity" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Planned Support Activity *
             </label>
             <textarea
@@ -235,16 +235,16 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
               value={formData.supportActivity}
               onChange={(e) => setFormData({ ...formData, supportActivity: e.target.value })}
               className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 ${
-                errors.supportActivity ? 'border-red-400 bg-red-50/50' : 'border-stone-200 bg-stone-50'
+                errors.supportActivity ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200 bg-slate-50'
               }`}
             />
-            {errors.supportActivity && <p className="text-xs text-red-600 mt-1">{errors.supportActivity}</p>}
+            {errors.supportActivity && <p className="text-xs text-rose-600 mt-1">{errors.supportActivity}</p>}
           </div>
 
           {/* Dates: Start Date and Planned Review Date */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="input-intervention-start-date" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+              <label htmlFor="input-intervention-start-date" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 Start Date *
               </label>
               <input
@@ -252,13 +252,13 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
                 type="date"
                 value={formData.startDate}
                 onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
               />
-              {errors.startDate && <p className="text-xs text-red-600 mt-1">{errors.startDate}</p>}
+              {errors.startDate && <p className="text-xs text-rose-600 mt-1">{errors.startDate}</p>}
             </div>
 
             <div>
-              <label htmlFor="input-intervention-review-date" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+              <label htmlFor="input-intervention-review-date" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                 Planned Review Date (Optional)
               </label>
               <input
@@ -267,16 +267,16 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
                 value={formData.plannedReviewDate}
                 onChange={(e) => setFormData({ ...formData, plannedReviewDate: e.target.value })}
                 className={`w-full px-3.5 py-2.5 rounded-xl border text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 ${
-                  errors.plannedReviewDate ? 'border-red-400 bg-red-50/50' : 'border-stone-200 bg-stone-50'
+                  errors.plannedReviewDate ? 'border-rose-400 bg-rose-50/50' : 'border-slate-200 bg-slate-50'
                 }`}
               />
-              {errors.plannedReviewDate && <p className="text-xs text-red-600 mt-1">{errors.plannedReviewDate}</p>}
+              {errors.plannedReviewDate && <p className="text-xs text-rose-600 mt-1">{errors.plannedReviewDate}</p>}
             </div>
           </div>
 
           {/* Initial Teacher Notes */}
           <div>
-            <label htmlFor="textarea-intervention-notes" className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label htmlFor="textarea-intervention-notes" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Initial Instructional Notes (Optional)
             </label>
             <textarea
@@ -285,7 +285,7 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
               placeholder="e.g. Student responds well to visual line guides and syllable breakdowns during reading."
               value={formData.initialNotes}
               onChange={(e) => setFormData({ ...formData, initialNotes: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
             />
           </div>
 
@@ -302,12 +302,12 @@ export default function CreateInterventionModal({ isOpen, onClose, onCreated, pr
           </div>
 
           {/* Modal Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-100">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <button
               id="btn-cancel-create-modal"
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-stone-600 hover:text-stone-900 text-sm font-bold rounded-xl transition-all"
+              className="px-4 py-2 text-slate-600 hover:text-slate-900 text-sm font-bold rounded-xl transition-all"
             >
               Cancel
             </button>

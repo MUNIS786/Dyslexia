@@ -18,17 +18,17 @@ export default function RecommendationEmptyState({
   return (
     <div
       role="status"
-      className="bg-white rounded-3xl p-8 sm:p-12 border border-stone-200/90 shadow-2xs text-center max-w-xl mx-auto space-y-5"
+      className="bg-white rounded-2xl p-8 sm:p-12 border border-slate-200/90 shadow-2xs text-center max-w-xl mx-auto space-y-5"
     >
-      <div className="w-16 h-16 mx-auto rounded-3xl bg-teal-50 border border-teal-200 flex items-center justify-center text-3xl">
+      <div className="w-16 h-16 mx-auto rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-3xl">
         🌱
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-lg sm:text-xl font-black text-stone-900 tracking-tight">
+        <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
           {t('recommendations.noDataTitle', "We're Getting to Know You!")}
         </h3>
-        <p className="text-xs sm:text-sm text-stone-600 leading-relaxed max-w-md mx-auto">
+        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
           {message ||
             t(
               'recommendations.noDataMsg',

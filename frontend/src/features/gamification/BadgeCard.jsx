@@ -10,7 +10,7 @@ import React from 'react'
 const CATEGORY_STYLES = {
   milestone: 'bg-amber-100 text-amber-800 border-amber-200',
   reading: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-  practice: 'bg-teal-100 text-teal-800 border-teal-200',
+  practice: 'bg-indigo-100 text-indigo-800 border-indigo-200',
   vocabulary: 'bg-indigo-100 text-indigo-800 border-indigo-200',
   comprehension: 'bg-purple-100 text-purple-800 border-purple-200',
   streak: 'bg-rose-100 text-rose-800 border-rose-200',
@@ -37,16 +37,16 @@ export default function BadgeCard({ badge }) {
     return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
   }
 
-  const categoryStyle = CATEGORY_STYLES[category] || 'bg-stone-100 text-stone-700 border-stone-200'
+  const categoryStyle = CATEGORY_STYLES[category] || 'bg-slate-100 text-slate-700 border-slate-200'
 
   return (
     <div
       id={`badge-card-${badgeId}`}
       tabIndex={0}
-      className={`rounded-2xl p-5 border transition-all duration-200 flex flex-col justify-between focus:ring-2 focus:ring-teal-600 focus:outline-none ${
+      className={`rounded-2xl p-5 border transition-all duration-200 flex flex-col justify-between focus:ring-2 focus:ring-indigo-600 focus:outline-none ${
         unlocked
-          ? 'bg-white border-stone-200 shadow-sm hover:shadow-md'
-          : 'bg-stone-50/80 border-stone-200/70 opacity-90'
+          ? 'bg-white border-slate-200 shadow-sm hover:shadow-md'
+          : 'bg-slate-50/80 border-slate-200/70 opacity-90'
       }`}
       aria-label={`${title} achievement badge: ${unlocked ? 'Unlocked' : `In progress, ${currentProgress} of ${threshold}`}`}
     >
@@ -57,7 +57,7 @@ export default function BadgeCard({ badge }) {
             className={`w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shadow-sm ${
               unlocked
                 ? 'bg-amber-100 border border-amber-200'
-                : 'bg-stone-200/80 border border-stone-300 filter grayscale'
+                : 'bg-slate-200/80 border border-slate-300 filter grayscale'
             }`}
             aria-hidden="true"
           >
@@ -71,16 +71,16 @@ export default function BadgeCard({ badge }) {
         </div>
 
         {/* Title & Description */}
-        <h3 className="text-base font-bold text-stone-900 mb-1 leading-snug">
+        <h3 className="text-base font-bold text-slate-900 mb-1 leading-snug">
           {title}
         </h3>
-        <p className="text-xs sm:text-sm text-stone-600 mb-4 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
           {description}
         </p>
       </div>
 
       {/* Status / Progress Footer */}
-      <div className="pt-3 border-t border-stone-100">
+      <div className="pt-3 border-t border-slate-100">
         {unlocked ? (
           <div className="flex items-center justify-between text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
             <span className="flex items-center gap-1.5">
@@ -94,14 +94,14 @@ export default function BadgeCard({ badge }) {
           </div>
         ) : (
           <div>
-            <div className="flex justify-between items-center text-xs font-medium text-stone-600 mb-1.5">
+            <div className="flex justify-between items-center text-xs font-medium text-slate-600 mb-1.5">
               <span>Progress</span>
-              <span className="font-bold text-stone-800">
+              <span className="font-bold text-slate-800">
                 {currentProgress} / {threshold}
               </span>
             </div>
             <div
-              className="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden"
+              className="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"
               role="progressbar"
               aria-valuenow={currentProgress}
               aria-valuemin={0}
@@ -109,7 +109,7 @@ export default function BadgeCard({ badge }) {
               aria-label={`${title} progress`}
             >
               <div
-                className="h-full bg-teal-600 rounded-full transition-all duration-300"
+                className="h-full bg-indigo-600 rounded-full transition-all duration-300"
                 style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }}
               />
             </div>

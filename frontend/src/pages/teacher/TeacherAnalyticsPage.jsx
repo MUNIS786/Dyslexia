@@ -56,7 +56,7 @@ export default function TeacherAnalyticsPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-2xl">📈</span>
@@ -69,7 +69,7 @@ export default function TeacherAnalyticsPage() {
             and adaptive practice across your classroom cohort.
           </p>
           {overviewData?.classroomCode && (
-            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-teal-50 border border-teal-200 rounded-full text-xs font-semibold text-teal-800">
+            <div className="mt-2 inline-flex items-center gap-2 px-3 py-1 bg-indigo-50 border border-indigo-200 rounded-full text-xs font-semibold text-indigo-800">
               <span>🏫 Classroom Code:</span>
               <span className="font-mono font-bold tracking-wider">
                 {overviewData.classroomCode}
@@ -80,7 +80,7 @@ export default function TeacherAnalyticsPage() {
 
         {/* Time Range Selector & Refresh */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="inline-flex p-1 bg-stone-100 rounded-full border border-stone-200 text-xs">
+          <div className="inline-flex p-1 bg-slate-100 rounded-full border border-slate-200 text-xs">
             {[
               { id: '7d', label: '7D' },
               { id: '30d', label: '30D' },
@@ -93,7 +93,7 @@ export default function TeacherAnalyticsPage() {
                 className={`px-3 py-1 rounded-full font-bold transition-all ${
                   timeRange === r.id
                     ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-stone-600 hover:text-stone-900'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {r.label}
@@ -104,7 +104,7 @@ export default function TeacherAnalyticsPage() {
           <button
             onClick={loadAnalytics}
             disabled={loading}
-            className="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 transition-colors disabled:opacity-50"
+            className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors disabled:opacity-50"
             title="Refresh analytics data"
             aria-label="Refresh data"
           >
@@ -115,9 +115,9 @@ export default function TeacherAnalyticsPage() {
 
       {/* Loading State */}
       {loading && (
-        <div className="bg-white rounded-3xl p-16 border border-slate-200 shadow-2xs flex flex-col items-center justify-center space-y-3">
+        <div className="bg-white rounded-2xl p-16 border border-slate-200 shadow-2xs flex flex-col items-center justify-center space-y-3">
           <div className="w-12 h-12 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm font-semibold text-stone-600">
+          <p className="text-sm font-semibold text-slate-600">
             Synthesizing classroom learning analytics...
           </p>
         </div>
@@ -125,7 +125,7 @@ export default function TeacherAnalyticsPage() {
 
       {/* Error State */}
       {error && !loading && (
-        <div className="bg-rose-50 border border-rose-200 rounded-3xl p-6 text-rose-900 flex items-center justify-between gap-4">
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-6 text-rose-900 flex items-center justify-between gap-4">
           <div>
             <div className="font-bold text-sm">Failed to load analytics</div>
             <p className="text-xs text-rose-700 mt-0.5">{error}</p>
@@ -143,14 +143,14 @@ export default function TeacherAnalyticsPage() {
       {!loading && !error && overviewData && (
         <>
           {overviewData.totalLearners === 0 ? (
-            <div className="bg-white rounded-3xl p-12 border border-stone-200 shadow-2xs text-center max-w-lg mx-auto space-y-3">
+            <div className="bg-white rounded-2xl p-12 border border-slate-200 shadow-2xs text-center max-w-lg mx-auto space-y-3">
               <span className="text-4xl block">🏫</span>
-              <h2 className="text-base font-extrabold text-stone-900">
+              <h2 className="text-base font-extrabold text-slate-900">
                 No Learners Enrolled Yet
               </h2>
-              <p className="text-xs text-stone-500 leading-relaxed">
+              <p className="text-xs text-slate-500 leading-relaxed">
                 Students who join using classroom code{' '}
-                <span className="font-mono font-bold text-teal-800">
+                <span className="font-mono font-bold text-indigo-800">
                   {overviewData.classroomCode}
                 </span>{' '}
                 will appear here along with their profile baselines, reading performance, and practice trends.

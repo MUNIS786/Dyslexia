@@ -59,28 +59,28 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl border border-stone-200 shadow-2xl max-w-xl w-full p-6 sm:p-8 space-y-6 my-8"
+        className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-xl w-full p-6 sm:p-8 space-y-6 my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-stone-100 pb-4">
+        <div className="flex items-start justify-between border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">📋</span>
-              <h2 className="text-xl font-black text-stone-900">Review Support Activity</h2>
+              <h2 className="text-xl font-black text-slate-900">Review Support Activity</h2>
             </div>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               Review observed changes and determine next pedagogical steps for {intervention.learnerName || 'this student'}.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-stone-400 hover:text-stone-700 text-2xl leading-none p-1 rounded-lg"
+            className="text-slate-400 hover:text-slate-700 text-2xl leading-none p-1 rounded-lg"
             aria-label="Close modal"
           >
             ×
@@ -88,27 +88,27 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
         </div>
 
         {/* Goal Summary */}
-        <div className="p-4 bg-stone-50 rounded-2xl border border-stone-200/70 space-y-2 text-xs">
+        <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/70 space-y-2 text-xs">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-stone-700 uppercase tracking-wider">Goal:</span>
-            <span className="font-mono text-stone-500 text-[11px]">{intervention.interventionId}</span>
+            <span className="font-bold text-slate-700 uppercase tracking-wider">Goal:</span>
+            <span className="font-mono text-slate-500 text-[11px]">{intervention.interventionId}</span>
           </div>
-          <p className="text-stone-900 font-semibold text-sm">{intervention.goal}</p>
-          <p className="text-stone-600">{intervention.supportActivity}</p>
+          <p className="text-slate-900 font-semibold text-sm">{intervention.goal}</p>
+          <p className="text-slate-600">{intervention.supportActivity}</p>
         </div>
 
         {/* Decision Form */}
         <form onSubmit={handleReviewSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
               Teacher Decision *
             </label>
             <div className="space-y-2">
               <label
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   decision === 'continue'
-                    ? 'border-indigo-600 bg-indigo-50/40 text-stone-900 ring-1 ring-indigo-600'
-                    : 'border-stone-200 bg-white hover:bg-stone-50 text-stone-700'
+                    ? 'border-indigo-600 bg-indigo-50/40 text-slate-900 ring-1 ring-indigo-600'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
                 }`}
               >
                 <input
@@ -121,7 +121,7 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
                 />
                 <div>
                   <p className="font-bold text-sm">Continue Support Activity</p>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Keep the intervention active to continue gathering student practice measurements.
                   </p>
                 </div>
@@ -130,8 +130,8 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
               <label
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   decision === 'complete'
-                    ? 'border-emerald-600 bg-emerald-50/40 text-stone-900 ring-1 ring-emerald-600'
-                    : 'border-stone-200 bg-white hover:bg-stone-50 text-stone-700'
+                    ? 'border-emerald-600 bg-emerald-50/40 text-slate-900 ring-1 ring-emerald-600'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
                 }`}
               >
                 <input
@@ -144,7 +144,7 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
                 />
                 <div>
                   <p className="font-bold text-sm">Complete Support Activity</p>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Mark intervention as completed. Locks in final measurements and stores review history.
                   </p>
                 </div>
@@ -153,8 +153,8 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
               <label
                 className={`flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition-all ${
                   decision === 'cancel'
-                    ? 'border-stone-400 bg-stone-100 text-stone-900 ring-1 ring-stone-400'
-                    : 'border-stone-200 bg-white hover:bg-stone-50 text-stone-700'
+                    ? 'border-slate-400 bg-slate-100 text-slate-900 ring-1 ring-slate-400'
+                    : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
                 }`}
               >
                 <input
@@ -163,11 +163,11 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
                   value="cancel"
                   checked={decision === 'cancel'}
                   onChange={() => setDecision('cancel')}
-                  className="mt-0.5 text-stone-600 focus:ring-stone-600"
+                  className="mt-0.5 text-slate-600 focus:ring-slate-600"
                 />
                 <div>
                   <p className="font-bold text-sm">Discontinue / Cancel Support</p>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     Cancel this support activity if the learning priority has changed or is no longer applicable.
                   </p>
                 </div>
@@ -177,7 +177,7 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
 
           {/* Teacher Review Notes */}
           <div>
-            <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Teacher Review Observations & Next Steps
             </label>
             <textarea
@@ -185,21 +185,21 @@ export default function InterventionReviewModal({ isOpen, onClose, intervention,
               placeholder="e.g. Student showed steady progress on story comprehension. Will transition to independent reading practice."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-stone-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600"
             />
           </div>
 
           {/* Notice */}
-          <p className="text-[11px] text-stone-500 italic">
+          <p className="text-[11px] text-slate-500 italic">
             Note: The system supports your decision by recording educational observations. Decisions are always teacher-directed.
           </p>
 
           {/* Actions */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-stone-100">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-stone-600 hover:text-stone-900 text-sm font-bold rounded-xl transition-all"
+              className="px-4 py-2 text-slate-600 hover:text-slate-900 text-sm font-bold rounded-xl transition-all"
             >
               Cancel
             </button>

@@ -11,7 +11,7 @@ export default function LearnerProfileHeader({
   refreshing = false,
 }) {
   return (
-    <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white rounded-3xl p-6 sm:p-8 shadow-card relative overflow-hidden">
+    <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white rounded-2xl p-6 sm:p-8 shadow-card relative overflow-hidden">
       {/* Decorative background shapes */}
       <div
         className="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"

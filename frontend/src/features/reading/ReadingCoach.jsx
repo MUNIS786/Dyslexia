@@ -109,7 +109,7 @@ export default function ReadingCoach() {
 
   if (error && !activePassage) {
     return (
-      <div className="max-w-md mx-auto text-center p-8 bg-white rounded-3xl border border-slate-200 space-y-4 shadow-card">
+      <div className="max-w-md mx-auto text-center p-8 bg-white rounded-2xl border border-slate-200 space-y-4 shadow-card">
         <span className="text-4xl block" aria-hidden="true">📖</span>
         <h3 className="dyslexia-text text-lg font-bold text-slate-900">Reading Coach Ready</h3>
         <p className="dyslexia-text text-xs text-slate-600">{error}</p>

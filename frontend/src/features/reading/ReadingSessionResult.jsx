@@ -48,7 +48,7 @@ export default function ReadingSessionResult({
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Celebration Header Card */}
       <Card className="p-6 sm:p-8 text-center shadow-card border-slate-200 space-y-3">
-        <div className="w-20 h-20 mx-auto mb-2 bg-amber-100 rounded-3xl flex items-center justify-center text-4xl shadow-inner">
+        <div className="w-20 h-20 mx-auto mb-2 bg-amber-100 rounded-2xl flex items-center justify-center text-4xl shadow-inner">
           {praiseEmoji}
         </div>
 
@@ -124,7 +124,7 @@ export default function ReadingSessionResult({
 
       {/* Voice Reading Practice Badge if Speech Mode was used */}
       {result.speechWordAccuracy !== undefined && (
-        <Card className="bg-gradient-to-r from-teal-50 to-emerald-50 p-5 border-teal-200 flex items-center justify-between gap-3">
+        <Card className="bg-gradient-to-r from-indigo-50 to-emerald-50 p-5 border-indigo-200 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="text-3xl">🎙️</span>
             <div>

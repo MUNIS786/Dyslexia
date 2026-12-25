@@ -70,7 +70,7 @@ export default function TutorMessageBubble({
   if (isUser) {
     return (
       <div className="flex items-start justify-end gap-2.5 my-3">
-        <div className="max-w-[85%] sm:max-w-[75%] rounded-3xl rounded-tr-xs bg-indigo-600 text-white p-4 shadow-sm">
+        <div className="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-xs bg-indigo-600 text-white p-4 shadow-sm">
           <div className="text-xs font-semibold text-indigo-100 mb-1 flex items-center justify-end gap-1">
             <span>{studentName}</span>
           </div>
@@ -92,7 +92,7 @@ export default function TutorMessageBubble({
 
       <div className="max-w-[90%] sm:max-w-[80%] space-y-3">
         {/* Main message bubble */}
-        <div className="rounded-3xl rounded-tl-xs bg-white text-slate-800 p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
+        <div className="rounded-2xl rounded-tl-xs bg-white text-slate-800 p-4 sm:p-5 border border-slate-200 shadow-2xs space-y-3">
           <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 border-b border-slate-100 pb-1.5">
             <span className="flex items-center gap-1 text-indigo-700">
               Personal AI Tutor

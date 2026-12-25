@@ -66,7 +66,7 @@ export default function PlanPage() {
       />
 
       {/* Summary card */}
-      <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 rounded-3xl p-6 text-white shadow-sm">
+      <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 rounded-2xl p-6 text-white shadow-sm">
         <p className="dyslexia-text text-white/80 text-sm mb-1">Your plan summary</p>
         <p className="dyslexia-text text-lg font-semibold">
           {plan.summary || 'A personalised learning journey just for you.'}

@@ -96,7 +96,7 @@ export default function PersonalizedActivityPage() {
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <span className="text-3xl sm:text-4xl" aria-hidden="true">
@@ -115,14 +115,14 @@ export default function PersonalizedActivityPage() {
 
           {/* Level Badges */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-teal-50 text-teal-900 border border-teal-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-indigo-50 text-indigo-900 border border-indigo-200">
               <span aria-hidden="true">🎯</span>
               <span>
                 {t('personalizedContent.tier', 'Tier')} {activeTier}: {tierName}
               </span>
             </span>
 
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-stone-100 text-stone-800 border border-stone-200">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
               <span aria-hidden="true">🌐</span>
               <span className="uppercase">{currentLanguage}</span>
             </span>
@@ -143,14 +143,14 @@ export default function PersonalizedActivityPage() {
           </Link>
 
           {/* Language Switcher Quick Buttons */}
-          <div className="inline-flex rounded-2xl border border-stone-200 p-1 bg-stone-50 gap-1 text-xs font-bold">
+          <div className="inline-flex rounded-2xl border border-slate-200 p-1 bg-slate-50 gap-1 text-xs font-bold">
             <button
               type="button"
               onClick={() => setLanguage('en')}
               className={`px-2.5 py-1 rounded-xl transition-all ${
                 currentLanguage === 'en'
-                  ? 'bg-white text-stone-900 shadow-2xs'
-                  : 'text-stone-500 hover:text-stone-900'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               EN
@@ -160,8 +160,8 @@ export default function PersonalizedActivityPage() {
               onClick={() => setLanguage('hi')}
               className={`px-2.5 py-1 rounded-xl transition-all ${
                 currentLanguage === 'hi'
-                  ? 'bg-white text-stone-900 shadow-2xs'
-                  : 'text-stone-500 hover:text-stone-900'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               हिन्दी
@@ -171,8 +171,8 @@ export default function PersonalizedActivityPage() {
               onClick={() => setLanguage('mr')}
               className={`px-2.5 py-1 rounded-xl transition-all ${
                 currentLanguage === 'mr'
-                  ? 'bg-white text-stone-900 shadow-2xs'
-                  : 'text-stone-500 hover:text-stone-900'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               मराठी
@@ -193,7 +193,7 @@ export default function PersonalizedActivityPage() {
       {error && !loading && (
         <div
           role="alert"
-          className="rounded-3xl p-6 bg-red-50 border border-red-200 text-red-900 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="rounded-2xl p-6 bg-rose-50 border border-rose-200 text-rose-900 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <div className="flex items-center gap-3">
             <span className="text-2xl" aria-hidden="true">
@@ -204,7 +204,7 @@ export default function PersonalizedActivityPage() {
           <button
             type="button"
             onClick={loadContent}
-            className="px-4 py-2 bg-red-800 text-white text-xs font-bold rounded-xl hover:bg-red-900"
+            className="px-4 py-2 bg-rose-800 text-white text-xs font-bold rounded-xl hover:bg-rose-900"
           >
             Retry
           </button>
@@ -214,10 +214,10 @@ export default function PersonalizedActivityPage() {
       {/* Loading Skeleton */}
       {loading && (
         <div className="space-y-6 animate-pulse">
-          <div className="h-64 bg-stone-200/60 rounded-3xl" />
+          <div className="h-64 bg-slate-200/60 rounded-2xl" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="h-48 bg-stone-200/60 rounded-3xl" />
-            <div className="h-48 bg-stone-200/60 rounded-3xl" />
+            <div className="h-48 bg-slate-200/60 rounded-2xl" />
+            <div className="h-48 bg-slate-200/60 rounded-2xl" />
           </div>
         </div>
       )}
@@ -234,7 +234,7 @@ export default function PersonalizedActivityPage() {
                 </span>
                 <h2
                   id="hero-activity-heading"
-                  className="text-lg font-black text-stone-900 tracking-tight"
+                  className="text-lg font-black text-slate-900 tracking-tight"
                 >
                   {t('personalizedContent.nextBestActivity', 'Your Recommended Activity')}
                 </h2>
@@ -253,7 +253,7 @@ export default function PersonalizedActivityPage() {
                 </span>
                 <h2
                   id="catalog-heading"
-                  className="text-lg font-black text-stone-900 tracking-tight"
+                  className="text-lg font-black text-slate-900 tracking-tight"
                 >
                   {t('personalizedContent.catalogTitle', 'Available Activities For You')}
                 </h2>
@@ -286,7 +286,7 @@ export default function PersonalizedActivityPage() {
             </div>
 
             {filteredCatalog.length === 0 ? (
-              <div className="bg-slate-50 border border-slate-200 rounded-3xl p-8 text-center text-sm text-slate-500">
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">
                 {t('personalizedContent.emptyCatalog', 'No activities currently match this filter.')}
               </div>
             ) : (
@@ -303,9 +303,9 @@ export default function PersonalizedActivityPage() {
       {/* Educational Notice */}
       <footer
         role="contentinfo"
-        className="rounded-2xl p-4 bg-stone-100/80 border border-stone-200/80 text-[11px] text-stone-500 leading-relaxed space-y-1"
+        className="rounded-2xl p-4 bg-slate-100/80 border border-slate-200/80 text-[11px] text-slate-500 leading-relaxed space-y-1"
       >
-        <div className="flex items-center gap-1.5 font-bold text-stone-700">
+        <div className="flex items-center gap-1.5 font-bold text-slate-700">
           <span aria-hidden="true">ℹ️</span>
           <span>{t('recommendations.disclaimerTitle', 'Educational Support Notice')}</span>
         </div>

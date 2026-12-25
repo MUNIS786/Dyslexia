@@ -35,13 +35,13 @@ export function AuthShell({ children, title, subtitle }) {
       <header className="w-full max-w-4xl mx-auto flex items-center justify-between py-2">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-slate-700 hover:text-indigo-600 font-bold transition-colors text-sm dyslexia-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg px-2 py-1"
+          className="inline-flex items-center gap-2 text-slate-700 hover:text-indigo-600 font-bold transition-colors text-sm font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg px-2 py-1.5 whitespace-nowrap"
           aria-label={t('auth.backToHome', 'Back to Home')}
         >
           <span aria-hidden="true">←</span>
           <span>{t('auth.backToHome', 'Back to Home')}</span>
         </Link>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <LanguageSelector />
         </div>
       </header>
@@ -51,31 +51,31 @@ export function AuthShell({ children, title, subtitle }) {
         {/* Brand Banner */}
         <div className="text-center mb-6">
           <Link to="/" className="inline-flex flex-col items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-2xl p-1">
-            <div className="w-14 h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-2.5 shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-indigo-600 text-white rounded-2xl flex items-center justify-center text-2xl mb-2.5 shadow-sm group-hover:scale-105 transition-transform">
               📖
             </div>
             <div className="flex items-center gap-2">
-              <span className="dyslexia-text text-2xl font-black text-slate-900 tracking-normal">
+              <span className="font-sans text-2xl font-black text-slate-900 tracking-tight">
                 DyslexAid
               </span>
-              <span className="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-md">
+              <span className="font-sans text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded-md">
                 V2
               </span>
             </div>
           </Link>
-          <p className="dyslexia-text text-slate-500 text-sm mt-1">
+          <p className="font-sans text-slate-500 text-sm mt-1">
             {t('auth.tagline', 'Reading companion for every student')}
           </p>
         </div>
 
         {/* Card Form */}
-        <Card className="p-6 sm:p-8 space-y-5 shadow-card border-slate-200">
-          <div className="border-b border-slate-100 pb-3">
+        <Card className="p-5 sm:p-8 space-y-5 shadow-card border-slate-200">
+          <div className="border-b border-slate-100 pb-3.5">
             <h1 className="dyslexia-text text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
               {title}
             </h1>
             {subtitle && (
-              <p className="dyslexia-text text-slate-500 text-sm mt-1">
+              <p className="dyslexia-text text-slate-500 text-sm mt-1 leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -84,16 +84,16 @@ export function AuthShell({ children, title, subtitle }) {
         </Card>
 
         {/* Audience Indicator */}
-        <div className="mt-6 text-center text-xs text-slate-400 dyslexia-text">
+        <div className="mt-6 text-center text-xs text-slate-500 font-sans">
           <span>Accessible Learning for </span>
-          <span className="font-semibold text-slate-600">Students</span> •{' '}
-          <span className="font-semibold text-slate-600">Teachers</span> •{' '}
-          <span className="font-semibold text-slate-600">Parents</span>
+          <span className="font-semibold text-slate-700">Students</span> •{' '}
+          <span className="font-semibold text-slate-700">Teachers</span> •{' '}
+          <span className="font-semibold text-slate-700">Parents</span>
         </div>
       </main>
 
       {/* Subtle Footer */}
-      <footer className="w-full max-w-4xl mx-auto text-center py-4 text-xs text-slate-400 dyslexia-text">
+      <footer className="w-full max-w-4xl mx-auto text-center py-4 text-xs text-slate-500 font-sans">
         DyslexAid V2 • Universal Accessible Reading Platform
       </footer>
     </div>
@@ -168,7 +168,7 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-indigo-600 rounded"
+                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:text-indigo-600 rounded-lg transition-colors"
                 aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -320,7 +320,7 @@ export function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-indigo-600 rounded"
+              className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:text-indigo-600 rounded-lg transition-colors"
               aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
               title={showPassword ? 'Hide password' : 'Show password'}
             >
@@ -340,7 +340,7 @@ export function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowConfirmPassword((prev) => !prev)}
-              className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-indigo-600 rounded"
+              className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:text-indigo-600 rounded-lg transition-colors"
               aria-label={showConfirmPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
               title={showConfirmPassword ? 'Hide password' : 'Show password'}
             >
@@ -350,9 +350,9 @@ export function RegisterPage() {
         />
 
         {/* Real-time Password Rules Checklist */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs space-y-1.5 dyslexia-text">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5 font-sans">
           <p className="font-bold text-slate-700">Password requirements:</p>
-          <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
             <span className={hasLength ? 'text-emerald-700 font-semibold' : 'text-slate-500'}>
               {hasLength ? '✓' : '○'} At least 8 characters
             </span>
@@ -370,7 +370,7 @@ export function RegisterPage() {
 
         {/* Role Selector */}
         <div className="flex flex-col gap-1.5">
-          <label className="dyslexia-text font-bold text-sm text-slate-800">
+          <label className="font-sans font-bold text-sm text-slate-800">
             {t('auth.role', '👔 I am a...')}
           </label>
           <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Account Role">
@@ -387,7 +387,7 @@ export function RegisterPage() {
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setForm((f) => ({ ...f, role: r.value }))}
-                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border-2 transition-all min-h-[58px] dyslexia-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                  className={`flex flex-col items-center justify-center p-2.5 rounded-xl border-2 transition-all min-h-[60px] font-sans cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
                     isSelected
                       ? 'border-indigo-600 bg-indigo-50/70 text-indigo-900 font-bold shadow-2xs'
                       : 'border-slate-200 hover:border-slate-300 text-slate-700 bg-white'
@@ -649,7 +649,7 @@ export function ResetPasswordPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-indigo-600 rounded"
+                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:text-indigo-600 rounded-lg transition-colors"
                 aria-label={showPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showPassword ? 'Hide password' : 'Show password'}
               >
@@ -672,7 +672,7 @@ export function ResetPasswordPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword((prev) => !prev)}
-                className="p-1 text-slate-400 hover:text-slate-600 focus:outline-none focus:text-indigo-600 rounded"
+                className="w-9 h-9 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:text-indigo-600 rounded-lg transition-colors"
                 aria-label={showConfirmPassword ? t('auth.hidePassword', 'Hide password') : t('auth.showPassword', 'Show password')}
                 title={showConfirmPassword ? 'Hide password' : 'Show password'}
               >
@@ -681,9 +681,9 @@ export function ResetPasswordPage() {
             }
           />
 
-          <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 text-xs space-y-1.5 dyslexia-text">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1.5 font-sans">
             <p className="font-bold text-slate-700">Password requirements:</p>
-            <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
               <span className={hasLength ? 'text-emerald-700 font-semibold' : 'text-slate-500'}>
                 {hasLength ? '✓' : '○'} At least 8 characters
               </span>

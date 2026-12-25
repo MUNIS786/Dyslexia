@@ -58,14 +58,14 @@ export default function ReadingProgress({
         </div>
 
         {/* Telemetry Chips (Time, Words) */}
-        <div className="flex items-center gap-3 text-xs font-bold text-stone-600">
+        <div className="flex items-center gap-3 text-xs font-bold text-slate-600">
           <div className="flex items-center gap-1 bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-xl">
             <span>⏱️</span>
             <span>{formatTime(durationSeconds)}</span>
           </div>
 
           {practicedWordsCount > 0 && (
-            <div className="flex items-center gap-1 bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-xl">
+            <div className="flex items-center gap-1 bg-indigo-50 text-indigo-800 border border-indigo-200 px-2.5 py-1 rounded-xl">
               <span>🌟</span>
               <span>{practicedWordsCount} words practiced</span>
             </div>

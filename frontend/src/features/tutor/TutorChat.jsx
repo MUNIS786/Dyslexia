@@ -84,7 +84,7 @@ export default function TutorChat({
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-140px)] max-h-[820px] bg-slate-50/70 rounded-3xl border border-slate-200 shadow-card overflow-hidden">
+    <div className="flex flex-col h-[calc(100vh-140px)] max-h-[820px] bg-slate-50/70 rounded-2xl border border-slate-200 shadow-card overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-white border-b border-slate-200 shrink-0">
         <div className="flex items-center gap-3">

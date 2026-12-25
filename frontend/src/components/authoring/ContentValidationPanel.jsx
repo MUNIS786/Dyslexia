@@ -6,7 +6,7 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
   const { isValid, errors = [], warnings = [], completenessScore = 0, details = {} } = validationResult
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 space-y-4">
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -17,10 +17,10 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
             {isValid ? '✓' : '⚠'}
           </div>
           <div>
-            <h4 className="font-bold text-gray-900 text-base">
+            <h4 className="font-bold text-slate-900 text-base">
               {isValid ? 'Quality Checks Passed' : 'Validation Issues Detected'}
             </h4>
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-slate-500">
               {isValid
                 ? 'Content meets DyslexAid educational standards and is ready for review.'
                 : 'Please resolve blocking errors before submitting for review.'}
@@ -31,7 +31,7 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 text-sm font-semibold p-1"
+            className="text-slate-400 hover:text-slate-600 text-sm font-semibold p-1"
             aria-label="Close validation panel"
           >
             ✕
@@ -41,13 +41,13 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
 
       {/* Completeness Score Bar */}
       <div>
-        <div className="flex justify-between items-center text-xs font-semibold text-gray-600 mb-1">
+        <div className="flex justify-between items-center text-xs font-semibold text-slate-600 mb-1">
           <span>Completeness & Quality Score</span>
           <span className={completenessScore >= 80 ? 'text-emerald-600' : completenessScore >= 50 ? 'text-amber-600' : 'text-rose-600'}>
             {completenessScore}/100
           </span>
         </div>
-        <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
+        <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
           <div
             className={`h-full transition-all duration-300 ${
               completenessScore >= 80 ? 'bg-emerald-500' : completenessScore >= 50 ? 'bg-amber-500' : 'bg-rose-500'
@@ -59,21 +59,21 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
 
       {/* Diagnostic Badges */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 text-center">
-          <span className="text-gray-500 block">Word Count</span>
-          <span className="font-bold text-gray-800">{details.wordCount ?? 0}</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+          <span className="text-slate-500 block">Word Count</span>
+          <span className="font-bold text-slate-800">{details.wordCount ?? 0}</span>
         </div>
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 text-center">
-          <span className="text-gray-500 block">Language</span>
-          <span className="font-bold text-gray-800 uppercase">{details.language ?? 'en'}</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+          <span className="text-slate-500 block">Language</span>
+          <span className="font-bold text-slate-800 uppercase">{details.language ?? 'en'}</span>
         </div>
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 text-center">
-          <span className="text-gray-500 block">Questions</span>
-          <span className="font-bold text-gray-800">{details.questionCount ?? 0}</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+          <span className="text-slate-500 block">Questions</span>
+          <span className="font-bold text-slate-800">{details.questionCount ?? 0}</span>
         </div>
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-2 text-center">
-          <span className="text-gray-500 block">Vocabulary</span>
-          <span className="font-bold text-gray-800">{details.vocabularyCount ?? 0}</span>
+        <div className="bg-slate-50 border border-slate-200 rounded-lg p-2 text-center">
+          <span className="text-slate-500 block">Vocabulary</span>
+          <span className="font-bold text-slate-800">{details.vocabularyCount ?? 0}</span>
         </div>
       </div>
 
@@ -106,9 +106,9 @@ export default function ContentValidationPanel({ validationResult, onClose }) {
       )}
 
       {/* Eligibility status */}
-      <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <span>Phase 15 Discovery Gate:</span>
-        <span className={`font-semibold ${isValid ? 'text-emerald-600' : 'text-gray-400'}`}>
+        <span className={`font-semibold ${isValid ? 'text-emerald-600' : 'text-slate-400'}`}>
           {isValid ? 'Eligible on Publish' : 'Not Eligible (Resolve Errors)'}
         </span>
       </div>

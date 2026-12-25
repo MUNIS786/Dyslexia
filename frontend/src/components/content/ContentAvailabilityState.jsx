@@ -25,7 +25,7 @@ export default function ContentAvailabilityState({
       className={`rounded-2xl p-4 border flex flex-col sm:flex-row items-start sm:items-center gap-3 text-xs sm:text-sm ${
         isFallback
           ? 'bg-amber-50/80 border-amber-300 text-amber-950'
-          : 'bg-stone-50 border-stone-200 text-stone-800'
+          : 'bg-slate-50 border-slate-200 text-slate-800'
       }`}
     >
       <div className="flex items-center gap-2 font-bold shrink-0">

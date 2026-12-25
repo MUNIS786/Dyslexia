@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 const TIER_COLORS = {
   1: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-  2: 'bg-teal-100 text-teal-800 border-teal-300',
+  2: 'bg-indigo-100 text-indigo-800 border-indigo-300',
   3: 'bg-blue-100 text-blue-800 border-blue-300',
   4: 'bg-indigo-100 text-indigo-800 border-indigo-300',
   5: 'bg-purple-100 text-purple-800 border-purple-300',
@@ -38,7 +38,7 @@ export default function ContentPreview({ content }) {
   const tierName = TIER_NAMES[difficulty] || 'Foundation'
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
       {/* Header Bar */}
       <div className="bg-gradient-to-r from-indigo-600 to-indigo-800 p-6 text-white">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
@@ -77,7 +77,7 @@ export default function ContentPreview({ content }) {
         {/* Story Body */}
         <div className="p-5 bg-amber-50/40 rounded-xl border border-amber-100">
           <p
-            className="text-gray-800 text-lg leading-relaxed whitespace-pre-line font-medium"
+            className="text-slate-800 text-lg leading-relaxed whitespace-pre-line font-medium"
             style={{ fontFamily: 'OpenDyslexic, Lexend, sans-serif', letterSpacing: '0.04em' }}
           >
             {text || 'No passage text written yet.'}
@@ -87,7 +87,7 @@ export default function ContentPreview({ content }) {
         {/* Vocabulary Support */}
         {vocabulary.length > 0 && (
           <div className="space-y-3">
-            <h4 className="text-sm font-bold text-gray-800 flex items-center gap-2">
+            <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
               <span>📚 Difficult-Word & Vocabulary Cards ({vocabulary.length})</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -104,16 +104,16 @@ export default function ContentPreview({ content }) {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-gray-900 text-base">{vocab.word}</span>
+                      <span className="font-bold text-slate-900 text-base">{vocab.word}</span>
                       {vocab.phonetic && (
                         <span className="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-mono">
                           /{vocab.phonetic}/
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-gray-600 mt-1 leading-relaxed">{vocab.definition}</p>
+                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">{vocab.definition}</p>
                     {vocab.exampleSentence && (
-                      <p className="text-[11px] text-gray-400 italic mt-1.5">
+                      <p className="text-[11px] text-slate-400 italic mt-1.5">
                         "{vocab.exampleSentence}"
                       </p>
                     )}
@@ -126,13 +126,13 @@ export default function ContentPreview({ content }) {
 
         {/* Comprehension Questions */}
         {questions.length > 0 && (
-          <div className="space-y-3 pt-3 border-t border-gray-100">
-            <h4 className="text-sm font-bold text-gray-800 flex items-center gap-2">
+          <div className="space-y-3 pt-3 border-t border-slate-100">
+            <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
               <span>❓ Comprehension Check ({questions.length})</span>
             </h4>
             <div className="space-y-4">
               {questions.map((q, idx) => (
-                <div key={idx} className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-2.5">
+                <div key={idx} className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
                   <p className="text-sm font-bold text-slate-900">
                     <span className="text-indigo-600 mr-1.5">Q{idx + 1}.</span>
                     {q.question}
@@ -146,7 +146,7 @@ export default function ContentPreview({ content }) {
                           className={`px-3 py-2 rounded-lg text-xs font-medium border flex items-center justify-between ${
                             isCorrect
                               ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                              : 'bg-white border-gray-200 text-gray-700'
+                              : 'bg-white border-slate-200 text-slate-700'
                           }`}
                         >
                           <span>{opt}</span>
@@ -160,7 +160,7 @@ export default function ContentPreview({ content }) {
                     })}
                   </div>
                   {q.explanation && (
-                    <p className="text-xs text-gray-500 italic bg-white p-2 rounded border border-gray-100">
+                    <p className="text-xs text-slate-500 italic bg-white p-2 rounded border border-slate-100">
                       💡 <strong>Explanation:</strong> {q.explanation}
                     </p>
                   )}

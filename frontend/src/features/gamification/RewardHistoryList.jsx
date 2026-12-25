@@ -19,7 +19,7 @@ export default function RewardHistoryList({ events = [], loading = false }) {
 
   if (loading) {
     return (
-      <div className="bg-white rounded-2xl p-6 border border-stone-200 text-center text-sm text-stone-500">
+      <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center text-sm text-slate-500">
         Loading rewards history...
       </div>
     )
@@ -29,13 +29,13 @@ export default function RewardHistoryList({ events = [], loading = false }) {
     return (
       <div
         id="empty-rewards-history"
-        className="bg-white rounded-2xl p-8 border border-stone-200 text-center"
+        className="bg-white rounded-2xl p-8 border border-slate-200 text-center"
       >
         <span className="text-3xl block mb-2" aria-hidden="true">🌱</span>
-        <h4 className="text-sm font-bold text-stone-800 mb-1">
+        <h4 className="text-sm font-bold text-slate-800 mb-1">
           No Reward Events Yet
         </h4>
-        <p className="text-xs text-stone-600 max-w-sm mx-auto">
+        <p className="text-xs text-slate-600 max-w-sm mx-auto">
           Complete your first Reading Coach story or adaptive practice activity to earn your first points and badges!
         </p>
       </div>
@@ -45,22 +45,22 @@ export default function RewardHistoryList({ events = [], loading = false }) {
   return (
     <div
       id="reward-history-ledger"
-      className="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm"
+      className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
     >
-      <div className="p-4 sm:p-5 border-b border-stone-100 flex items-center justify-between">
-        <h4 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+      <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
+        <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
           <span>📜</span> Recent Points & Rewards Ledger
         </h4>
-        <span className="text-xs text-stone-500 font-semibold">
+        <span className="text-xs text-slate-500 font-semibold">
           {events.length} {events.length === 1 ? 'event' : 'events'} recorded
         </span>
       </div>
 
-      <div className="divide-y divide-stone-100">
+      <div className="divide-y divide-slate-100">
         {events.map((ev, idx) => (
           <div
             key={ev.eventId || idx}
-            className="p-4 sm:px-5 flex items-center justify-between gap-4 hover:bg-stone-50/60 transition-colors"
+            className="p-4 sm:px-5 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition-colors"
           >
             <div className="flex items-center gap-3">
               <div
@@ -70,17 +70,17 @@ export default function RewardHistoryList({ events = [], loading = false }) {
                 +{ev.points}
               </div>
               <div>
-                <p className="text-xs sm:text-sm font-semibold text-stone-900 leading-snug">
+                <p className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
                   {ev.description || 'Practice activity completed'}
                 </p>
-                <span className="text-[11px] text-stone-500">
+                <span className="text-[11px] text-slate-500">
                   {formatDate(ev.createdAt)}
                 </span>
               </div>
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-xs font-bold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200">
+              <span className="text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
                 +{ev.points} pts
               </span>
             </div>

@@ -66,7 +66,7 @@ export default function LearnerRosterTable({
       case 'insufficient_data':
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-400 bg-stone-50 px-2 py-0.5 rounded-full border border-stone-200">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 bg-slate-50 px-2 py-0.5 rounded-full border border-slate-200">
             <span>—</span>
             <span className="hidden sm:inline">Gathering data</span>
           </span>
@@ -75,14 +75,14 @@ export default function LearnerRosterTable({
   }
 
   return (
-    <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
+    <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
       {/* Table Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+          <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <span>📋</span> Classroom Learner Roster
           </h3>
-          <p className="text-xs text-stone-500 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Select any learner to examine their longitudinal progress, domain scores, and reading metrics.
           </p>
         </div>
@@ -96,12 +96,12 @@ export default function LearnerRosterTable({
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full sm:w-64 pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-full focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 focus:bg-white transition-all text-slate-800"
           />
-          <span className="absolute left-2.5 top-2 text-stone-400 text-xs">🔍</span>
+          <span className="absolute left-2.5 top-2 text-slate-400 text-xs">🔍</span>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 border-b border-stone-100">
+      <div className="flex items-center gap-2 mb-4 overflow-x-auto pb-1 border-b border-slate-100">
         {[
           { id: 'all', label: 'All Learners', count: learners.length },
           {
@@ -126,7 +126,7 @@ export default function LearnerRosterTable({
             className={`text-xs font-semibold px-3 py-1.5 rounded-full transition-all shrink-0 flex items-center gap-1.5 ${
               filterTab === tab.id
                 ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-stone-600 hover:bg-stone-100'
+                : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
             <span>{tab.label}</span>
@@ -134,7 +134,7 @@ export default function LearnerRosterTable({
               className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
                 filterTab === tab.id
                   ? 'bg-white/20 text-white'
-                  : 'bg-stone-200 text-stone-700'
+                  : 'bg-slate-200 text-slate-700'
               }`}
             >
               {tab.count}
@@ -147,8 +147,8 @@ export default function LearnerRosterTable({
       {filteredLearners.length === 0 ? (
         <div className="text-center py-10 px-4">
           <span className="text-3xl mb-2 block">🔍</span>
-          <p className="text-sm font-semibold text-stone-700">No learners match this view</p>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-sm font-semibold text-slate-700">No learners match this view</p>
+          <p className="text-xs text-slate-400 mt-1">
             Try adjusting your search query or switching filter tabs.
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function LearnerRosterTable({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-stone-200 text-stone-500 font-bold uppercase tracking-wider text-[10px]">
+              <tr className="border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider text-[10px]">
                 <th className="pb-3 pl-2">Learner</th>
                 <th className="pb-3 text-center">Level & Tier</th>
                 <th className="pb-3 text-center">Comprehension</th>
@@ -166,7 +166,7 @@ export default function LearnerRosterTable({
                 <th className="pb-3 pr-2 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-slate-100">
               {filteredLearners.map((learner) => {
                 const isSelected = selectedLearnerId === learner.studentId
                 const comp = learner.avgComprehension ?? learner.avgReadingComprehension ?? 0
@@ -178,41 +178,41 @@ export default function LearnerRosterTable({
                 return (
                   <tr
                     key={learner.studentId}
-                    className={`transition-colors hover:bg-stone-50/80 ${
-                      isSelected ? 'bg-teal-50/60' : ''
+                    className={`transition-colors hover:bg-slate-50/80 ${
+                      isSelected ? 'bg-indigo-50/60' : ''
                     }`}
                   >
                     <td className="py-3 pl-2">
-                      <div className="font-bold text-stone-900 text-sm">
+                      <div className="font-bold text-slate-900 text-sm">
                         {learner.name}
                       </div>
-                      <div className="text-[11px] text-stone-400 font-mono">
+                      <div className="text-[11px] text-slate-400 font-mono">
                         {learner.email}
                       </div>
                     </td>
 
                     <td className="py-3 text-center">
-                      <span className="inline-block px-2 py-0.5 rounded-md font-bold bg-teal-50 text-teal-800 border border-teal-200 text-[11px] mr-1">
+                      <span className="inline-block px-2 py-0.5 rounded-md font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] mr-1">
                         L{learner.learningLevel}
                       </span>
-                      <span className="inline-block px-2 py-0.5 rounded-md font-bold bg-stone-100 text-stone-700 border border-stone-200 text-[11px]">
+                      <span className="inline-block px-2 py-0.5 rounded-md font-bold bg-slate-100 text-slate-700 border border-slate-200 text-[11px]">
                         T{learner.adaptiveTier}
                       </span>
                     </td>
 
-                    <td className="py-3 text-center font-semibold text-stone-800">
+                    <td className="py-3 text-center font-semibold text-slate-800">
                       {comp > 0 ? (
                         <span>{comp.toFixed(1)}%</span>
                       ) : (
-                        <span className="text-stone-300 font-normal">—</span>
+                        <span className="text-slate-300 font-normal">—</span>
                       )}
                     </td>
 
-                    <td className="py-3 text-center font-semibold text-stone-800">
+                    <td className="py-3 text-center font-semibold text-slate-800">
                       {speechAcc != null && speechAcc > 0 ? (
                         <span>{speechAcc.toFixed(1)}%</span>
                       ) : (
-                        <span className="text-stone-300 font-normal">—</span>
+                        <span className="text-slate-300 font-normal">—</span>
                       )}
                     </td>
 

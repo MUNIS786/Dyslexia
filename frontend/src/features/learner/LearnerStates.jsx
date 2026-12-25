@@ -10,8 +10,8 @@ export function LearnerEmptyState() {
 
   return (
     <div className="min-h-[60vh] flex items-center justify-center p-4">
-      <div className="max-w-lg w-full bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 text-center shadow-card space-y-6">
-        <div className="w-20 h-20 rounded-3xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-4xl mx-auto shadow-inner border border-indigo-100">
+      <div className="max-w-lg w-full bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 text-center shadow-card space-y-6">
+        <div className="w-20 h-20 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-4xl mx-auto shadow-inner border border-indigo-100">
           🌱
         </div>
 
@@ -46,19 +46,19 @@ export function LearnerProfileSkeleton() {
   return (
     <div className="space-y-6 animate-pulse" aria-label="Loading your learning profile">
       {/* Header skeleton */}
-      <div className="h-44 bg-slate-200 rounded-3xl w-full" />
+      <div className="h-44 bg-slate-200 rounded-2xl w-full" />
 
       {/* Level card skeleton */}
-      <div className="h-40 bg-slate-200 rounded-3xl w-full" />
+      <div className="h-40 bg-slate-200 rounded-2xl w-full" />
 
       {/* Strengths & Practice grid skeleton */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="h-64 bg-slate-200 rounded-3xl w-full" />
-        <div className="h-64 bg-slate-200 rounded-3xl w-full" />
+        <div className="h-64 bg-slate-200 rounded-2xl w-full" />
+        <div className="h-64 bg-slate-200 rounded-2xl w-full" />
       </div>
 
       {/* Learning Map skeleton */}
-      <div className="h-80 bg-slate-200 rounded-3xl w-full" />
+      <div className="h-80 bg-slate-200 rounded-2xl w-full" />
     </div>
   )
 }
@@ -66,7 +66,7 @@ export function LearnerProfileSkeleton() {
 export function LearnerErrorState({ onRetry }) {
   return (
     <div className="min-h-[50vh] flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 text-center shadow-card space-y-5">
+      <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-card space-y-5">
         <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-3xl mx-auto border border-amber-200">
           ⚠️
         </div>

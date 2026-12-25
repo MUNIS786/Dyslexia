@@ -25,26 +25,26 @@ export default function StudyPlan({
 
   return (
     <section
-      className="bg-white rounded-3xl p-6 border border-stone-200/90 shadow-2xs space-y-5"
+      className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs space-y-5"
       aria-labelledby="study-plan-heading"
     >
       {/* Plan Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-2xl" aria-hidden="true">📋</span>
-            <h2 id="study-plan-heading" className="text-lg font-black text-stone-900 tracking-tight">
+            <h2 id="study-plan-heading" className="text-lg font-black text-slate-900 tracking-tight">
               {t('recommendations.studyPlanTitle', 'Your Daily Study Plan')}
             </h2>
           </div>
-          <p className="text-xs text-stone-500 mt-0.5">
+          <p className="text-xs text-slate-500 mt-0.5">
             Manageable, sequential practice tailored for today.
           </p>
         </div>
 
         {/* Horizon Toggle */}
         <div className="flex items-center gap-2">
-          <div className="inline-flex p-1 bg-stone-100 rounded-2xl border border-stone-200">
+          <div className="inline-flex p-1 bg-slate-100 rounded-2xl border border-slate-200">
             {[
               { id: 'today', label: t('recommendations.horizonToday', 'Today') },
               { id: '7d', label: t('recommendations.horizon7d', 'Next 7 Days') },
@@ -116,7 +116,7 @@ export default function StudyPlan({
                 className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-extrabold ${
                   item.completed
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-stone-100 text-stone-700 border border-stone-300'
+                    : 'bg-slate-100 text-slate-700 border border-slate-300'
                 }`}
                 aria-label={item.completed ? 'Completed' : `Priority ${item.priority}`}
               >
@@ -125,14 +125,14 @@ export default function StudyPlan({
 
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-sm font-extrabold text-stone-900">
+                  <h4 className="text-sm font-extrabold text-slate-900">
                     {item.title}
                   </h4>
-                  <span className="text-[10px] font-bold px-2 py-0.5 bg-stone-100 text-stone-600 rounded-full border border-stone-200">
+                  <span className="text-[10px] font-bold px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full border border-slate-200">
                     {item.estimatedDurationMinutes}m
                   </span>
                 </div>
-                <p className="text-xs text-stone-600 line-clamp-1">
+                <p className="text-xs text-slate-600 line-clamp-1">
                   {item.reason}
                 </p>
               </div>

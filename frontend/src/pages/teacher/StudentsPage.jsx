@@ -75,7 +75,7 @@ export default function StudentsPage() {
       />
 
       {/* ── Search Input & Controls Bar ── */}
-      <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center gap-4">
+      <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-card flex flex-col md:flex-row md:items-center gap-4">
         <div className="relative flex-1">
           <span className="absolute left-3.5 top-3 text-slate-400 text-sm">🔍</span>
           <input
@@ -128,7 +128,7 @@ export default function StudentsPage() {
 
       {/* ── Student List ── */}
       {filtered.length === 0 ? (
-        <div className="bg-white p-12 rounded-3xl border border-slate-200 text-center shadow-card">
+        <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center shadow-card">
           <EmptyState
             icon="👥"
             title="No students match criteria"

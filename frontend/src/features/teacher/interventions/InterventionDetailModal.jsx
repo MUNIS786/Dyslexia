@@ -133,13 +133,13 @@ export default function InterventionDetailModal({
 
   const statusBadge = (status) => {
     const map = {
-      planned: 'bg-stone-100 text-stone-700 border-stone-300',
-      active: 'bg-teal-50 text-teal-800 border-teal-200',
+      planned: 'bg-slate-100 text-slate-700 border-slate-300',
+      active: 'bg-indigo-50 text-indigo-800 border-indigo-200',
       review: 'bg-amber-50 text-amber-800 border-amber-200',
       completed: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-      cancelled: 'bg-stone-100 text-stone-500 border-stone-200',
+      cancelled: 'bg-slate-100 text-slate-500 border-slate-200',
     }
-    return map[status] || 'bg-stone-100 text-stone-700 border-stone-200'
+    return map[status] || 'bg-slate-100 text-slate-700 border-slate-200'
   }
 
   const formatDate = (ts) => {
@@ -155,23 +155,23 @@ export default function InterventionDetailModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-900/60 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl border border-stone-200 shadow-2xl max-w-4xl w-full p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto"
+        className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-4xl w-full p-6 sm:p-8 space-y-6 my-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-stone-100 pb-4">
+        <div className="flex items-start justify-between border-b border-slate-100 pb-4">
           <div>
             <div className="flex items-center gap-2">
               <span className="text-2xl">🎯</span>
-              <h2 className="text-xl font-black text-stone-900">
+              <h2 className="text-xl font-black text-slate-900">
                 {report?.learnerName || intervention?.learnerName || 'Student'} — Support Activity
               </h2>
             </div>
-            <p className="text-xs text-stone-500 mt-1">
+            <p className="text-xs text-slate-500 mt-1">
               ID: <span className="font-mono">{interventionId}</span> • Classroom:{' '}
               <span className="font-mono">{intervention?.classroomCode}</span>
             </p>
@@ -187,7 +187,7 @@ export default function InterventionDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="text-stone-400 hover:text-stone-700 text-2xl leading-none p-1 rounded-lg"
+              className="text-slate-400 hover:text-slate-700 text-2xl leading-none p-1 rounded-lg"
               aria-label="Close modal"
             >
               ×
@@ -198,63 +198,63 @@ export default function InterventionDetailModal({
         {loading ? (
           <div className="py-16 text-center space-y-3">
             <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs text-stone-500 font-bold uppercase tracking-wider">
+            <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">
               Gathering educational measurements & calculating changes...
             </p>
           </div>
         ) : error ? (
-          <div className="p-4 bg-red-50 text-red-700 rounded-2xl text-sm border border-red-200">
+          <div className="p-4 bg-rose-50 text-rose-700 rounded-2xl text-sm border border-rose-200">
             {error}
           </div>
         ) : (
           <div className="space-y-6">
             {/* Goal & Activity Card */}
-            <div className="bg-stone-50 rounded-2xl p-5 border border-stone-200/70 space-y-3">
+            <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
               <div>
-                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   Target Domain & Goal
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="text-xs font-bold text-indigo-700 uppercase tracking-wider px-2 py-0.5 bg-indigo-50 rounded-md border border-indigo-200">
                     {intervention.targetDomain.replace('_', ' ')}
                   </span>
-                  <p className="text-base font-bold text-stone-900">{intervention.goal}</p>
+                  <p className="text-base font-bold text-slate-900">{intervention.goal}</p>
                 </div>
               </div>
 
               <div>
-                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
                   Planned Support Activity
                 </span>
-                <p className="text-sm text-stone-700 mt-0.5 leading-relaxed">
+                <p className="text-sm text-slate-700 mt-0.5 leading-relaxed">
                   {intervention.supportActivity}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-stone-200/60 text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200/60 text-xs">
                 <div>
-                  <span className="text-stone-400">Start Date:</span>
-                  <p className="font-semibold text-stone-800">{formatDate(intervention.startDate)}</p>
+                  <span className="text-slate-400">Start Date:</span>
+                  <p className="font-semibold text-slate-800">{formatDate(intervention.startDate)}</p>
                 </div>
                 <div>
-                  <span className="text-stone-400">Planned Review:</span>
-                  <p className="font-semibold text-stone-800">{formatDate(intervention.plannedReviewDate)}</p>
+                  <span className="text-slate-400">Planned Review:</span>
+                  <p className="font-semibold text-slate-800">{formatDate(intervention.plannedReviewDate)}</p>
                 </div>
                 <div>
-                  <span className="text-stone-400">Created At:</span>
-                  <p className="font-semibold text-stone-800">{formatDate(intervention.createdAt)}</p>
+                  <span className="text-slate-400">Created At:</span>
+                  <p className="font-semibold text-slate-800">{formatDate(intervention.createdAt)}</p>
                 </div>
                 <div>
-                  <span className="text-stone-400">Last Synced:</span>
-                  <p className="font-semibold text-stone-800">{formatDate(intervention.updatedAt)}</p>
+                  <span className="text-slate-400">Last Synced:</span>
+                  <p className="font-semibold text-slate-800">{formatDate(intervention.updatedAt)}</p>
                 </div>
               </div>
             </div>
 
             {/* Overall Sufficiency & Summary */}
-            <div className="p-4 rounded-2xl border bg-white border-stone-200 space-y-2">
+            <div className="p-4 rounded-2xl border bg-white border-slate-200 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-stone-700 uppercase tracking-wider">
+                <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                   Longitudinal Evidence Summary
                 </span>
                 <span
@@ -267,7 +267,7 @@ export default function InterventionDetailModal({
                   {report?.dataSufficiency.replace('_', ' ')}
                 </span>
               </div>
-              <p className="text-sm text-stone-800 leading-relaxed font-medium">
+              <p className="text-sm text-slate-800 leading-relaxed font-medium">
                 {report?.overallSummary}
               </p>
             </div>
@@ -275,7 +275,7 @@ export default function InterventionDetailModal({
             {/* Comparisons Section */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-stone-900 uppercase tracking-wider">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                   Measured Performance Changes
                 </h3>
                 <button
@@ -294,7 +294,7 @@ export default function InterventionDetailModal({
                   ))}
                 </div>
               ) : (
-                <div className="p-8 text-center bg-stone-50 rounded-2xl border border-stone-200 text-stone-500 text-xs">
+                <div className="p-8 text-center bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 text-xs">
                   No compatible metrics currently tracked for this domain.
                 </div>
               )}
@@ -303,7 +303,7 @@ export default function InterventionDetailModal({
             {/* Teacher Observations & Review History */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-stone-900 uppercase tracking-wider">
+                <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider">
                   Teacher Observations & Review History
                 </h3>
                 {intervention.status === 'active' && !showManualForm && (
@@ -321,47 +321,47 @@ export default function InterventionDetailModal({
               {showManualForm && (
                 <form
                   onSubmit={handleAddManualMeasurement}
-                  className="p-4 bg-teal-50/50 rounded-2xl border border-teal-200 space-y-3 text-xs"
+                  className="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-200 space-y-3 text-xs"
                 >
-                  <div className="flex items-center justify-between font-bold text-teal-900">
+                  <div className="flex items-center justify-between font-bold text-indigo-900">
                     <span>Record Oral Check-In or Assessment</span>
                     <button
                       type="button"
                       onClick={() => setShowManualForm(false)}
-                      className="text-stone-400 hover:text-stone-700"
+                      className="text-slate-400 hover:text-slate-700"
                     >
                       Cancel
                     </button>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-stone-700 font-bold mb-1">Metric Title</label>
+                      <label className="block text-slate-700 font-bold mb-1">Metric Title</label>
                       <input
                         type="text"
                         value={manualMetric}
                         onChange={(e) => setManualMetric(e.target.value)}
-                        className="w-full p-2 rounded-lg border border-stone-200 bg-white"
+                        className="w-full p-2 rounded-lg border border-slate-200 bg-white"
                       />
                     </div>
                     <div>
-                      <label className="block text-stone-700 font-bold mb-1">Score / Value (%)</label>
+                      <label className="block text-slate-700 font-bold mb-1">Score / Value (%)</label>
                       <input
                         type="number"
                         placeholder="e.g. 85"
                         value={manualValue}
                         onChange={(e) => setManualValue(e.target.value)}
-                        className="w-full p-2 rounded-lg border border-stone-200 bg-white"
+                        className="w-full p-2 rounded-lg border border-slate-200 bg-white"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block text-stone-700 font-bold mb-1">Notes</label>
+                    <label className="block text-slate-700 font-bold mb-1">Notes</label>
                     <input
                       type="text"
                       placeholder="e.g. Student read 2 paragraphs with good expression."
                       value={manualNotes}
                       onChange={(e) => setManualNotes(e.target.value)}
-                      className="w-full p-2 rounded-lg border border-stone-200 bg-white"
+                      className="w-full p-2 rounded-lg border border-slate-200 bg-white"
                     />
                   </div>
                   <div className="flex justify-end">
@@ -381,38 +381,38 @@ export default function InterventionDetailModal({
                   {intervention.teacherObservations.map((obs, idx) => (
                     <div
                       key={obs.observationId || idx}
-                      className="p-3 bg-stone-50 rounded-xl border border-stone-100 text-xs space-y-1"
+                      className="p-3 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1"
                     >
-                      <div className="flex items-center justify-between text-stone-400">
-                        <span className="font-bold text-stone-700 uppercase tracking-wider">
+                      <div className="flex items-center justify-between text-slate-400">
+                        <span className="font-bold text-slate-700 uppercase tracking-wider">
                           Stage: {obs.stage || 'checkin'}
                         </span>
                         <span>{formatDate(obs.timestamp)}</span>
                       </div>
-                      <p className="text-stone-800 leading-relaxed">{obs.notes}</p>
+                      <p className="text-slate-800 leading-relaxed">{obs.notes}</p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-stone-400 italic">No notes recorded yet.</p>
+                <p className="text-xs text-slate-400 italic">No notes recorded yet.</p>
               )}
             </div>
 
             {/* Non-Clinical Disclaimer */}
-            <div className="p-3.5 bg-stone-100 rounded-xl text-stone-600 text-[11px] leading-relaxed border border-stone-200">
-              <span className="font-bold text-stone-800">Educational Notice: </span>
+            <div className="p-3.5 bg-slate-100 rounded-xl text-slate-600 text-[11px] leading-relaxed border border-slate-200">
+              <span className="font-bold text-slate-800">Educational Notice: </span>
               {report?.disclaimer ||
                 'This educational measurement system provides descriptive comparisons of observed learner practice data over time. It does not establish clinical efficacy or prove that the support activity caused the observed changes.'}
             </div>
 
             {/* Modal Footer Lifecycle Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
               <div className="flex items-center gap-2">
                 {intervention.status !== 'completed' && intervention.status !== 'cancelled' && (
                   <button
                     type="button"
                     onClick={handleCancel}
-                    className="px-3.5 py-2 text-stone-500 hover:text-red-700 text-xs font-bold rounded-xl transition-all"
+                    className="px-3.5 py-2 text-slate-500 hover:text-rose-700 text-xs font-bold rounded-xl transition-all"
                   >
                     Cancel Activity
                   </button>
@@ -462,7 +462,7 @@ export default function InterventionDetailModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-xl transition-all"
+                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all"
                 >
                   Close
                 </button>

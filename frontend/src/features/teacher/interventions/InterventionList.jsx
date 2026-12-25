@@ -27,11 +27,11 @@ export default function InterventionList({
   })
 
   const statusConfig = {
-    planned: { bg: 'bg-stone-100 text-stone-700 border-stone-300', label: 'Planned' },
-    active: { bg: 'bg-teal-50 text-teal-800 border-teal-200', label: 'Active' },
+    planned: { bg: 'bg-slate-100 text-slate-700 border-slate-300', label: 'Planned' },
+    active: { bg: 'bg-indigo-50 text-indigo-800 border-indigo-200', label: 'Active' },
     review: { bg: 'bg-amber-50 text-amber-800 border-amber-200', label: 'Needs Review' },
     completed: { bg: 'bg-emerald-50 text-emerald-800 border-emerald-200', label: 'Completed' },
-    cancelled: { bg: 'bg-stone-100 text-stone-500 border-stone-200', label: 'Cancelled' },
+    cancelled: { bg: 'bg-slate-100 text-slate-500 border-slate-200', label: 'Cancelled' },
   }
 
   const formatDate = (ts) => {
@@ -45,10 +45,10 @@ export default function InterventionList({
   return (
     <div className="space-y-4">
       {/* Filters Bar */}
-      <div className="bg-white rounded-2xl p-4 border border-stone-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-3">
         {/* Search */}
         <div className="relative flex-1 max-w-sm">
-          <span className="absolute left-3 top-2.5 text-stone-400 text-sm">🔍</span>
+          <span className="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
           <input
             type="text"
             placeholder="Search by student, goal, or domain..."
@@ -73,7 +73,7 @@ export default function InterventionList({
               className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                 statusFilter === tab.id
                   ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-stone-100 text-stone-600 hover:text-stone-900'
+                  : 'bg-slate-100 text-slate-600 hover:text-slate-900'
               }`}
             >
               {tab.label}
@@ -84,15 +84,15 @@ export default function InterventionList({
 
       {/* List / Cards */}
       {filtered.length === 0 ? (
-        <div className="bg-white rounded-3xl p-12 border border-stone-200 text-center space-y-4 shadow-2xs">
-          <div className="w-16 h-16 bg-stone-100 text-3xl rounded-2xl flex items-center justify-center mx-auto">
+        <div className="bg-white rounded-2xl p-12 border border-slate-200 text-center space-y-4 shadow-2xs">
+          <div className="w-16 h-16 bg-slate-100 text-3xl rounded-2xl flex items-center justify-center mx-auto">
             🎯
           </div>
           <div className="max-w-md mx-auto space-y-1">
-            <h3 className="text-base font-bold text-stone-800">
+            <h3 className="text-base font-bold text-slate-800">
               {interventions.length === 0 ? 'No Support Activities Documented' : 'No Matching Activities'}
             </h3>
-            <p className="text-xs text-stone-500 leading-relaxed">
+            <p className="text-xs text-slate-500 leading-relaxed">
               {interventions.length === 0
                 ? 'Document a targeted learning support activity (like guided reading or vocabulary drills) to automatically establish a baseline and measure longitudinal progress.'
                 : 'Try adjusting your search query or status filter to see other support activities.'}
@@ -112,7 +112,7 @@ export default function InterventionList({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {filtered.map((item) => {
             const statusInfo = statusConfig[item.status] || {
-              bg: 'bg-stone-100 text-stone-700',
+              bg: 'bg-slate-100 text-slate-700',
               label: item.status,
             }
 
@@ -122,16 +122,16 @@ export default function InterventionList({
             return (
               <div
                 key={item.interventionId}
-                className="bg-white rounded-2xl border border-stone-200 p-5 shadow-2xs hover:shadow-xs hover:border-stone-300 transition-all flex flex-col justify-between gap-4"
+                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs hover:shadow-xs hover:border-slate-300 transition-all flex flex-col justify-between gap-4"
               >
                 {/* Card Top */}
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-xs font-bold text-stone-900 hover:text-indigo-600 cursor-pointer">
+                      <span className="text-xs font-bold text-slate-900 hover:text-indigo-600 cursor-pointer">
                         {item.learnerName || 'Student'}
                       </span>
-                      <p className="text-[11px] text-stone-400 font-mono">
+                      <p className="text-[11px] text-slate-400 font-mono">
                         Classroom: {item.classroomCode}
                       </p>
                     </div>
@@ -143,19 +143,19 @@ export default function InterventionList({
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold text-stone-900 leading-snug line-clamp-1">
+                    <h4 className="text-sm font-bold text-slate-900 leading-snug line-clamp-1">
                       {item.goal}
                     </h4>
-                    <p className="text-xs text-stone-600 line-clamp-2 mt-0.5 leading-relaxed">
+                    <p className="text-xs text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">
                       {item.supportActivity}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Meta Badges */}
-                <div className="pt-3 border-t border-stone-100 space-y-2.5">
+                <div className="pt-3 border-t border-slate-100 space-y-2.5">
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                    <span className="px-2 py-0.5 rounded-md bg-stone-100 text-stone-700 font-semibold capitalize">
+                    <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold capitalize">
                       {item.targetDomain.replace('_', ' ')}
                     </span>
                     <span
@@ -168,13 +168,13 @@ export default function InterventionList({
                       {hasBaseline ? '✓ Baseline Ready' : '⏳ Baseline Insufficient'}
                     </span>
                     {followUpCount > 0 && (
-                      <span className="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 font-semibold">
+                      <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">
                         {followUpCount} Follow-Up(s)
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-stone-400">
+                  <div className="flex items-center justify-between text-[11px] text-slate-400">
                     <span>Started: {formatDate(item.startDate)}</span>
                     {item.plannedReviewDate && (
                       <span>Review: {formatDate(item.plannedReviewDate)}</span>
@@ -183,7 +183,7 @@ export default function InterventionList({
                 </div>
 
                 {/* Card Actions */}
-                <div className="pt-2 flex items-center justify-end gap-2 border-t border-stone-100">
+                <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
                   {item.status === 'review' && (
                     <button
                       type="button"

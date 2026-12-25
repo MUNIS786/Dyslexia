@@ -78,9 +78,9 @@ function getScoreStyling(score) {
   } else if (score >= 75) {
     return {
       label: 'Strength',
-      barColor: 'bg-teal-500',
-      textColor: 'text-teal-800',
-      badgeBg: 'bg-teal-100 text-teal-800 border-teal-300',
+      barColor: 'bg-indigo-500',
+      textColor: 'text-indigo-800',
+      badgeBg: 'bg-indigo-100 text-indigo-800 border-indigo-300',
     }
   } else if (score >= 60) {
     return {
@@ -113,11 +113,11 @@ export default function DomainScoreChart({ domainScores = {}, domainInterpretati
 
   if (entries.length === 0) {
     return (
-      <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
-        <h3 className="text-lg font-bold text-gray-900 mb-2 flex items-center gap-2 dyslexia-text">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2 dyslexia-text">
           <span>🗺️</span> YOUR LEARNING MAP
         </h3>
-        <p className="text-sm text-gray-500 italic">
+        <p className="text-sm text-slate-500 italic">
           No domain scores recorded yet. Complete your learning check to generate your map.
         </p>
       </div>
@@ -125,13 +125,13 @@ export default function DomainScoreChart({ domainScores = {}, domainInterpretati
   }
 
   return (
-    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-7 shadow-sm">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2 dyslexia-text">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 dyslexia-text">
             <span>🗺️</span> YOUR LEARNING MAP
           </h3>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-500">
             A complete view of all 12 educational learning areas on a 0–100 scale
           </p>
         </div>
@@ -140,21 +140,21 @@ export default function DomainScoreChart({ domainScores = {}, domainInterpretati
         <button
           onClick={() => setShowTechnical(!showTechnical)}
           aria-pressed={showTechnical}
-          className="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200"
+          className="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors border border-slate-200"
         >
           {showTechnical ? 'Show Friendly Names' : 'Show Technical Names'}
         </button>
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-3 p-3 bg-gray-50 rounded-2xl mb-6 text-xs text-gray-600">
-        <span className="font-semibold text-gray-700">Guide:</span>
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 p-3 bg-slate-50 rounded-2xl mb-6 text-xs text-slate-600">
+        <span className="font-semibold text-slate-700">Guide:</span>
         <span className="inline-flex items-center gap-1.5">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
           <span>Strong (90+)</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-teal-500" />
+          <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
           <span>Strength (75–89)</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -184,11 +184,11 @@ export default function DomainScoreChart({ domainScores = {}, domainInterpretati
               <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
                 <div className="flex items-center gap-2 truncate">
                   <span className="text-base select-none" aria-hidden="true">{info.icon}</span>
-                  <span className="font-semibold text-gray-900 truncate dyslexia-text">
+                  <span className="font-semibold text-slate-900 truncate dyslexia-text">
                     {displayName}
                   </span>
                   {showTechnical && (
-                    <span className="text-[11px] text-gray-400 hidden md:inline">
+                    <span className="text-[11px] text-slate-400 hidden md:inline">
                       ({info.friendly})
                     </span>
                   )}
@@ -200,14 +200,14 @@ export default function DomainScoreChart({ domainScores = {}, domainInterpretati
                   >
                     {styling.label}
                   </span>
-                  <span className="font-extrabold text-gray-900 w-10 text-right">
+                  <span className="font-extrabold text-slate-900 w-10 text-right">
                     {val}%
                   </span>
                 </div>
               </div>
 
               <div
-                className="w-full bg-gray-100 rounded-full h-3 overflow-hidden p-0.5 shadow-inner"
+                className="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5 shadow-inner"
                 role="progressbar"
                 aria-valuenow={val}
                 aria-valuemin="0"

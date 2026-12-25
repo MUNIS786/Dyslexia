@@ -8,11 +8,11 @@ import React from 'react'
 export default function CommonPracticeAreasCard({ areas = [] }) {
   if (!areas || areas.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs">
-        <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 mb-2 flex items-center gap-1.5">
+      <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center gap-1.5">
           <span>🎯</span> Common Practice Focus
         </h3>
-        <p className="text-xs text-stone-500 italic">
+        <p className="text-xs text-slate-500 italic">
           Complete learning checks to discover common growth areas.
         </p>
       </div>
@@ -20,13 +20,13 @@ export default function CommonPracticeAreasCard({ areas = [] }) {
   }
 
   return (
-    <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-2xs flex flex-col justify-between">
+    <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-2xs flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+          <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
             <span>🎯</span> Cohort Practice Priorities
           </h3>
-          <span className="text-[11px] font-semibold text-stone-500">
+          <span className="text-[11px] font-semibold text-slate-500">
             Across active learners
           </span>
         </div>
@@ -34,9 +34,9 @@ export default function CommonPracticeAreasCard({ areas = [] }) {
         <div className="space-y-3">
           {areas.map((a, i) => (
             <div key={i} className="space-y-1">
-              <div className="flex items-center justify-between text-xs font-semibold text-stone-700">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
                 <span className="truncate pr-2">{a.area}</span>
-                <span className="text-stone-500 shrink-0">
+                <span className="text-slate-500 shrink-0">
                   {a.learnerCount} learners ({a.percentage}%)
                 </span>
               </div>
@@ -51,7 +51,7 @@ export default function CommonPracticeAreasCard({ areas = [] }) {
         </div>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-stone-100 text-[11px] text-stone-500 flex items-center gap-1">
+      <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-center gap-1">
         <span>💡</span>
         <span>Target these skills in small-group reading or warm-up phonics exercises.</span>
       </div>

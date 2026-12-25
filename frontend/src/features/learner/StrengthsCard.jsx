@@ -7,11 +7,11 @@ import React from 'react'
 export default function StrengthsCard({ strengths = [] }) {
   if (!strengths || strengths.length === 0) {
     return (
-      <div className="bg-white rounded-3xl border border-gray-200 p-6 shadow-sm">
-        <h3 className="text-lg font-bold text-gray-900 mb-2 flex items-center gap-2 dyslexia-text">
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h3 className="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2 dyslexia-text">
           <span>⭐</span> YOUR STRENGTHS
         </h3>
-        <p className="text-sm text-gray-500 italic">
+        <p className="text-sm text-slate-500 italic">
           Complete your learning check to discover your top superpowers!
         </p>
       </div>
@@ -19,7 +19,7 @@ export default function StrengthsCard({ strengths = [] }) {
   }
 
   return (
-    <div className="bg-gradient-to-br from-emerald-50/80 to-teal-50/50 rounded-3xl border border-emerald-200 p-6 sm:p-7 shadow-sm">
+    <div className="bg-gradient-to-br from-emerald-50/80 to-indigo-50/50 rounded-2xl border border-emerald-200 p-6 sm:p-7 shadow-sm">
       <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-2xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
@@ -58,17 +58,17 @@ export default function StrengthsCard({ strengths = [] }) {
                   </span>
                 </div>
 
-                <h4 className="font-bold text-gray-900 text-base dyslexia-text pt-1">
+                <h4 className="font-bold text-slate-900 text-base dyslexia-text pt-1">
                   {item.friendly_name || item.domain}
                 </h4>
 
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed dyslexia-text">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed dyslexia-text">
                   {item.description}
                 </p>
               </div>
 
               {item.technical_name && (
-                <div className="pt-3 mt-3 border-t border-gray-100 text-[11px] text-gray-400">
+                <div className="pt-3 mt-3 border-t border-slate-100 text-[11px] text-slate-400">
                   Domain: {item.technical_name}
                 </div>
               )}

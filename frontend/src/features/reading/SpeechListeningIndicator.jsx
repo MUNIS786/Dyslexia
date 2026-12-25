@@ -44,11 +44,11 @@ export default function SpeechListeningIndicator({
   // Permission Denied Banner
   if (speechState === 'permission_denied') {
     return (
-      <div className="p-4 mb-5 rounded-2xl bg-stone-100 border border-stone-300 text-stone-800 text-xs sm:text-sm flex items-center gap-3">
+      <div className="p-4 mb-5 rounded-2xl bg-slate-100 border border-slate-300 text-slate-800 text-xs sm:text-sm flex items-center gap-3">
         <span className="text-2xl">🔒</span>
         <div className="flex-1">
           <p className="font-bold">Microphone access was not granted.</p>
-          <p className="text-stone-600 mt-0.5">
+          <p className="text-slate-600 mt-0.5">
             That's totally okay! You can continue reading silently or switch to Listen Mode anytime.
           </p>
         </div>
@@ -64,24 +64,24 @@ export default function SpeechListeningIndicator({
   }
 
   return (
-    <div className="mb-6 p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-teal-50 via-cyan-50 to-emerald-50 border border-teal-200 shadow-sm">
+    <div className="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-50 via-cyan-50 to-emerald-50 border border-indigo-200 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-4">
         {/* Left: Status & Micro-Animation */}
         <div className="flex items-center gap-3">
           <div
             className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl transition-all shadow-sm ${
               speechState === 'listening'
-                ? 'bg-red-500 text-white animate-pulse shadow-red-200'
+                ? 'bg-rose-500 text-white animate-pulse shadow-red-200'
                 : speechState === 'processing'
                 ? 'bg-amber-400 text-white animate-spin'
-                : 'bg-white text-teal-800 border border-teal-200'
+                : 'bg-white text-indigo-800 border border-indigo-200'
             }`}
           >
             {speechState === 'listening' ? '🎙️' : speechState === 'processing' ? '⚙️' : '🎤'}
           </div>
 
           <div>
-            <h4 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+            <h4 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
               <span>
                 {speechState === 'listening'
                   ? 'Listening to your voice...'
@@ -94,11 +94,11 @@ export default function SpeechListeningIndicator({
                   : 'Ready to Read Aloud'}
               </span>
               {speechState === 'listening' && (
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
+                <span className="inline-block w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping" />
               )}
             </h4>
 
-            <p className="text-xs text-stone-600 font-medium">
+            <p className="text-xs text-slate-600 font-medium">
               {speechState === 'listening'
                 ? 'Read the passage at your comfortable pace. Speak clearly.'
                 : 'Tap "Start Reading Aloud" when you are ready.'}
@@ -109,9 +109,9 @@ export default function SpeechListeningIndicator({
         {/* Right: Action Buttons & Counters */}
         <div className="flex items-center gap-2 sm:gap-3">
           {speechState === 'listening' && (
-            <div className="flex items-center gap-3 px-3 py-1.5 bg-white/80 rounded-2xl border border-teal-100 text-xs font-bold text-stone-700">
+            <div className="flex items-center gap-3 px-3 py-1.5 bg-white/80 rounded-2xl border border-indigo-100 text-xs font-bold text-slate-700">
               <span>⏱️ {formatTime(speakingSeconds)}</span>
-              <span className="text-stone-300">|</span>
+              <span className="text-slate-300">|</span>
               <span>🗣️ {detectedWordCount} words</span>
             </div>
           )}
@@ -130,7 +130,7 @@ export default function SpeechListeningIndicator({
           {speechState === 'listening' && (
             <button
               onClick={onStop}
-              className="px-4 sm:px-5 py-2.5 rounded-2xl bg-red-600 text-white font-extrabold text-xs sm:text-sm hover:bg-red-700 shadow-sm transition-all flex items-center gap-2 cursor-pointer"
+              className="px-4 sm:px-5 py-2.5 rounded-2xl bg-rose-600 text-white font-extrabold text-xs sm:text-sm hover:bg-rose-700 shadow-sm transition-all flex items-center gap-2 cursor-pointer"
             >
               <span>⏹️</span>
               <span>Done Reading!</span>
@@ -140,7 +140,7 @@ export default function SpeechListeningIndicator({
           {speechState === 'analyzed' && (
             <button
               onClick={onReset}
-              className="px-3 sm:px-4 py-2 rounded-2xl bg-white border border-teal-300 text-teal-800 font-extrabold text-xs hover:bg-teal-50 shadow-sm transition-all cursor-pointer"
+              className="px-3 sm:px-4 py-2 rounded-2xl bg-white border border-indigo-300 text-indigo-800 font-extrabold text-xs hover:bg-indigo-50 shadow-sm transition-all cursor-pointer"
             >
               Read Again 🔄
             </button>
@@ -150,20 +150,20 @@ export default function SpeechListeningIndicator({
 
       {/* Live Interim Transcript Bubble */}
       {speechState === 'listening' && interimTranscript && (
-        <div className="mt-3 pt-3 border-t border-teal-100 text-xs font-medium text-stone-600 italic bg-white/60 p-2.5 rounded-xl">
+        <div className="mt-3 pt-3 border-t border-indigo-100 text-xs font-medium text-slate-600 italic bg-white/60 p-2.5 rounded-xl">
           "{interimTranscript}..."
         </div>
       )}
 
       {/* Error message if any */}
       {errorMessage && speechState === 'error' && (
-        <div className="mt-3 p-2.5 rounded-xl bg-red-50 text-red-700 text-xs font-medium">
+        <div className="mt-3 p-2.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-medium">
           {errorMessage}
         </div>
       )}
 
       {/* Privacy Guarantee Note */}
-      <p className="mt-2 text-[10px] text-stone-600 flex items-center gap-1 font-medium">
+      <p className="mt-2 text-[10px] text-slate-600 flex items-center gap-1 font-medium">
         <span>🔒</span>
         <span>Privacy-first: Your voice is analyzed directly in your browser. No audio is recorded or stored.</span>
       </p>

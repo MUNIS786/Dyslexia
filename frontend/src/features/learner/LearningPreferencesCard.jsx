@@ -45,7 +45,7 @@ export default function LearningPreferencesCard({
   }
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-card">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 dyslexia-text">

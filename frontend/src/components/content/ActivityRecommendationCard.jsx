@@ -16,7 +16,7 @@ const TYPE_CONFIG = {
     labelKey: 'personalizedContent.activityTypeGuided',
     defaultLabel: 'Guided Reading',
     icon: '📖',
-    badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+    badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
   },
   DIFFICULT_WORD_PRACTICE: {
     labelKey: 'personalizedContent.activityTypeWords',
@@ -82,7 +82,7 @@ export default function ActivityRecommendationCard({
     labelKey: 'common.practice',
     defaultLabel: 'Practice',
     icon: '✨',
-    badgeClass: 'bg-stone-50 text-stone-800 border-stone-200',
+    badgeClass: 'bg-slate-50 text-slate-800 border-slate-200',
   }
 
   const handleStartActivity = async (e) => {
@@ -111,12 +111,12 @@ export default function ActivityRecommendationCard({
 
   return (
     <article
-      className={`bg-white rounded-3xl p-5 sm:p-6 border transition-all flex flex-col justify-between gap-5 shadow-2xs hover:shadow-xs ${
+      className={`bg-white rounded-2xl p-5 sm:p-6 border transition-all flex flex-col justify-between gap-5 shadow-2xs hover:shadow-xs ${
         completed
           ? 'border-emerald-300 bg-emerald-50/20'
           : isHero
-          ? 'border-teal-400/80 ring-2 ring-teal-500/20'
-          : 'border-stone-200/90'
+          ? 'border-indigo-400/80 ring-2 ring-indigo-500/20'
+          : 'border-slate-200/90'
       }`}
       aria-labelledby={`act-title-${activityId}`}
     >
@@ -131,12 +131,12 @@ export default function ActivityRecommendationCard({
               <span>{t(typeMeta.labelKey, typeMeta.defaultLabel)}</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200 uppercase">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 uppercase">
               {language}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
             <span className="inline-flex items-center gap-1">
               <span aria-hidden="true">🎯</span>
               <span>
@@ -163,12 +163,12 @@ export default function ActivityRecommendationCard({
         <div className="space-y-1.5">
           <h3
             id={`act-title-${activityId}`}
-            className="text-lg sm:text-xl font-black text-stone-900 tracking-tight"
+            className="text-lg sm:text-xl font-black text-slate-900 tracking-tight"
           >
             {title}
           </h3>
           {description && (
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               {description}
             </p>
           )}
@@ -177,7 +177,7 @@ export default function ActivityRecommendationCard({
         {/* Words in Focus (if any) */}
         {targetWords && targetWords.length > 0 && (
           <div className="space-y-1.5">
-            <span className="text-[11px] font-bold text-stone-500 block uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 block uppercase tracking-wider">
               {t('personalizedContent.targetWordsTitle', 'Focus Words:')}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -202,7 +202,7 @@ export default function ActivityRecommendationCard({
       </div>
 
       {/* Action Footer */}
-      <div className="pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={handleStartActivity}
@@ -220,7 +220,7 @@ export default function ActivityRecommendationCard({
           </span>
         </button>
 
-        <span className="text-[11px] text-stone-400 italic">
+        <span className="text-[11px] text-slate-400 italic">
           {t(
             'personalizedContent.launchNotice',
             'Opens reading session with your accessibility preferences.'

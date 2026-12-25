@@ -37,7 +37,7 @@ export default function RecommendationCard({
     READING_PRACTICE: {
       label: 'Reading Practice',
       icon: '📖',
-      badgeClass: 'bg-teal-50 text-teal-800 border-teal-200',
+      badgeClass: 'bg-indigo-50 text-indigo-800 border-indigo-200',
     },
     DIFFICULT_WORD_PRACTICE: {
       label: 'Tricky Words',
@@ -67,7 +67,7 @@ export default function RecommendationCard({
   }[category] || {
     label: 'Practice',
     icon: '✨',
-    badgeClass: 'bg-stone-50 text-stone-800 border-stone-200',
+    badgeClass: 'bg-slate-50 text-slate-800 border-slate-200',
   }
 
   const handleAskTutor = () => {
@@ -77,8 +77,8 @@ export default function RecommendationCard({
 
   return (
     <article
-      className={`bg-white rounded-3xl p-5 sm:p-6 border transition-all shadow-2xs hover:shadow-xs flex flex-col justify-between gap-5 ${
-        completed ? 'border-emerald-300/80 bg-emerald-50/20' : 'border-stone-200'
+      className={`bg-white rounded-2xl p-5 sm:p-6 border transition-all shadow-2xs hover:shadow-xs flex flex-col justify-between gap-5 ${
+        completed ? 'border-emerald-300/80 bg-emerald-50/20' : 'border-slate-200'
       }`}
       aria-labelledby={`rec-title-${recommendation.id}`}
     >
@@ -87,7 +87,7 @@ export default function RecommendationCard({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span
-              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-stone-900 text-white text-xs font-black"
+              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-black"
               aria-label={`Priority ${priority}`}
             >
               {priority}
@@ -101,7 +101,7 @@ export default function RecommendationCard({
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-stone-500">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">
               <span aria-hidden="true">⏱️</span>
               <span>{estimatedDurationMinutes} mins</span>
             </span>
@@ -117,7 +117,7 @@ export default function RecommendationCard({
         {/* Title */}
         <h3
           id={`rec-title-${recommendation.id}`}
-          className="text-base sm:text-lg font-black text-stone-900 tracking-tight"
+          className="text-base sm:text-lg font-black text-slate-900 tracking-tight"
         >
           {title}
         </h3>
@@ -125,7 +125,7 @@ export default function RecommendationCard({
         {/* Tricky Words Chips (if any) */}
         {targetWords && targetWords.length > 0 && (
           <div className="space-y-1.5">
-            <span className="text-[11px] font-bold text-stone-500 block uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 block uppercase tracking-wider">
               {t('recommendations.targetWords', 'Words in Focus:')}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -150,7 +150,7 @@ export default function RecommendationCard({
       </div>
 
       {/* Action Buttons */}
-      <div className="pt-2 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           {/* Direct Launch */}
           <Link

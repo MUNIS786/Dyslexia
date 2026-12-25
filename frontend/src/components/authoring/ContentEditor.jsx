@@ -151,11 +151,11 @@ export default function ContentEditor({
   }
 
   return (
-    <form className="space-y-6 bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+    <form className="space-y-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
       {/* Title & Metadata Row */}
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
             Passage Title <span className="text-rose-500">*</span>
           </label>
           <input
@@ -215,7 +215,7 @@ export default function ContentEditor({
           </div>
         </div>
 
-        <p className="text-xs text-gray-500 italic">
+        <p className="text-xs text-slate-500 italic">
           💡 {TIER_DESCRIPTIONS[difficulty]}
         </p>
       </div>
@@ -223,10 +223,10 @@ export default function ContentEditor({
       {/* Story Text Body */}
       <div>
         <div className="flex justify-between items-center mb-1.5">
-          <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider">
+          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
             Story / Passage Body Text <span className="text-rose-500">*</span>
           </label>
-          <div className="text-xs text-gray-500 space-x-3">
+          <div className="text-xs text-slate-500 space-x-3">
             <span>
               <strong>{wordCount}</strong> words
             </span>
@@ -283,11 +283,11 @@ export default function ContentEditor({
       </div>
 
       {/* Vocabulary Annotations Builder */}
-      <div className="border-t border-gray-200 pt-5 space-y-4">
+      <div className="border-t border-slate-200 pt-5 space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h4 className="font-bold text-gray-900 text-sm">Difficult-Word & Vocabulary Annotations</h4>
-            <p className="text-xs text-gray-500">Provide child-friendly definitions and syllable phonetics.</p>
+            <h4 className="font-bold text-slate-900 text-sm">Difficult-Word & Vocabulary Annotations</h4>
+            <p className="text-xs text-slate-500">Provide child-friendly definitions and syllable phonetics.</p>
           </div>
           <button
             type="button"
@@ -299,13 +299,13 @@ export default function ContentEditor({
         </div>
 
         {vocabulary.length === 0 && (
-          <p className="text-xs text-gray-400 italic bg-gray-50 p-3 rounded-lg text-center">
+          <p className="text-xs text-slate-400 italic bg-slate-50 p-3 rounded-lg text-center">
             No vocabulary words added yet. Adding 1–3 target words helps build decoding stamina.
           </p>
         )}
 
         {vocabulary.map((vocab, vIdx) => (
-          <div key={vIdx} className="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-3 relative">
+          <div key={vIdx} className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3 relative">
             <button
               type="button"
               onClick={() => handleRemoveWord(vIdx)}
@@ -316,34 +316,34 @@ export default function ContentEditor({
             </button>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pr-16">
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 mb-1">Word</label>
+                <label className="block text-[11px] font-bold text-slate-600 mb-1">Word</label>
                 <input
                   type="text"
                   value={vocab.word}
                   onChange={(e) => handleUpdateWord(vIdx, 'word', e.target.value)}
                   placeholder="e.g. purrs"
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900 font-bold"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 font-bold"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-gray-600 mb-1">Phonetic / Syllables</label>
+                <label className="block text-[11px] font-bold text-slate-600 mb-1">Phonetic / Syllables</label>
                 <input
                   type="text"
                   value={vocab.phonetic || ''}
                   onChange={(e) => handleUpdateWord(vIdx, 'phonetic', e.target.value)}
                   placeholder="e.g. purz"
-                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                  className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-gray-600 mb-1">Simple Definition</label>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">Simple Definition</label>
               <input
                 type="text"
                 value={vocab.definition}
                 onChange={(e) => handleUpdateWord(vIdx, 'definition', e.target.value)}
                 placeholder="Child-friendly explanation..."
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900"
               />
             </div>
           </div>
@@ -351,11 +351,11 @@ export default function ContentEditor({
       </div>
 
       {/* Comprehension Questions Builder */}
-      <div className="border-t border-gray-200 pt-5 space-y-4">
+      <div className="border-t border-slate-200 pt-5 space-y-4">
         <div className="flex justify-between items-center">
           <div>
-            <h4 className="font-bold text-gray-900 text-sm">Comprehension Questions</h4>
-            <p className="text-xs text-gray-500">Add multiple-choice questions to assess recall and understanding.</p>
+            <h4 className="font-bold text-slate-900 text-sm">Comprehension Questions</h4>
+            <p className="text-xs text-slate-500">Add multiple-choice questions to assess recall and understanding.</p>
           </div>
           <button
             type="button"
@@ -367,13 +367,13 @@ export default function ContentEditor({
         </div>
 
         {questions.length === 0 && (
-          <p className="text-xs text-gray-400 italic bg-gray-50 p-3 rounded-lg text-center">
+          <p className="text-xs text-slate-400 italic bg-slate-50 p-3 rounded-lg text-center">
             No comprehension questions added yet. Adding 1–2 questions is recommended.
           </p>
         )}
 
         {questions.map((q, qIdx) => (
-          <div key={qIdx} className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3 relative">
+          <div key={qIdx} className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3 relative">
             <button
               type="button"
               onClick={() => handleRemoveQuestion(qIdx)}
@@ -383,19 +383,19 @@ export default function ContentEditor({
               ✕ Remove
             </button>
             <div className="pr-16">
-              <label className="block text-[11px] font-bold text-gray-600 mb-1">Question #{qIdx + 1}</label>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">Question #{qIdx + 1}</label>
               <input
                 type="text"
                 value={q.question}
                 onChange={(e) => handleUpdateQuestion(qIdx, 'question', e.target.value)}
                 placeholder="e.g. What color is Sam the cat?"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-gray-300 bg-white text-gray-900 font-semibold"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 font-semibold"
               />
             </div>
 
             {/* Answer Options */}
             <div className="space-y-2">
-              <label className="block text-[11px] font-bold text-gray-600">Answer Options & Correct Choice</label>
+              <label className="block text-[11px] font-bold text-slate-600">Answer Options & Correct Choice</label>
               {q.options?.map((opt, optIdx) => (
                 <div key={optIdx} className="flex items-center gap-2">
                   <input
@@ -436,13 +436,13 @@ export default function ContentEditor({
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-gray-600 mb-1">Educational Explanation</label>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">Educational Explanation</label>
               <input
                 type="text"
                 value={q.explanation || ''}
                 onChange={(e) => handleUpdateQuestion(qIdx, 'explanation', e.target.value)}
                 placeholder="Explain why this answer is correct in encouraging terms..."
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-gray-300 bg-white text-gray-900"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900"
               />
             </div>
           </div>
@@ -450,11 +450,11 @@ export default function ContentEditor({
       </div>
 
       {/* Form Action Buttons */}
-      <div className="pt-4 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={onCheckValidation}
-          className="px-4 py-2 text-xs font-bold rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 transition-colors border border-gray-300"
+          className="px-4 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors border border-slate-300"
         >
           🔍 Run Quality Check
         </button>
@@ -464,7 +464,7 @@ export default function ContentEditor({
             type="button"
             onClick={onSave}
             disabled={isSaving}
-            className="px-5 py-2.5 text-xs font-bold rounded-xl bg-white text-gray-800 border border-gray-300 hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50"
+            className="px-5 py-2.5 text-xs font-bold rounded-xl bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 transition-colors shadow-sm disabled:opacity-50"
           >
             {isSaving ? 'Saving Draft...' : '💾 Save Draft'}
           </button>

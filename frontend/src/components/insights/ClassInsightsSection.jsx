@@ -39,18 +39,18 @@ export default function ClassInsightsSection({ onSelectLearner }) {
   return (
     <section
       aria-labelledby="class-insights-heading"
-      className="bg-white rounded-3xl p-6 border border-stone-200 shadow-2xs space-y-6"
+      className="bg-white rounded-2xl p-6 border border-slate-200 shadow-2xs space-y-6"
     >
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-2xl" aria-hidden="true">💡</span>
-            <h2 id="class-insights-heading" className="text-lg font-black text-stone-900 tracking-tight">
+            <h2 id="class-insights-heading" className="text-lg font-black text-slate-900 tracking-tight">
               {t('insights.teacherClassTitle', 'Class Learning Trends & Insights')}
             </h2>
           </div>
-          <p className="text-xs text-stone-500 mt-1 max-w-xl">
+          <p className="text-xs text-slate-500 mt-1 max-w-xl">
             {t(
               'insights.teacherClassSubtitle',
               'Classroom-wide longitudinal performance and active learner progress cards.'
@@ -64,7 +64,7 @@ export default function ClassInsightsSection({ onSelectLearner }) {
       {loading ? (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 animate-pulse">
           {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-20 bg-stone-100 rounded-2xl" />
+            <div key={i} className="h-20 bg-slate-100 rounded-2xl" />
           ))}
         </div>
       ) : error ? (
@@ -96,39 +96,39 @@ export default function ClassInsightsSection({ onSelectLearner }) {
               <p className="text-2xl font-black text-amber-950 mt-1">{data.needsAttentionCount}</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-stone-100 border border-stone-200">
-              <span className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+              <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                 <span>ℹ️</span> {t('insights.studentsBuildingData', 'Building History')}
               </span>
-              <p className="text-2xl font-black text-stone-900 mt-1">{data.insufficientDataCount}</p>
+              <p className="text-2xl font-black text-slate-900 mt-1">{data.insufficientDataCount}</p>
             </div>
           </div>
 
           {/* Classroom Averages */}
-          <div className="flex flex-wrap gap-4 text-xs font-semibold text-stone-700 p-3 bg-stone-50 rounded-2xl border border-stone-200/60">
+          <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-700 p-3 bg-slate-50 rounded-2xl border border-slate-200/60">
             <span>
               📖 {t('insights.classAvgAccuracy', 'Class Avg Accuracy')}:{' '}
-              <strong className="text-stone-900">{data.averageAccuracy !== null ? `${data.averageAccuracy}%` : '—'}</strong>
+              <strong className="text-slate-900">{data.averageAccuracy !== null ? `${data.averageAccuracy}%` : '—'}</strong>
             </span>
             <span>•</span>
             <span>
               ⚡ {t('insights.classAvgSpeed', 'Class Avg Speed')}:{' '}
-              <strong className="text-stone-900">{data.averageSpeedWpm !== null ? `${data.averageSpeedWpm} WPM` : '—'}</strong>
+              <strong className="text-slate-900">{data.averageSpeedWpm !== null ? `${data.averageSpeedWpm} WPM` : '—'}</strong>
             </span>
             <span>•</span>
             <span>
-              🏫 Classroom: <strong className="font-mono text-teal-800">{data.classroomCode}</strong>
+              🏫 Classroom: <strong className="font-mono text-indigo-800">{data.classroomCode}</strong>
             </span>
           </div>
 
           {/* Student Progress Cards Grid */}
           <div className="space-y-3">
-            <h3 className="text-xs font-bold text-stone-500 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
               Learner Progress Overview ({data.students?.length || 0})
             </h3>
 
             {(!data.students || data.students.length === 0) ? (
-              <p className="text-xs text-stone-500 italic p-4 text-center bg-stone-50 rounded-2xl">
+              <p className="text-xs text-slate-500 italic p-4 text-center bg-slate-50 rounded-2xl">
                 No students enrolled in this classroom roster yet.
               </p>
             ) : (
@@ -136,11 +136,11 @@ export default function ClassInsightsSection({ onSelectLearner }) {
                 {data.students.map((st) => (
                   <div
                     key={st.studentId}
-                    className="p-4 rounded-2xl border border-stone-200 bg-white hover:border-teal-400 hover:shadow-xs transition-all space-y-3 flex flex-col justify-between"
+                    className="p-4 rounded-2xl border border-slate-200 bg-white hover:border-indigo-400 hover:shadow-xs transition-all space-y-3 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-sm font-extrabold text-stone-900 truncate">
+                        <h4 className="text-sm font-extrabold text-slate-900 truncate">
                           {st.studentName}
                         </h4>
                         <span
@@ -151,14 +151,14 @@ export default function ClassInsightsSection({ onSelectLearner }) {
                               ? 'bg-amber-50 text-amber-800 border-amber-300'
                               : st.overallTrend === 'stable'
                               ? 'bg-blue-50 text-blue-800 border-blue-300'
-                              : 'bg-stone-50 text-stone-600 border-stone-200'
+                              : 'bg-slate-50 text-slate-600 border-slate-200'
                           }`}
                         >
                           {st.overallTrend === 'improving' ? '↑ Improving' : st.overallTrend === 'needs_attention' ? '⚠️ Practice' : st.overallTrend === 'stable' ? '→ Steady' : 'ℹ️ New'}
                         </span>
                       </div>
 
-                      <div className="mt-2 flex items-center gap-3 text-xs text-stone-600">
+                      <div className="mt-2 flex items-center gap-3 text-xs text-slate-600">
                         <span>
                           Level {st.level}
                         </span>
@@ -182,7 +182,7 @@ export default function ClassInsightsSection({ onSelectLearner }) {
                     <button
                       type="button"
                       onClick={() => onSelectLearner && onSelectLearner(st.studentId)}
-                      className="w-full py-1.5 px-3 bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold rounded-xl transition-all text-center focus:outline-none focus:ring-2 focus:ring-teal-600"
+                      className="w-full py-1.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all text-center focus:outline-none focus:ring-2 focus:ring-indigo-600"
                     >
                       {t('insights.studentCardViewDrilldown', 'View Detailed Insights')} →
                     </button>

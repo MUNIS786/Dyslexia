@@ -309,7 +309,7 @@ export default function StudentHome() {
       ) : (
         <>
           {/* ── Adaptive Learning Spotlight ── */}
-          <Card className="p-5 sm:p-6 border-slate-200 bg-gradient-to-r from-indigo-50/70 to-teal-50/40">
+          <Card className="p-5 sm:p-6 border-slate-200 bg-gradient-to-r from-indigo-50/70 to-indigo-50/40">
             <div className="flex items-center justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl shrink-0">
@@ -627,9 +627,9 @@ export default function StudentHome() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {[
             { icon: '🤖', label: 'AI Tutor', to: '/student/tutor', color: 'hover:border-indigo-400', bg: 'bg-indigo-50/60 text-indigo-700' },
-            { icon: '📖', label: 'Reading Coach', to: '/student/reading-coach', color: 'hover:border-teal-400', bg: 'bg-teal-50/60 text-teal-700' },
+            { icon: '📖', label: 'Reading Coach', to: '/student/reading-coach', color: 'hover:border-indigo-400', bg: 'bg-indigo-50/60 text-indigo-700' },
             { icon: '🎯', label: 'Skill Drills', to: '/student/adaptive-learning', color: 'hover:border-indigo-400', bg: 'bg-indigo-50/60 text-indigo-700' },
-            { icon: '📷', label: 'Scan Text', to: '/student/scan', color: 'hover:border-teal-400', bg: 'bg-teal-50/60 text-teal-700' },
+            { icon: '📷', label: 'Scan Text', to: '/student/scan', color: 'hover:border-indigo-400', bg: 'bg-indigo-50/60 text-indigo-700' },
             { icon: '📊', label: 'Progress', to: '/student/progress', color: 'hover:border-indigo-400', bg: 'bg-indigo-50/60 text-indigo-700' },
             { icon: '💬', label: 'AI Chat', to: '/student/chat', color: 'hover:border-amber-400', bg: 'bg-amber-50/60 text-amber-700' },
           ].map((a) => (

@@ -13,7 +13,7 @@ export default function ProfileConfidenceCard({
   const performance = Math.round((confidence.performance || 0) * 100)
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 shadow-card">
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-card">
       <div className="flex items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2 dyslexia-text">
@@ -59,20 +59,20 @@ export default function ProfileConfidenceCard({
         <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
           <p className="text-xs font-semibold text-slate-500">Daily Reading Telemetry</p>
           <div className="flex items-baseline justify-between mt-1">
-            <span className="text-xl font-black text-gray-900">{performance}%</span>
-            <span className="text-[11px] text-gray-600">Active Sessions</span>
+            <span className="text-xl font-black text-slate-900">{performance}%</span>
+            <span className="text-[11px] text-slate-600">Active Sessions</span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-1.5 mt-2">
+          <div className="w-full bg-slate-200 rounded-full h-1.5 mt-2">
             <div className="bg-[#E8A020] h-full rounded-full" style={{ width: `${performance}%` }} />
           </div>
         </div>
       </div>
 
-      <div className="text-xs text-gray-500 leading-relaxed pt-2 border-t border-gray-100 flex flex-wrap justify-between items-center gap-2">
+      <div className="text-xs text-slate-500 leading-relaxed pt-2 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2">
         <span>
           Profile Engine: V{metadata.profile_version || 2}.0 &bull; Primary Source: {metadata.source || 'screening'}
         </span>
-        <span className="text-gray-400">
+        <span className="text-slate-400">
           Last Synced: {new Date((metadata.updated_at || Date.now() / 1000) * 1000).toLocaleDateString('en-IN')}
         </span>
       </div>

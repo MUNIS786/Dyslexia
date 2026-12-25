@@ -37,20 +37,20 @@ export default function SpeechReadingResult({
   else praiseEmoji = '🌱'
 
   return (
-    <div className="my-6 p-6 sm:p-7 rounded-3xl bg-white border-2 border-teal-200 shadow-md animate-fade-in space-y-5">
+    <div className="my-6 p-6 sm:p-7 rounded-2xl bg-white border-2 border-indigo-200 shadow-md animate-fade-in space-y-5">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <div className="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center text-3xl shadow-inner">
+        <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-3xl shadow-inner">
           {praiseEmoji}
         </div>
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full inline-block mb-1">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full inline-block mb-1">
             Speech Practice Summary
           </span>
-          <h3 className="text-lg sm:text-xl font-extrabold text-stone-900">
+          <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
             {feedback || 'Great Reading Practice!'}
           </h3>
-          <p className="text-xs text-stone-600 font-medium">
+          <p className="text-xs text-slate-600 font-medium">
             {nextAction || "You're doing wonderfully. Every practice makes your reading stronger."}
           </p>
         </div>
@@ -82,19 +82,19 @@ export default function SpeechReadingResult({
           <span className="text-[11px] text-amber-700 font-medium">Words Read</span>
         </div>
 
-        <div className="bg-teal-50 p-3.5 rounded-2xl border border-teal-200 text-center">
+        <div className="bg-indigo-50 p-3.5 rounded-2xl border border-indigo-200 text-center">
           <span className="text-xl block mb-1">🌟</span>
-          <span className="text-lg sm:text-xl font-extrabold text-teal-900 block">
+          <span className="text-lg sm:text-xl font-extrabold text-indigo-900 block">
             {Math.round(readingPracticeScore)}
           </span>
-          <span className="text-[11px] text-teal-700 font-medium">Practice Score</span>
+          <span className="text-[11px] text-indigo-700 font-medium">Practice Score</span>
         </div>
       </div>
 
       {/* Tricky Words Section (if any substitutions or omissions) */}
       {(substitutions.length > 0 || omissions.length > 0) && (
-        <div className="bg-stone-50 p-4 rounded-2xl border border-stone-200 space-y-2">
-          <h4 className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+        <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+          <h4 className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
             <span>💡</span>
             <span>Words to Practice Next Time:</span>
           </h4>
@@ -102,7 +102,7 @@ export default function SpeechReadingResult({
             {substitutions.slice(0, 4).map((sub, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800"
+                className="px-2.5 py-1 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-800"
               >
                 {sub.expected}
               </span>
@@ -110,7 +110,7 @@ export default function SpeechReadingResult({
             {omissions.slice(0, 4).map((om, idx) => (
               <span
                 key={`om-${idx}`}
-                className="px-2.5 py-1 rounded-xl bg-white border border-stone-300 text-xs font-semibold text-stone-800"
+                className="px-2.5 py-1 rounded-xl bg-white border border-slate-300 text-xs font-semibold text-slate-800"
               >
                 {om}
               </span>
@@ -125,7 +125,7 @@ export default function SpeechReadingResult({
           {onReRead && (
             <button
               onClick={onReRead}
-              className="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-bold transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition-all cursor-pointer"
             >
               🎤 Read Again
             </button>
@@ -133,7 +133,7 @@ export default function SpeechReadingResult({
           {onReadSilently && (
             <button
               onClick={onReadSilently}
-              className="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-bold transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold transition-all cursor-pointer"
             >
               📖 Read Silently
             </button>

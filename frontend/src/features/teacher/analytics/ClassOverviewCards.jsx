@@ -30,7 +30,7 @@ export default function ClassOverviewCards({ overview }) {
       value: totalLearners,
       sub: `${activeLearners} active in window`,
       icon: '👥',
-      color: 'bg-teal-50 border-teal-200 text-teal-900',
+      color: 'bg-indigo-50 border-indigo-200 text-indigo-900',
     },
     {
       title: 'Screening Baseline',
@@ -65,7 +65,7 @@ export default function ClassOverviewCards({ overview }) {
       value: `${needsAttentionCount} Needs Focus`,
       sub: `${onTrackCount} on track`,
       icon: '⚡',
-      color: needsAttentionCount > 0 ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-stone-50 border-stone-200 text-stone-900',
+      color: needsAttentionCount > 0 ? 'bg-rose-50 border-rose-200 text-rose-900' : 'bg-slate-50 border-slate-200 text-slate-900',
     },
   ]
 
@@ -74,7 +74,7 @@ export default function ClassOverviewCards({ overview }) {
       {cards.map((c, i) => (
         <div
           key={i}
-          className={`p-4 rounded-3xl border shadow-2xs transition-all hover:shadow-xs ${c.color} flex flex-col justify-between`}
+          className={`p-4 rounded-2xl border shadow-2xs transition-all hover:shadow-xs ${c.color} flex flex-col justify-between`}
         >
           <div className="flex items-center justify-between gap-1 mb-2">
             <span className="text-xs font-bold uppercase tracking-wider opacity-75 truncate">

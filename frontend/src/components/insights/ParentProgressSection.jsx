@@ -40,7 +40,7 @@ export default function ParentProgressSection({ studentId }) {
   return (
     <section
       aria-labelledby="parent-insights-heading"
-      className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-5"
+      className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
         <div>

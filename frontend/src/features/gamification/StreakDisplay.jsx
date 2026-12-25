@@ -16,7 +16,7 @@ export default function StreakDisplay({
     <div
       id="streak-display-card"
       tabIndex={0}
-      className="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200 shadow-sm focus:ring-2 focus:ring-teal-600 focus:outline-none"
+      className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm focus:ring-2 focus:ring-indigo-600 focus:outline-none"
       aria-label={`Practice consistency: ${currentStreak} days active streak, best streak ${longestStreak} days.`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
@@ -25,7 +25,7 @@ export default function StreakDisplay({
             className={`w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-sm ${
               currentStreak > 0
                 ? 'bg-amber-100 border border-amber-200 text-amber-800'
-                : 'bg-stone-100 border border-stone-200 text-stone-500'
+                : 'bg-slate-100 border border-slate-200 text-slate-500'
             }`}
             aria-hidden="true"
           >
@@ -34,7 +34,7 @@ export default function StreakDisplay({
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs uppercase tracking-wider font-bold text-stone-500">
+              <span className="text-xs uppercase tracking-wider font-bold text-slate-500">
                 Practice Consistency
               </span>
               {currentStreak > 0 && (
@@ -43,34 +43,34 @@ export default function StreakDisplay({
                 </span>
               )}
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900 mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">
               {currentStreak === 1
                 ? '1 Day Practiced'
                 : `${currentStreak} Days Practiced`}
             </h2>
-            <p className="text-sm text-stone-600 mt-1 font-medium max-w-lg">
+            <p className="text-sm text-slate-600 mt-1 font-medium max-w-lg">
               {streakMessage}
             </p>
           </div>
         </div>
 
         {/* Milestone Streak Stats */}
-        <div className="flex items-center gap-6 sm:border-l sm:border-stone-200 sm:pl-8 pt-4 sm:pt-0 border-t sm:border-t-0 border-stone-100">
+        <div className="flex items-center gap-6 sm:border-l sm:border-slate-200 sm:pl-8 pt-4 sm:pt-0 border-t sm:border-t-0 border-slate-100">
           <div>
-            <span className="text-xs font-semibold text-stone-500 block">
+            <span className="text-xs font-semibold text-slate-500 block">
               Best Streak
             </span>
-            <span className="text-lg sm:text-xl font-bold text-teal-800">
+            <span className="text-lg sm:text-xl font-bold text-indigo-800">
               {longestStreak} {longestStreak === 1 ? 'day' : 'days'}
             </span>
           </div>
 
           {lastActiveDate && (
             <div>
-              <span className="text-xs font-semibold text-stone-500 block">
+              <span className="text-xs font-semibold text-slate-500 block">
                 Last Practice
               </span>
-              <span className="text-sm font-semibold text-stone-700">
+              <span className="text-sm font-semibold text-slate-700">
                 {lastActiveDate}
               </span>
             </div>

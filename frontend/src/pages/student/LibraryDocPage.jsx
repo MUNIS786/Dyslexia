@@ -52,7 +52,7 @@ export default function LibraryDocPage() {
   )
   if (!doc) return (
     <div className="text-center py-20">
-      <p className="dyslexia-text text-gray-500">Document not found.</p>
+      <p className="dyslexia-text text-slate-500">Document not found.</p>
       <Button onClick={() => navigate('/student/library')} className="mt-4">← Back to Library</Button>
     </div>
   )

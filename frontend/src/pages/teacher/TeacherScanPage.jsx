@@ -152,7 +152,7 @@ export default function TeacherScanPage() {
 
       {/* Step 3: Create assignment */}
       {result && !scanning && (
-        <Card className={created ? 'border-2 border-green-200 bg-green-50' : ''}>
+        <Card className={created ? 'border-2 border-emerald-200 bg-emerald-50' : ''}>
           <h2 className="dyslexia-text font-bold text-lg mb-4">
             {created ? '✅ Assignment Created!' : 'Step 3: Post to Class'}
           </h2>
@@ -197,7 +197,7 @@ export default function TeacherScanPage() {
             </div>
           )}
           {created && (
-            <p className="dyslexia-text text-green-700">
+            <p className="dyslexia-text text-emerald-700">
               The converted document has been posted as an assignment. Your students will see it in their assignments.
             </p>
           )}

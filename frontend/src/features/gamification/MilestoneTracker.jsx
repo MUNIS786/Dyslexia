@@ -14,10 +14,10 @@ export default function MilestoneTracker({ milestones = [] }) {
   return (
     <div id="milestones-tracker-section" className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-bold text-stone-900 flex items-center gap-2">
+        <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
           <span>🎯</span> Next Practice Goals & Milestones
         </h3>
-        <span className="text-xs font-semibold text-stone-500">
+        <span className="text-xs font-semibold text-slate-500">
           Personal Milestones
         </span>
       </div>
@@ -27,27 +27,27 @@ export default function MilestoneTracker({ milestones = [] }) {
           <div
             key={m.milestoneId}
             id={`milestone-card-${m.milestoneId}`}
-            className="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col justify-between"
+            className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center gap-3 mb-2.5">
                 <span className="text-2xl" aria-hidden="true">{m.icon}</span>
-                <h4 className="text-sm font-bold text-stone-900">
+                <h4 className="text-sm font-bold text-slate-900">
                   {m.title}
                 </h4>
               </div>
-              <p className="text-xs text-stone-600 mb-3 leading-relaxed">
+              <p className="text-xs text-slate-600 mb-3 leading-relaxed">
                 {m.description}
               </p>
             </div>
 
             <div>
-              <div className="flex justify-between items-center text-xs font-semibold text-stone-700 mb-1.5">
+              <div className="flex justify-between items-center text-xs font-semibold text-slate-700 mb-1.5">
                 <span>{m.completed ? 'Goal Achieved!' : 'Progress'}</span>
                 <span>{m.current} / {m.target}</span>
               </div>
               <div
-                className="w-full h-3 bg-stone-100 rounded-full overflow-hidden border border-stone-200"
+                className="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200"
                 role="progressbar"
                 aria-valuenow={m.current}
                 aria-valuemin={0}
@@ -56,7 +56,7 @@ export default function MilestoneTracker({ milestones = [] }) {
               >
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
-                    m.completed ? 'bg-emerald-600' : 'bg-teal-600'
+                    m.completed ? 'bg-emerald-600' : 'bg-indigo-600'
                   }`}
                   style={{ width: `${Math.min(100, Math.max(0, m.progressPercent))}%` }}
                 />

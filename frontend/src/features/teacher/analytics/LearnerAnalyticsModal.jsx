@@ -89,7 +89,7 @@ export default function LearnerAnalyticsModal({
       case 'insufficient_data':
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded-full border border-stone-200">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">
             <span>—</span> Insufficient data
           </span>
         )
@@ -111,20 +111,20 @@ export default function LearnerAnalyticsModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="learner-modal-title"
-      className="fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
     >
-      <div className="bg-white rounded-3xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
+      <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50/50 shrink-0">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-100 text-indigo-800 flex items-center justify-center text-lg font-bold">
               {data?.name ? data.name.charAt(0).toUpperCase() : '👤'}
             </div>
             <div>
-              <h2 id="learner-modal-title" className="text-base font-extrabold text-stone-900">
+              <h2 id="learner-modal-title" className="text-base font-extrabold text-slate-900">
                 {data?.name || 'Learner Analytics'}
               </h2>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-slate-500">
                 {data?.email} {data?.classroomCode ? `• Classroom: ${data.classroomCode}` : ''}
               </p>
             </div>
@@ -133,10 +133,10 @@ export default function LearnerAnalyticsModal({
           <div className="flex items-center gap-2">
             {data && (
               <div className="hidden sm:flex items-center gap-1.5 mr-2">
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 border border-teal-200 text-teal-800">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 border border-indigo-200 text-indigo-800">
                   Level {data.learningLevel} ({data.learningLevelName})
                 </span>
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-stone-100 border border-stone-200 text-stone-700">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 border border-slate-200 text-slate-700">
                   Tier {data.adaptiveTier}
                 </span>
               </div>
@@ -152,7 +152,7 @@ export default function LearnerAnalyticsModal({
             </button>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center font-bold text-sm transition-colors"
+              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-sm transition-colors"
               aria-label="Close modal"
             >
               ✕
@@ -161,7 +161,7 @@ export default function LearnerAnalyticsModal({
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-2 px-5 py-2.5 bg-stone-50 border-b border-stone-100 overflow-x-auto shrink-0">
+        <div className="flex items-center gap-2 px-5 py-2.5 bg-slate-50 border-b border-slate-100 overflow-x-auto shrink-0">
           {[
             { id: 'overview', label: 'Overview & Actions', icon: '💡' },
             { id: 'domains', label: 'Domain Strengths', icon: '📊' },
@@ -175,7 +175,7 @@ export default function LearnerAnalyticsModal({
               className={`text-xs font-bold px-3 py-1.5 rounded-full transition-all shrink-0 flex items-center gap-1.5 ${
                 activeTab === tab.id
                   ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-stone-600 hover:bg-stone-200/60'
+                  : 'text-slate-600 hover:bg-slate-200/60'
               }`}
             >
               <span>{tab.icon}</span>
@@ -188,8 +188,8 @@ export default function LearnerAnalyticsModal({
         <div className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
           {loading && (
             <div className="flex flex-col items-center justify-center py-16">
-              <div className="w-10 h-10 border-3 border-teal-600 border-t-transparent rounded-full animate-spin mb-3" />
-              <p className="text-xs text-stone-500 font-semibold">
+              <div className="w-10 h-10 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin mb-3" />
+              <p className="text-xs text-slate-500 font-semibold">
                 Aggregating educational signals...
               </p>
             </div>
@@ -209,54 +209,54 @@ export default function LearnerAnalyticsModal({
                 <div className="space-y-5">
                   {/* Summary Metric Strip */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                      <div className="text-[10px] uppercase font-bold text-stone-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <div className="text-[10px] uppercase font-bold text-slate-400">
                         Profile Baseline
                       </div>
-                      <div className="text-sm font-extrabold text-stone-800 mt-1">
+                      <div className="text-sm font-extrabold text-slate-800 mt-1">
                         {data.screeningCompleted ? 'Completed' : 'Awaiting Screening'}
                       </div>
-                      <div className="text-[11px] text-stone-500 mt-0.5">
+                      <div className="text-[11px] text-slate-500 mt-0.5">
                         Level {data.learningLevel} • {data.learningLevelName}
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                      <div className="text-[10px] uppercase font-bold text-stone-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <div className="text-[10px] uppercase font-bold text-slate-400">
                         Reading Comprehension
                       </div>
-                      <div className="text-sm font-extrabold text-stone-800 mt-1">
+                      <div className="text-sm font-extrabold text-slate-800 mt-1">
                         {readingMetrics.avgComprehensionAccuracy > 0
                           ? `${readingMetrics.avgComprehensionAccuracy.toFixed(1)}%`
                           : '—'}
                       </div>
-                      <div className="text-[11px] text-stone-500 mt-0.5">
+                      <div className="text-[11px] text-slate-500 mt-0.5">
                         {readingMetrics.totalWordsRead?.toLocaleString() || 0} words read
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                      <div className="text-[10px] uppercase font-bold text-stone-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <div className="text-[10px] uppercase font-bold text-slate-400">
                         Oral Reading Accuracy
                       </div>
-                      <div className="text-sm font-extrabold text-stone-800 mt-1">
+                      <div className="text-sm font-extrabold text-slate-800 mt-1">
                         {speechSignals.avgAccuracyRate != null
                           ? `${speechSignals.avgAccuracyRate.toFixed(1)}%`
                           : '—'}
                       </div>
-                      <div className="text-[11px] text-stone-500 mt-0.5">
+                      <div className="text-[11px] text-slate-500 mt-0.5">
                         {speechSignals.sessionCount || 0} oral read sessions
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200">
-                      <div className="text-[10px] uppercase font-bold text-stone-400">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <div className="text-[10px] uppercase font-bold text-slate-400">
                         Reading Trajectory
                       </div>
                       <div className="mt-1">
                         {renderTrendBadge(readingMetrics.trend || trends.readingTrend)}
                       </div>
-                      <div className="text-[11px] text-stone-500 mt-0.5">
+                      <div className="text-[11px] text-slate-500 mt-0.5">
                         {readingMetrics.completedSessions || 0} completed readings
                       </div>
                     </div>
@@ -278,20 +278,20 @@ export default function LearnerAnalyticsModal({
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs mt-2">
                         <div>
-                          <span className="text-stone-500 block">Active Consistency</span>
-                          <span className="font-bold text-stone-800">
+                          <span className="text-slate-500 block">Active Consistency</span>
+                          <span className="font-bold text-slate-800">
                             {gamificationData.currentStreak} {gamificationData.currentStreak === 1 ? 'day' : 'days'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-stone-500 block">Longest Streak</span>
-                          <span className="font-bold text-stone-800">
+                          <span className="text-slate-500 block">Longest Streak</span>
+                          <span className="font-bold text-slate-800">
                             {gamificationData.longestStreak} {gamificationData.longestStreak === 1 ? 'day' : 'days'}
                           </span>
                         </div>
                         <div>
-                          <span className="text-stone-500 block">Badges Unlocked</span>
-                          <span className="font-bold text-stone-800">
+                          <span className="text-slate-500 block">Badges Unlocked</span>
+                          <span className="font-bold text-slate-800">
                             {gamificationData.earnedBadgesCount} achievements
                           </span>
                         </div>
@@ -301,11 +301,11 @@ export default function LearnerAnalyticsModal({
 
                   {/* Suggested Teacher Actions */}
                   <div>
-                    <h3 className="text-sm font-extrabold text-stone-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
                       <span>🎯</span> Recommended Instructional Next Steps
                     </h3>
                     {suggestedActions.length === 0 ? (
-                      <p className="text-xs text-stone-500 italic bg-stone-50 p-4 rounded-2xl border border-stone-200">
+                      <p className="text-xs text-slate-500 italic bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         Learner is progressing smoothly on track. Continue standard curriculum pacing.
                       </p>
                     ) : (
@@ -313,18 +313,18 @@ export default function LearnerAnalyticsModal({
                         {suggestedActions.map((action, i) => (
                           <div
                             key={action.id || i}
-                            className="p-3.5 rounded-2xl border border-teal-200 bg-teal-50/50 flex items-start justify-between gap-3"
+                            className="p-3.5 rounded-2xl border border-indigo-200 bg-indigo-50/50 flex items-start justify-between gap-3"
                           >
                             <div className="space-y-0.5">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold text-teal-950">
+                                <span className="text-xs font-bold text-indigo-950">
                                   {action.label}
                                 </span>
-                                <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-800">
+                                <span className="text-[9px] uppercase font-extrabold px-1.5 py-0.2 rounded-full bg-indigo-100 text-indigo-800">
                                   {action.category}
                                 </span>
                               </div>
-                              <p className="text-xs text-stone-700 leading-relaxed">
+                              <p className="text-xs text-slate-700 leading-relaxed">
                                 {action.description}
                               </p>
                             </div>
@@ -336,27 +336,27 @@ export default function LearnerAnalyticsModal({
 
                   {/* Educational Insights List */}
                   <div>
-                    <h3 className="text-sm font-extrabold text-stone-900 mb-3 flex items-center gap-2">
+                    <h3 className="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
                       <span>💡</span> Educational Observations
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {insights.map((ins, i) => (
                         <div
                           key={ins.id || i}
-                          className="p-3.5 rounded-2xl border border-stone-200 bg-white space-y-1.5"
+                          className="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-1.5"
                         >
-                          <div className="flex items-center justify-between text-xs font-bold text-stone-800">
+                          <div className="flex items-center justify-between text-xs font-bold text-slate-800">
                             <span>{ins.title}</span>
-                            <span className="text-[10px] text-stone-500 uppercase font-semibold">
+                            <span className="text-[10px] text-slate-500 uppercase font-semibold">
                               {ins.category}
                             </span>
                           </div>
-                          <p className="text-xs text-stone-700 leading-relaxed">
+                          <p className="text-xs text-slate-700 leading-relaxed">
                             {ins.description}
                           </p>
                           {ins.evidence && (
-                            <div className="text-[10px] font-mono text-stone-500 bg-stone-50 p-1.5 rounded-md border border-stone-100">
-                              <span className="font-semibold text-stone-700">Evidence: </span>
+                            <div className="text-[10px] font-mono text-slate-500 bg-slate-50 p-1.5 rounded-md border border-slate-100">
+                              <span className="font-semibold text-slate-700">Evidence: </span>
                               {ins.evidence}
                             </div>
                           )}
@@ -372,10 +372,10 @@ export default function LearnerAnalyticsModal({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-extrabold text-stone-900">
+                      <h3 className="text-sm font-extrabold text-slate-900">
                         Cognitive & Literacy Domains
                       </h3>
-                      <p className="text-xs text-stone-500">
+                      <p className="text-xs text-slate-500">
                         Dynamically loaded from learner intelligence profile.
                       </p>
                     </div>
@@ -393,15 +393,15 @@ export default function LearnerAnalyticsModal({
                     {domainScores.map((d, i) => (
                       <div
                         key={d.domainKey || i}
-                        className="p-3.5 rounded-2xl border border-stone-200 bg-white space-y-2"
+                        className="p-3.5 rounded-2xl border border-slate-200 bg-white space-y-2"
                       >
                         <div className="flex items-center justify-between text-xs">
-                          <span className="font-bold text-stone-900">{d.domainName}</span>
-                          <span className="font-extrabold text-stone-800">
+                          <span className="font-bold text-slate-900">{d.domainName}</span>
+                          <span className="font-extrabold text-slate-800">
                             {d.score > 0 ? `${Math.round(d.score)}%` : '—'}
                           </span>
                         </div>
-                        <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden">
+                        <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
                           <div
                             className={`h-2 rounded-full transition-all duration-500 ${
                               d.isStrength
@@ -413,7 +413,7 @@ export default function LearnerAnalyticsModal({
                             style={{ width: `${Math.min(100, Math.max(5, d.score))}%` }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-stone-500">
+                        <div className="flex items-center justify-between text-[11px] text-slate-500">
                           <span>{d.label}</span>
                           {d.isStrength && (
                             <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-200">
@@ -436,45 +436,45 @@ export default function LearnerAnalyticsModal({
               {activeTab === 'reading_speech' && (
                 <div className="space-y-6">
                   {/* Reading Coach Section */}
-                  <div className="bg-stone-50/50 p-4 rounded-2xl border border-stone-200 space-y-3">
+                  <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                         <span>📖</span> Reading Coach Metrics
                       </h3>
                       {renderTrendBadge(readingMetrics.trend)}
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Comprehension
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {readingMetrics.avgComprehensionAccuracy > 0
                             ? `${readingMetrics.avgComprehensionAccuracy.toFixed(1)}%`
                             : '—'}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Total Sessions
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {readingMetrics.completedSessions || 0}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Reading Time
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {readingMetrics.totalMinutesRead || 0} min
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Words Read
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {readingMetrics.totalWordsRead?.toLocaleString() || 0}
                         </span>
                       </div>
@@ -482,52 +482,52 @@ export default function LearnerAnalyticsModal({
                   </div>
 
                   {/* Speech Read-Aloud Signals Section */}
-                  <div className="bg-stone-50/50 p-4 rounded-2xl border border-stone-200 space-y-3">
+                  <div className="bg-slate-50/50 p-4 rounded-2xl border border-slate-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-sm font-extrabold text-stone-900 flex items-center gap-2">
+                      <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                         <span>🎙️</span> Read-Aloud Speech Signals
                       </h3>
                       {renderTrendBadge(trends.speechTrend)}
                     </div>
-                    <p className="text-[11px] text-stone-500">
+                    <p className="text-[11px] text-slate-500">
                       Derived educational signals from microphone read-aloud practice. Zero raw audio recordings are stored.
                     </p>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Word Accuracy
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {speechSignals.avgAccuracyRate != null
                             ? `${speechSignals.avgAccuracyRate.toFixed(1)}%`
                             : '—'}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Reading Pace
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {speechSignals.avgWpm != null
                             ? `~${Math.round(speechSignals.avgWpm)} WPM`
                             : '—'}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Latest Practice Score
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {speechSignals.latestScore != null
                             ? `${speechSignals.latestScore.toFixed(1)}%`
                             : '—'}
                         </span>
                       </div>
-                      <div className="bg-white p-3 rounded-xl border border-stone-100">
-                        <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                      <div className="bg-white p-3 rounded-xl border border-slate-100">
+                        <span className="text-slate-400 font-bold uppercase text-[10px] block">
                           Text Coverage
                         </span>
-                        <span className="text-base font-extrabold text-stone-800">
+                        <span className="text-base font-extrabold text-slate-800">
                           {speechSignals.latestCoverage != null
                             ? `${speechSignals.latestCoverage.toFixed(1)}%`
                             : '—'}
@@ -543,10 +543,10 @@ export default function LearnerAnalyticsModal({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-sm font-extrabold text-stone-900">
+                      <h3 className="text-sm font-extrabold text-slate-900">
                         Zone of Proximal Development & Difficulty
                       </h3>
-                      <p className="text-xs text-stone-500">
+                      <p className="text-xs text-slate-500">
                         Engineered to calibrate practice without cognitive fatigue.
                       </p>
                     </div>
@@ -554,35 +554,35 @@ export default function LearnerAnalyticsModal({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
-                      <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                      <span className="text-slate-400 font-bold uppercase text-[10px] block">
                         Current Tier
                       </span>
-                      <span className="text-lg font-extrabold text-stone-800">
+                      <span className="text-lg font-extrabold text-slate-800">
                         Tier {adaptiveState.activeDifficultyTier || 1}
                       </span>
                     </div>
-                    <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
-                      <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                      <span className="text-slate-400 font-bold uppercase text-[10px] block">
                         Daily Streak
                       </span>
-                      <span className="text-lg font-extrabold text-stone-800">
+                      <span className="text-lg font-extrabold text-slate-800">
                         {adaptiveState.currentStreak || 0} days
                       </span>
                     </div>
-                    <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
-                      <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                      <span className="text-slate-400 font-bold uppercase text-[10px] block">
                         Consecutive Passes
                       </span>
-                      <span className="text-lg font-extrabold text-stone-800">
+                      <span className="text-lg font-extrabold text-slate-800">
                         {adaptiveState.consecutivePasses || 0}
                       </span>
                     </div>
-                    <div className="bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
-                      <span className="text-stone-400 font-bold uppercase text-[10px] block">
+                    <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                      <span className="text-slate-400 font-bold uppercase text-[10px] block">
                         Tasks Completed Today
                       </span>
-                      <span className="text-lg font-extrabold text-stone-800">
+                      <span className="text-lg font-extrabold text-slate-800">
                         {adaptiveState.todayTasksCompleted || 0}
                       </span>
                     </div>
@@ -593,34 +593,34 @@ export default function LearnerAnalyticsModal({
               {/* TAB 5: LONGITUDINAL TRENDS */}
               {activeTab === 'trends' && (
                 <div className="space-y-5">
-                  <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200 space-y-2">
+                  <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-stone-900">
+                      <span className="text-xs font-bold text-slate-900">
                         Longitudinal Progress Summary
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] text-stone-500">Reading:</span>
+                        <span className="text-[11px] text-slate-500">Reading:</span>
                         {renderTrendBadge(trends.readingTrend)}
                       </div>
                     </div>
                     <div className="flex items-center gap-4 text-xs pt-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-stone-500">Speech Oral Read:</span>
+                        <span className="text-slate-500">Speech Oral Read:</span>
                         {renderTrendBadge(trends.speechTrend)}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-stone-500">Adaptive Practice:</span>
+                        <span className="text-slate-500">Adaptive Practice:</span>
                         {renderTrendBadge(trends.adaptiveTrend)}
                       </div>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-extrabold text-stone-900 mb-3">
+                    <h3 className="text-sm font-extrabold text-slate-900 mb-3">
                       Historical Trend Points ({trends.points?.length || 0})
                     </h3>
                     {(!trends.points || trends.points.length === 0) ? (
-                      <p className="text-xs text-stone-500 italic bg-stone-50 p-4 rounded-2xl border border-stone-200">
+                      <p className="text-xs text-slate-500 italic bg-slate-50 p-4 rounded-2xl border border-slate-200">
                         No activity checkpoints recorded in this time range.
                       </p>
                     ) : (
@@ -628,10 +628,10 @@ export default function LearnerAnalyticsModal({
                         {trends.points.map((pt, i) => (
                           <div
                             key={i}
-                            className="p-3 rounded-xl bg-white border border-stone-200 flex items-center justify-between text-xs"
+                            className="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs"
                           >
                             <div className="flex items-center gap-2">
-                              <span className="text-stone-400 font-mono text-[11px]">
+                              <span className="text-slate-400 font-mono text-[11px]">
                                 {pt.date || '—'}
                               </span>
                               {pt.comprehensionScore != null && (
@@ -645,13 +645,13 @@ export default function LearnerAnalyticsModal({
                                 </span>
                               )}
                               {pt.activityScore != null && (
-                                <span className="text-teal-700 font-bold">
+                                <span className="text-indigo-700 font-bold">
                                   Activity: {pt.activityScore.toFixed(1)}%
                                 </span>
                               )}
                             </div>
                             {pt.difficultyTier != null && (
-                              <span className="text-[10px] font-bold bg-stone-100 text-stone-700 px-2 py-0.5 rounded-full">
+                              <span className="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
                                 Tier {pt.difficultyTier}
                               </span>
                             )}
@@ -667,13 +667,13 @@ export default function LearnerAnalyticsModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 border-t border-stone-100 bg-stone-50/50 flex items-center justify-between shrink-0">
-          <span className="text-[11px] text-stone-500 flex items-center gap-1">
+        <div className="p-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between shrink-0">
+          <span className="text-[11px] text-slate-500 flex items-center gap-1">
             <span>🛡️</span> Descriptive educational analytics only. No clinical or medical diagnoses.
           </span>
           <button
             onClick={onClose}
-            className="text-xs font-bold px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 transition-colors"
+            className="text-xs font-bold px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 transition-colors"
           >
             Close
           </button>

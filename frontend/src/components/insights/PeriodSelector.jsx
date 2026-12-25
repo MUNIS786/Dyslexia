@@ -19,7 +19,7 @@ export default function PeriodSelector({ selectedPeriod = '30d', onSelectPeriod,
   return (
     <nav
       aria-label={t('insights.selectPeriod', 'Reporting Period')}
-      className="inline-flex p-1 bg-stone-100 rounded-2xl border border-stone-200"
+      className="inline-flex p-1 bg-slate-100 rounded-2xl border border-slate-200"
     >
       {periods.map((p) => {
         const isSelected = selectedPeriod === p.id

@@ -55,21 +55,21 @@ export default function JoinClassroom() {
 
       {/* Current classroom */}
       {!loading && classroom && (
-        <Card className="border-2 border-green-200 bg-green-50">
+        <Card className="border-2 border-emerald-200 bg-emerald-50">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <p className="dyslexia-text font-bold text-lg text-green-800">✅ You are in a classroom</p>
+              <p className="dyslexia-text font-bold text-lg text-emerald-800">✅ You are in a classroom</p>
               <div className="flex flex-col gap-1 mt-2">
-                <p className="dyslexia-text text-sm text-green-700">
+                <p className="dyslexia-text text-sm text-emerald-700">
                   👩‍🏫 Teacher: <span className="font-semibold">{classroom.teacherName}</span>
                 </p>
                 {classroom.schoolName && (
-                  <p className="dyslexia-text text-sm text-green-700">
+                  <p className="dyslexia-text text-sm text-emerald-700">
                     🏫 School: <span className="font-semibold">{classroom.schoolName}</span>
                   </p>
                 )}
                 {classroom.code && (
-                  <p className="dyslexia-text text-sm text-green-700">
+                  <p className="dyslexia-text text-sm text-emerald-700">
                     🔑 Code: <span className="font-mono font-bold text-base">{classroom.code}</span>
                   </p>
                 )}

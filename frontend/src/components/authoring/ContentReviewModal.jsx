@@ -141,11 +141,11 @@ export default function ContentReviewModal({
         </div>
 
         {/* Footer actions */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 text-xs font-bold rounded-xl text-gray-600 hover:text-gray-900 border border-gray-200 bg-white"
+            className="px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:text-slate-900 border border-slate-200 bg-white"
           >
             Cancel
           </button>
@@ -175,7 +175,7 @@ export default function ContentReviewModal({
               disabled={isSubmitting || isSelf}
               className={`px-5 py-2 text-xs font-bold rounded-xl transition-colors shadow-sm ${
                 isSelf
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
                   : 'bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50'
               }`}
             >

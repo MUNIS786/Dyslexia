@@ -74,26 +74,26 @@ export default function ContentVersionHistoryModal({
                     {/* Timeline dot */}
                     <div className="absolute -left-1.5 top-1.5 w-3 h-3 rounded-full bg-indigo-600 border-2 border-white ring-2 ring-indigo-200" />
 
-                    <div className="bg-gray-50/80 border border-gray-200 rounded-xl p-3.5 space-y-1.5">
+                    <div className="bg-slate-50/80 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${badge}`}>
                           {event.action}
                         </span>
-                        <span className="text-[11px] text-gray-400 font-medium">{dt}</span>
+                        <span className="text-[11px] text-slate-400 font-medium">{dt}</span>
                       </div>
 
-                      <div className="text-xs text-gray-700">
-                        <span className="font-semibold text-gray-900">{event.actorName || 'Educator'}</span>
-                        <span className="text-gray-400 mx-1">({event.actorRole})</span>
+                      <div className="text-xs text-slate-700">
+                        <span className="font-semibold text-slate-900">{event.actorName || 'Educator'}</span>
+                        <span className="text-slate-400 mx-1">({event.actorRole})</span>
                         {event.fromState && event.toState && (
-                          <span className="text-gray-500">
+                          <span className="text-slate-500">
                             transitioned state from <strong>{event.fromState}</strong> to <strong>{event.toState}</strong>
                           </span>
                         )}
                       </div>
 
                       {event.feedback && (
-                        <div className="mt-1 bg-white p-2.5 rounded-lg border border-gray-100 text-xs text-gray-600 italic">
+                        <div className="mt-1 bg-white p-2.5 rounded-lg border border-slate-100 text-xs text-slate-600 italic">
                           "{event.feedback}"
                         </div>
                       )}
@@ -106,11 +106,11 @@ export default function ContentVersionHistoryModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3 bg-gray-50 border-t border-gray-200 text-right">
+        <div className="px-6 py-3 bg-slate-50 border-t border-slate-200 text-right">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 text-xs font-bold rounded-xl bg-white border border-gray-300 text-gray-700 hover:bg-gray-100"
+            className="px-4 py-1.5 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100"
           >
             Close
           </button>
