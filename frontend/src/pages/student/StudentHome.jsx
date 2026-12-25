@@ -555,8 +555,8 @@ export default function StudentHome() {
 
       {/* ── Weekly Activity + Reading Progress ── */}
       {progress && (
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="p-6 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="p-5 sm:p-6 space-y-4 min-w-0">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
               <span className="text-xl">📅</span>
               <h2 className="dyslexia-text font-bold text-lg text-slate-900">Weekly Progress</h2>
@@ -564,12 +564,12 @@ export default function StudentHome() {
             <WeeklyBarChart weeklyActivity={progress.weeklyActivity} color={accent} />
           </Card>
 
-          <Card className="p-6 space-y-4">
+          <Card className="p-5 sm:p-6 space-y-4 min-w-0">
             <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
               <span className="text-xl">📖</span>
               <h2 className="dyslexia-text font-bold text-lg text-slate-900">Reading Totals</h2>
             </div>
-            <div className="grid grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <StatCard icon="📄" label="Docs Scanned" value={progress.docsScanned} color="teal" />
               <StatCard icon="📖" label="Words Read" value={progress.wordsRead?.toLocaleString() || 0} color="amber" />
               <StatCard icon="⭐" label="Words Mastered" value={progress.wordsMastered || 0} color="green" />

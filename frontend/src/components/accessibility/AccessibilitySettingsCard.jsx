@@ -232,6 +232,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
               step={1}
               value={draft.fontSize}
               onChange={(e) => setField('fontSize', parseInt(e.target.value))}
+              aria-label={t('accessibility.fontSize', 'Text Size')}
               className="w-full accent-indigo-600 cursor-pointer"
             />
           </div>
@@ -270,6 +271,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
               step={0.1}
               value={draft.lineSpacing}
               onChange={(e) => setField('lineSpacing', parseFloat(e.target.value))}
+              aria-label={t('accessibility.lineSpacing', 'Line Spacing')}
               className="w-full accent-indigo-600 cursor-pointer"
             />
           </div>
@@ -287,6 +289,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
                 step={0.02}
                 value={draft.letterSpacing}
                 onChange={(e) => setField('letterSpacing', parseFloat(e.target.value))}
+                aria-label={t('accessibility.letterSpacing', 'Letter Spacing')}
                 className="w-full accent-indigo-600 cursor-pointer"
               />
             </div>
@@ -302,6 +305,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
                 step={0.02}
                 value={draft.wordSpacing}
                 onChange={(e) => setField('wordSpacing', parseFloat(e.target.value))}
+                aria-label={t('accessibility.wordSpacing', 'Word Spacing')}
                 className="w-full accent-indigo-600 cursor-pointer"
               />
             </div>
@@ -377,6 +381,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
               }`}
               role="switch"
               aria-checked={draft.readingRuler}
+              aria-label={t('accessibility.readingRuler', 'Reading Ruler Focus Line')}
             >
               <div
                 className={`w-5 h-5 bg-white rounded-full absolute top-1 transition-all ${
@@ -400,6 +405,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
                   step={10}
                   value={draft.rulerSize}
                   onChange={(e) => setField('rulerSize', parseInt(e.target.value))}
+                  aria-label={t('accessibility.rulerHeight', 'Ruler Window Height')}
                   className="w-full accent-amber-600 cursor-pointer"
                 />
               </div>
@@ -481,6 +487,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
                 }`}
                 role="switch"
                 aria-checked={draft.highContrast}
+                aria-label={t('accessibility.highContrast', 'High Contrast')}
               >
                 <div
                   className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${
@@ -507,6 +514,7 @@ export default function AccessibilitySettingsCard({ onSaveComplete }) {
                 }`}
                 role="switch"
                 aria-checked={draft.reducedMotion}
+                aria-label={t('accessibility.reducedMotion', 'Reduced Motion')}
               >
                 <div
                   className={`w-4 h-4 bg-white rounded-full absolute top-1 transition-all ${

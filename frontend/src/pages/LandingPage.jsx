@@ -50,7 +50,7 @@ export default function LandingPage() {
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 font-sans">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600 font-sans">
             <a href="#how-it-works" className="hover:text-indigo-600 transition-colors whitespace-nowrap">
               How It Works
             </a>
@@ -66,7 +66,7 @@ export default function LandingPage() {
           </nav>
 
           {/* Top Actions */}
-          <div className="hidden sm:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <LanguageSelector />
             {user ? (
               <Button onClick={() => navigate(getDashboardPath())} size="md" className="whitespace-nowrap">
@@ -85,8 +85,10 @@ export default function LandingPage() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 sm:hidden">
-            <LanguageSelector />
+          <div className="flex items-center gap-2 lg:hidden shrink-0">
+            <div className="hidden sm:block">
+              <LanguageSelector />
+            </div>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -101,7 +103,10 @@ export default function LandingPage() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="sm:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-3 shadow-md">
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-5 space-y-3 shadow-md">
+            <div className="sm:hidden pb-2 border-b border-slate-100">
+              <LanguageSelector />
+            </div>
             <nav className="flex flex-col gap-2.5 font-semibold text-slate-700 dyslexia-text">
               <a
                 href="#how-it-works"

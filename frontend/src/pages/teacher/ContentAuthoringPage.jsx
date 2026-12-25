@@ -315,6 +315,7 @@ export default function ContentAuthoringPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
+                aria-label={t('contentAuthoring.filterStatus', 'Filter by status')}
                 className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allStatuses', 'All Statuses')}</option>
@@ -329,6 +330,7 @@ export default function ContentAuthoringPage() {
               <select
                 value={languageFilter}
                 onChange={(e) => setLanguageFilter(e.target.value)}
+                aria-label={t('contentAuthoring.filterLanguage', 'Filter by language')}
                 className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allLanguages', 'All Languages')}</option>
@@ -340,6 +342,7 @@ export default function ContentAuthoringPage() {
               <select
                 value={difficultyFilter}
                 onChange={(e) => setDifficultyFilter(e.target.value)}
+                aria-label={t('contentAuthoring.filterTier', 'Filter by reading tier')}
                 className="px-3 py-2 rounded-xl border border-slate-300 font-medium text-slate-700 bg-white"
               >
                 <option value="">{t('contentAuthoring.allTiers', 'All Tiers')}</option>

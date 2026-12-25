@@ -142,7 +142,7 @@ export default function TeacherHome() {
 
       {/* ── Key Metrics Overview ── */}
       {analytics && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <StatCard
             icon="👥"
             label="Total Students"
@@ -325,6 +325,7 @@ export default function TeacherHome() {
         </p>
         <div className="flex flex-col gap-3">
           <textarea
+            aria-label="Class announcement message"
             className="w-full px-4 py-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 dyslexia-text text-sm
               focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-none transition-all placeholder:text-slate-400"
             rows={3}

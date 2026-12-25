@@ -70,23 +70,23 @@ export default function ClassOverviewCards({ overview }) {
   ]
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
       {cards.map((c, i) => (
         <div
           key={i}
-          className={`p-4 rounded-2xl border shadow-2xs transition-all hover:shadow-xs ${c.color} flex flex-col justify-between`}
+          className={`p-4 rounded-2xl border shadow-2xs transition-all hover:shadow-xs ${c.color} flex flex-col justify-between min-w-0`}
         >
-          <div className="flex items-center justify-between gap-1 mb-2">
-            <span className="text-xs font-bold uppercase tracking-wider opacity-75 truncate">
+          <div className="flex items-start justify-between gap-2 mb-2">
+            <span className="text-xs font-bold uppercase tracking-wider opacity-80 leading-snug">
               {c.title}
             </span>
-            <span className="text-xl shrink-0">{c.icon}</span>
+            <span className="text-xl shrink-0" aria-hidden="true">{c.icon}</span>
           </div>
           <div>
             <div className="text-xl sm:text-2xl font-extrabold tracking-tight">
               {c.value}
             </div>
-            <div className="text-[11px] font-medium opacity-80 mt-1 truncate">
+            <div className="text-[11px] font-medium opacity-80 mt-1">
               {c.sub}
             </div>
           </div>
