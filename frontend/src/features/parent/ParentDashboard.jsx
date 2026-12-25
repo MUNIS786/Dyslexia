@@ -172,15 +172,15 @@ export default function ParentDashboard() {
         /* Connected Learner View */
         <div className="flex flex-col gap-6">
           {/* Active Learner Banner */}
-          <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white p-6 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl shadow-xs">
+          <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800 text-white p-5 sm:p-6 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl shadow-xs shrink-0">
                 🌟
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="dyslexia-text text-2xl font-bold">{learner.studentName}</h2>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/20 uppercase font-semibold tracking-wide">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="dyslexia-text text-xl sm:text-2xl font-bold break-words">{learner.studentName}</h2>
+                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-white/20 uppercase font-semibold tracking-wide shrink-0">
                     {learner.relationship}
                   </span>
                 </div>
@@ -323,15 +323,15 @@ export default function ParentDashboard() {
                     {recentAdaptive.map((act, idx) => (
                       <div
                         key={act.id || idx}
-                        className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2"
+                        className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2 min-w-0"
                       >
-                        <div>
-                          <p className="font-bold text-slate-900 text-sm capitalize dyslexia-text">
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-900 text-sm capitalize dyslexia-text [overflow-wrap:anywhere]">
                             {act.domain}
                           </p>
                           <p className="text-xs text-slate-500">{act.date} • Tier {act.difficultyTier}</p>
                         </div>
-                        <span className="text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                        <span className="text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg shrink-0">
                           {act.scorePercent}%
                         </span>
                       </div>

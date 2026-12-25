@@ -80,6 +80,7 @@ export default function StudentsPage() {
           <span className="absolute left-3.5 top-3 text-slate-400 text-sm">🔍</span>
           <input
             type="text"
+            aria-label="Search learner by name or email"
             className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-900 dyslexia-text text-sm
               focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all placeholder:text-slate-400"
             placeholder="Search learner by name or email…"

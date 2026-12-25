@@ -329,7 +329,7 @@ export function RegisterPage() {
           }
         />
         <Input
-          label={t('auth.confirmPassword', '🔒 Confirm Password')}
+          label={t('auth.confirmPassword', 'Confirm Password')}
           type={showConfirmPassword ? 'text' : 'password'}
           placeholder="Re-enter your password"
           value={form.confirmPassword}
